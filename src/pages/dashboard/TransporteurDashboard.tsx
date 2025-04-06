@@ -1,22 +1,32 @@
-
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/components/ui/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { MapPin, Clock, Calendar, CreditCard, Truck, User } from 'lucide-react';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { MapPin, Clock, Calendar, CreditCard, Truck, User, Navigation, MessageCircle, DollarSign, ShoppingCart } from 'lucide-react';
+import { TransporteurRadarMap } from '@/components/maps/TransporteurRadarMap';
+import { MessagingPanel } from '@/components/messaging/MessagingPanel';
 
 const TransporteurDashboard = () => {
   const [activeTab, setActiveTab] = useState('overview');
   const [statusFilter, setStatusFilter] = useState('all');
+  const [isRadarActive, setIsRadarActive] = useState(false);
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('mtn_money');
+  const [rechargeAmount, setRechargeAmount] = useState('');
+  const [messageText, setMessageText] = useState('');
+  const [currentClientChat, setCurrentClientChat] = useState(null);
+  const [isWalletDialogOpen, setIsWalletDialogOpen] = useState(false);
 
   // Fetcher pour l'historique des trajets
   const { data: rideHistory, isLoading: historyLoading } = useQuery({
@@ -86,6 +96,34 @@ const TransporteurDashboard = () => {
     },
   });
 
+  // Fetcher pour les livraisons à effectuer
+  const { data: deliveries, isLoading: deliveriesLoading } = useQuery({
+    queryKey: ['deliveries'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('deliveries')
+        .select('*')
+        .order('created_at', { ascending: false })
+        .limit(10);
+      
+      if (error) {
+        toast({
+          title: "Erreur de chargement",
+          description: "Impossible de charger les livraisons",
+          variant: "destructive",
+        });
+        return [];
+      }
+      
+      // Si la table n'existe pas encore, renvoyer des données fictives
+      return data || [
+        { id: 1, client_name: 'Jean Dupont', pickup_address: '123 Rue Principale, Abidjan', delivery_address: '456 Avenue Centrale, Abidjan', item_description: 'Colis Standard', status: 'pending', price: 2500, created_at: new Date().toISOString() },
+        { id: 2, client_name: 'Marie Martin', pickup_address: '789 Boulevard Ouest, Abidjan', delivery_address: '101 Rue Est, Abidjan', item_description: 'Livraison Alimentaire', status: 'confirmed', price: 1500, created_at: new Date().toISOString() },
+        { id: 3, client_name: 'Paul Lefebvre', pickup_address: '202 Avenue Nord, Abidjan', delivery_address: '303 Rue Sud, Abidjan', item_description: 'Colis Volumineux', status: 'pending', price: 5000, created_at: new Date().toISOString() }
+      ];
+    },
+  });
+
   // Format date
   const formatDate = (dateString: string) => {
     const options: Intl.DateTimeFormatOptions = { 
@@ -98,10 +136,67 @@ const TransporteurDashboard = () => {
     return new Date(dateString).toLocaleDateString('fr-FR', options);
   };
 
+  // Toggle radar status
+  const toggleRadar = () => {
+    setIsRadarActive(!isRadarActive);
+    toast({
+      title: isRadarActive ? "Radar désactivé" : "Radar activé",
+      description: isRadarActive ? "Vous ne recevrez plus de demandes de clients." : "Vous recevrez des demandes de clients à proximité.",
+    });
+  };
+
   // Filtrer les trajets selon le statut
   const filteredRides = statusFilter === 'all' 
     ? scheduledRides 
     : scheduledRides?.filter(ride => ride.status === statusFilter);
+
+  // Accepter une course
+  const acceptRide = (rideId) => {
+    toast({
+      title: "Course acceptée",
+      description: "Vous avez accepté la course. Contactez le client pour plus de détails.",
+    });
+  };
+
+  // Recharger le portefeuille
+  const handleRechargeWallet = () => {
+    const amount = parseFloat(rechargeAmount);
+    if (!amount || amount <= 0) {
+      toast({
+        title: "Erreur",
+        description: "Veuillez entrer un montant valide.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    toast({
+      title: "Rechargement en cours",
+      description: `Redirection vers ${selectedPaymentMethod} pour un rechargement de ${amount} FCFA...`,
+    });
+
+    // Simuler un rechargement réussi après un délai
+    setTimeout(() => {
+      toast({
+        title: "Rechargement réussi",
+        description: `Votre portefeuille a été rechargé de ${amount} FCFA.`,
+      });
+      setIsWalletDialogOpen(false);
+      setRechargeAmount('');
+    }, 2000);
+  };
+
+  // Envoyer un message
+  const sendMessage = () => {
+    if (!messageText.trim() || !currentClientChat) return;
+
+    toast({
+      title: "Message envoyé",
+      description: "Votre message a été envoyé au client.",
+    });
+
+    setMessageText('');
+  };
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -119,7 +214,7 @@ const TransporteurDashboard = () => {
         <section className="py-16">
           <div className="container-custom">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-3 max-w-xl mx-auto mb-8">
+              <TabsList className="grid w-full grid-cols-5 max-w-3xl mx-auto mb-8">
                 <TabsTrigger value="overview" className="flex items-center gap-2">
                   <Clock className="h-4 w-4" />
                   <span>Aperçu</span>
@@ -132,10 +227,18 @@ const TransporteurDashboard = () => {
                   <Truck className="h-4 w-4" />
                   <span>Mon véhicule</span>
                 </TabsTrigger>
+                <TabsTrigger value="deliveries" className="flex items-center gap-2">
+                  <ShoppingCart className="h-4 w-4" />
+                  <span>Livraisons</span>
+                </TabsTrigger>
+                <TabsTrigger value="radar" className="flex items-center gap-2">
+                  <Navigation className="h-4 w-4" />
+                  <span>Radar</span>
+                </TabsTrigger>
               </TabsList>
 
               <TabsContent value="overview">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                   <Card>
                     <CardHeader className="pb-2">
                       <CardTitle className="text-sm font-medium">Trajets effectués</CardTitle>
@@ -533,6 +636,116 @@ const TransporteurDashboard = () => {
                     </div>
                   </CardContent>
                 </Card>
+              </TabsContent>
+
+              <TabsContent value="deliveries">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Livraisons à effectuer</CardTitle>
+                    <CardDescription>Gérez vos livraisons de colis et marchandises</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    {deliveriesLoading ? (
+                      <div className="space-y-2">
+                        <Skeleton className="h-12 w-full" />
+                        <Skeleton className="h-12 w-full" />
+                        <Skeleton className="h-12 w-full" />
+                      </div>
+                    ) : (
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>Date</TableHead>
+                            <TableHead>Client</TableHead>
+                            <TableHead>Description</TableHead>
+                            <TableHead>Adresse de livraison</TableHead>
+                            <TableHead>Rémunération</TableHead>
+                            <TableHead>Statut</TableHead>
+                            <TableHead>Actions</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {deliveries && deliveries.length > 0 ? (
+                            deliveries.map((delivery) => (
+                              <TableRow key={delivery.id}>
+                                <TableCell>{formatDate(delivery.created_at)}</TableCell>
+                                <TableCell>{delivery.client_name}</TableCell>
+                                <TableCell>{delivery.item_description}</TableCell>
+                                <TableCell className="max-w-xs truncate" title={delivery.delivery_address}>
+                                  {delivery.delivery_address}
+                                </TableCell>
+                                <TableCell>{Number(delivery.price).toLocaleString('fr-FR')} FCFA</TableCell>
+                                <TableCell>
+                                  <Badge variant={delivery.status === 'pending' ? 'outline' : 'default'}>
+                                    {delivery.status === 'pending' ? 'En attente' : 
+                                     delivery.status === 'confirmed' ? 'Confirmé' : 
+                                     delivery.status === 'completed' ? 'Terminé' : 'Annulé'}
+                                  </Badge>
+                                </TableCell>
+                                <TableCell>
+                                  {delivery.status === 'pending' && (
+                                    <Button size="sm" className="mr-2">Accepter</Button>
+                                  )}
+                                  {delivery.status === 'confirmed' && (
+                                    <Button size="sm" className="mr-2">Démarrer</Button>
+                                  )}
+                                </TableCell>
+                              </TableRow>
+                            ))
+                          ) : (
+                            <TableRow>
+                              <TableCell colSpan={7} className="text-center py-8 text-muted-foreground">
+                                Aucune livraison disponible
+                              </TableCell>
+                            </TableRow>
+                          )}
+                        </TableBody>
+                      </Table>
+                    )}
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="radar">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  <div className="lg:col-span-2">
+                    <Card className="mb-8">
+                      <CardHeader>
+                        <CardTitle>Radar de clients</CardTitle>
+                        <CardDescription>Recevez des demandes de clients à proximité</CardDescription>
+                      </CardHeader>
+                      <CardContent className="h-[400px] relative">
+                        <TransporteurRadarMap isActive={isRadarActive} />
+                        <div className="absolute bottom-4 right-4 flex gap-2">
+                          <Button 
+                            variant={isRadarActive ? "destructive" : "default"} 
+                            onClick={toggleRadar}
+                          >
+                            {isRadarActive ? "Désactiver le radar" : "Activer le radar"}
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div>
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>Messagerie</CardTitle>
+                        <CardDescription>Communiquez avec vos clients</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <MessagingPanel 
+                          currentChat={currentClientChat}
+                          onSelectChat={setCurrentClientChat}
+                          messageText={messageText}
+                          onMessageChange={setMessageText}
+                          onSendMessage={sendMessage}
+                        />
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
               </TabsContent>
             </Tabs>
           </div>

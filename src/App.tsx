@@ -19,6 +19,7 @@ import Entreposage from "./pages/services/Entreposage";
 import LogistiqueInternationale from "./pages/services/LogistiqueInternationale";
 import ClientDashboard from "./pages/dashboard/ClientDashboard";
 import TransporteurDashboard from "./pages/dashboard/TransporteurDashboard";
+import ShopPage from "./pages/ShopPage";
 
 const queryClient = new QueryClient();
 
@@ -35,6 +36,7 @@ const App = () => (
           <Route path="/services" element={<Services />} />
           <Route path="/tarifs" element={<Tarifs />} />
           <Route path="/faq" element={<FAQ />} />
+          <Route path="/shop" element={<ShopPage />} />
           <Route path="/services/transport-marchandises" element={<TransportMarchandises />} />
           <Route path="/services/livraison-express" element={<LivraisonExpress />} />
           <Route path="/services/transport-personnes" element={<TransportPersonnes />} />

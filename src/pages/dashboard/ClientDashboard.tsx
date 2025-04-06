@@ -1,19 +1,31 @@
-
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/components/ui/use-toast';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { MapPin, Clock, Calendar, CreditCard, History } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { MapPin, Clock, Calendar, CreditCard, History, MessageCircle, Navigation, DollarSign, ShoppingCart } from 'lucide-react';
+import { ClientRadarMap } from '@/components/maps/ClientRadarMap';
+import { MessagingPanel } from '@/components/messaging/MessagingPanel';
 
 const ClientDashboard = () => {
   const [activeTab, setActiveTab] = useState('overview');
+  const [isSearchingDrivers, setIsSearchingDrivers] = useState(false);
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState('mtn_money');
+  const [rechargeAmount, setRechargeAmount] = useState('');
+  const [messageText, setMessageText] = useState('');
+  const [currentDriverChat, setCurrentDriverChat] = useState(null);
+  const [isWalletDialogOpen, setIsWalletDialogOpen] = useState(false);
 
   // Fetcher pour l'historique des trajets
   const { data: rideHistory, isLoading: historyLoading } = useQuery({
@@ -84,6 +96,34 @@ const ClientDashboard = () => {
     },
   });
 
+  // Fetcher pour les articles de la boutique
+  const { data: shopItems, isLoading: shopLoading } = useQuery({
+    queryKey: ['shopItems'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('shop_items')
+        .select('*')
+        .order('name', { ascending: true });
+      
+      if (error) {
+        toast({
+          title: "Erreur de chargement",
+          description: "Impossible de charger les articles de la boutique",
+          variant: "destructive",
+        });
+        return [];
+      }
+      
+      // Si la table n'existe pas encore, renvoyer des données fictives
+      return data || [
+        { id: 1, name: 'Colis Standard', description: 'Livraison de colis jusqu\'à 5kg', price: 2500, image_url: '/placeholder.svg' },
+        { id: 2, name: 'Colis Volumineux', description: 'Livraison de colis de 5kg à 20kg', price: 5000, image_url: '/placeholder.svg' },
+        { id: 3, name: 'Livraison Express', description: 'Livraison en moins de 2 heures', price: 3500, image_url: '/placeholder.svg' },
+        { id: 4, name: 'Livraison Alimentaire', description: 'Livraison de repas et denrées alimentaires', price: 1500, image_url: '/placeholder.svg' }
+      ];
+    },
+  });
+
   // Format date
   const formatDate = (dateString: string) => {
     const options: Intl.DateTimeFormatOptions = { 
@@ -94,6 +134,64 @@ const ClientDashboard = () => {
       minute: '2-digit'
     };
     return new Date(dateString).toLocaleDateString('fr-FR', options);
+  };
+
+  // Démarrer la recherche de transporteurs
+  const startDriverSearch = () => {
+    setIsSearchingDrivers(true);
+    toast({
+      title: "Recherche de transporteurs",
+      description: "Nous recherchons les transporteurs disponibles dans votre zone...",
+    });
+  };
+
+  // Arrêter la recherche de transporteurs
+  const stopDriverSearch = () => {
+    setIsSearchingDrivers(false);
+    toast({
+      title: "Recherche arrêtée",
+      description: "La recherche de transporteurs a été arrêtée.",
+    });
+  };
+
+  // Recharger le portefeuille
+  const handleRechargeWallet = () => {
+    const amount = parseFloat(rechargeAmount);
+    if (!amount || amount <= 0) {
+      toast({
+        title: "Erreur",
+        description: "Veuillez entrer un montant valide.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    toast({
+      title: "Rechargement en cours",
+      description: `Redirection vers ${selectedPaymentMethod} pour un rechargement de ${amount} FCFA...`,
+    });
+
+    // Simuler un rechargement réussi après un délai
+    setTimeout(() => {
+      toast({
+        title: "Rechargement réussi",
+        description: `Votre portefeuille a été rechargé de ${amount} FCFA.`,
+      });
+      setIsWalletDialogOpen(false);
+      setRechargeAmount('');
+    }, 2000);
+  };
+
+  // Envoyer un message
+  const sendMessage = () => {
+    if (!messageText.trim() || !currentDriverChat) return;
+
+    toast({
+      title: "Message envoyé",
+      description: "Votre message a été envoyé au transporteur.",
+    });
+
+    setMessageText('');
   };
 
   return (
@@ -112,7 +210,7 @@ const ClientDashboard = () => {
         <section className="py-16">
           <div className="container-custom">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-3 max-w-xl mx-auto mb-8">
+              <TabsList className="grid w-full grid-cols-5 max-w-3xl mx-auto mb-8">
                 <TabsTrigger value="overview" className="flex items-center gap-2">
                   <History className="h-4 w-4" />
                   <span>Aperçu</span>
@@ -124,6 +222,14 @@ const ClientDashboard = () => {
                 <TabsTrigger value="payments" className="flex items-center gap-2">
                   <CreditCard className="h-4 w-4" />
                   <span>Paiements</span>
+                </TabsTrigger>
+                <TabsTrigger value="search" className="flex items-center gap-2">
+                  <Navigation className="h-4 w-4" />
+                  <span>Recherche</span>
+                </TabsTrigger>
+                <TabsTrigger value="shop" className="flex items-center gap-2">
+                  <ShoppingCart className="h-4 w-4" />
+                  <span>Boutique</span>
                 </TabsTrigger>
               </TabsList>
 
@@ -372,6 +478,106 @@ const ClientDashboard = () => {
               </TabsContent>
 
               <TabsContent value="payments">
+                <Card className="mb-8">
+                  <CardHeader>
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      <CardTitle>Mon portefeuille</CardTitle>
+                      <Dialog open={isWalletDialogOpen} onOpenChange={setIsWalletDialogOpen}>
+                        <DialogTrigger asChild>
+                          <Button>Recharger mon portefeuille</Button>
+                        </DialogTrigger>
+                        <DialogContent>
+                          <DialogHeader>
+                            <DialogTitle>Recharger mon portefeuille</DialogTitle>
+                            <DialogDescription>
+                              Choisissez votre méthode de paiement et entrez le montant à recharger.
+                            </DialogDescription>
+                          </DialogHeader>
+                          <div className="space-y-4 py-4">
+                            <div className="space-y-2">
+                              <label className="text-sm font-medium">Méthode de paiement</label>
+                              <Select value={selectedPaymentMethod} onValueChange={setSelectedPaymentMethod}>
+                                <SelectTrigger>
+                                  <SelectValue placeholder="Choisir une méthode de paiement" />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="mtn_money">MTN Mobile Money</SelectItem>
+                                  <SelectItem value="moov_money">Moov Money</SelectItem>
+                                  <SelectItem value="celtiis_cash">Celtiis Cash</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div className="space-y-2">
+                              <label className="text-sm font-medium">Montant (FCFA)</label>
+                              <Input 
+                                type="number" 
+                                placeholder="Entrez le montant" 
+                                value={rechargeAmount}
+                                onChange={(e) => setRechargeAmount(e.target.value)}
+                              />
+                            </div>
+                          </div>
+                          <DialogFooter>
+                            <Button variant="outline" onClick={() => setIsWalletDialogOpen(false)}>Annuler</Button>
+                            <Button onClick={handleRechargeWallet}>Procéder au paiement</Button>
+                          </DialogFooter>
+                        </DialogContent>
+                      </Dialog>
+                    </div>
+                    <CardDescription>
+                      Solde actuel: <span className="font-bold">25 000 FCFA</span>
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <Card>
+                          <CardHeader className="pb-2">
+                            <CardTitle className="text-sm font-medium flex items-center">
+                              <img src="/placeholder.svg" alt="MTN Money" className="w-5 h-5 mr-2" />
+                              MTN Mobile Money
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <Button variant="outline" className="w-full" onClick={() => {
+                              setSelectedPaymentMethod('mtn_money');
+                              setIsWalletDialogOpen(true);
+                            }}>Recharger</Button>
+                          </CardContent>
+                        </Card>
+                        <Card>
+                          <CardHeader className="pb-2">
+                            <CardTitle className="text-sm font-medium flex items-center">
+                              <img src="/placeholder.svg" alt="Moov Money" className="w-5 h-5 mr-2" />
+                              Moov Money
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <Button variant="outline" className="w-full" onClick={() => {
+                              setSelectedPaymentMethod('moov_money');
+                              setIsWalletDialogOpen(true);
+                            }}>Recharger</Button>
+                          </CardContent>
+                        </Card>
+                        <Card>
+                          <CardHeader className="pb-2">
+                            <CardTitle className="text-sm font-medium flex items-center">
+                              <img src="/placeholder.svg" alt="Celtiis Cash" className="w-5 h-5 mr-2" />
+                              Celtiis Cash
+                            </CardTitle>
+                          </CardHeader>
+                          <CardContent>
+                            <Button variant="outline" className="w-full" onClick={() => {
+                              setSelectedPaymentMethod('celtiis_cash');
+                              setIsWalletDialogOpen(true);
+                            }}>Recharger</Button>
+                          </CardContent>
+                        </Card>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
                 <Card>
                   <CardHeader>
                     <CardTitle>Historique des paiements</CardTitle>
@@ -419,6 +625,90 @@ const ClientDashboard = () => {
                         </TableBody>
                       </Table>
                     )}
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="search">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  <div className="lg:col-span-2">
+                    <Card className="mb-8">
+                      <CardHeader>
+                        <CardTitle>Radar de recherche de transporteurs</CardTitle>
+                        <CardDescription>Recherchez les transporteurs disponibles dans votre zone</CardDescription>
+                      </CardHeader>
+                      <CardContent className="h-[400px] relative">
+                        <ClientRadarMap isActive={isSearchingDrivers} />
+                        <div className="absolute bottom-4 right-4 flex gap-2">
+                          {!isSearchingDrivers ? (
+                            <Button onClick={startDriverSearch}>Démarrer la recherche</Button>
+                          ) : (
+                            <Button variant="destructive" onClick={stopDriverSearch}>Arrêter la recherche</Button>
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  <div>
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>Messagerie</CardTitle>
+                        <CardDescription>Communiquez avec vos transporteurs</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <MessagingPanel 
+                          currentChat={currentDriverChat}
+                          onSelectChat={setCurrentDriverChat}
+                          messageText={messageText}
+                          onMessageChange={setMessageText}
+                          onSendMessage={sendMessage}
+                        />
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="shop">
+                <Card className="mb-8">
+                  <CardHeader>
+                    <CardTitle>Boutique de livraisons</CardTitle>
+                    <CardDescription>Commandez une livraison de marchandises</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {shopLoading ? (
+                        Array(6).fill(0).map((_, i) => (
+                          <Card key={i} className="overflow-hidden">
+                            <Skeleton className="h-40 w-full" />
+                            <CardContent className="p-4">
+                              <Skeleton className="h-4 w-3/4 mb-2" />
+                              <Skeleton className="h-4 w-full mb-4" />
+                              <Skeleton className="h-8 w-full" />
+                            </CardContent>
+                          </Card>
+                        ))
+                      ) : shopItems?.map((item) => (
+                        <Card key={item.id} className="overflow-hidden">
+                          <div className="h-40 bg-gray-100 relative">
+                            <img 
+                              src={item.image_url || '/placeholder.svg'} 
+                              alt={item.name} 
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <CardContent className="p-4">
+                            <h3 className="font-semibold text-lg mb-1">{item.name}</h3>
+                            <p className="text-sm text-gray-500 mb-2">{item.description}</p>
+                            <div className="flex items-center justify-between mb-4">
+                              <span className="font-bold">{item.price.toLocaleString('fr-FR')} FCFA</span>
+                            </div>
+                            <Button className="w-full">Commander</Button>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
                   </CardContent>
                 </Card>
               </TabsContent>
