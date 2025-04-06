@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -61,6 +62,13 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
+				},
+				zempro: {
+					blue: '#0057B8',
+					orange: '#FF6B00',
+					lightBlue: '#3A89D9',
+					gray: '#F5F5F5',
+					darkGray: '#333333'
 				}
 			},
 			borderRadius: {
