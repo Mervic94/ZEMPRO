@@ -50,6 +50,44 @@ export type Database = {
           },
         ]
       }
+      payments: {
+        Row: {
+          amount: number | null
+          created_at: string | null
+          id: string
+          payment_method: string | null
+          ride_id: string | null
+          status: string | null
+          user_id: string | null
+        }
+        Insert: {
+          amount?: number | null
+          created_at?: string | null
+          id?: string
+          payment_method?: string | null
+          ride_id?: string | null
+          status?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          amount?: number | null
+          created_at?: string | null
+          id?: string
+          payment_method?: string | null
+          ride_id?: string | null
+          status?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_ride_id_fkey"
+            columns: ["ride_id"]
+            isOneToOne: false
+            referencedRelation: "ride_history"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       peak_hours: {
         Row: {
           created_at: string | null
@@ -100,6 +138,80 @@ export type Database = {
           price_per_km?: number
         }
         Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string | null
+          full_name: string | null
+          id: string
+          phone: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          full_name?: string | null
+          id: string
+          phone?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+        }
+        Relationships: []
+      }
+      ride_history: {
+        Row: {
+          created_at: string | null
+          distance: number | null
+          driver_id: string | null
+          dropoff_location: string
+          end_time: string | null
+          id: string
+          pickup_location: string
+          price: number | null
+          rating: number | null
+          start_time: string | null
+          status: string | null
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          distance?: number | null
+          driver_id?: string | null
+          dropoff_location: string
+          end_time?: string | null
+          id?: string
+          pickup_location: string
+          price?: number | null
+          rating?: number | null
+          start_time?: string | null
+          status?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          distance?: number | null
+          driver_id?: string | null
+          dropoff_location?: string
+          end_time?: string | null
+          id?: string
+          pickup_location?: string
+          price?: number | null
+          rating?: number | null
+          start_time?: string | null
+          status?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ride_history_driver_id_fkey"
+            columns: ["driver_id"]
+            isOneToOne: false
+            referencedRelation: "drivers"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       scheduled_rides: {
         Row: {
@@ -176,6 +288,44 @@ export type Database = {
             columns: ["zone_id"]
             isOneToOne: false
             referencedRelation: "pricing_zones"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vehicles: {
+        Row: {
+          color: string | null
+          created_at: string | null
+          driver_id: string | null
+          id: string
+          license_plate: string
+          model: string
+          year: number | null
+        }
+        Insert: {
+          color?: string | null
+          created_at?: string | null
+          driver_id?: string | null
+          id?: string
+          license_plate: string
+          model: string
+          year?: number | null
+        }
+        Update: {
+          color?: string | null
+          created_at?: string | null
+          driver_id?: string | null
+          id?: string
+          license_plate?: string
+          model?: string
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vehicles_driver_id_fkey"
+            columns: ["driver_id"]
+            isOneToOne: false
+            referencedRelation: "drivers"
             referencedColumns: ["id"]
           },
         ]

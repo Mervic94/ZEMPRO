@@ -1,6 +1,8 @@
 
 import React from 'react';
 import { Truck, Package, Navigation, Users, ShieldCheck, Clock } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Link } from 'react-router-dom';
 
 const serviceItems = [
   {
@@ -54,6 +56,12 @@ const Services = () => {
               <p className="text-gray-600">{service.description}</p>
             </div>
           ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <Button asChild size="lg" className="bg-zempro-blue hover:bg-zempro-blue/90">
+            <Link to="/services">Voir tous nos services</Link>
+          </Button>
         </div>
       </div>
     </section>
