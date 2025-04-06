@@ -273,8 +273,9 @@ const TransporteurDashboard = () => {
                           <SelectContent>
                             <SelectItem value="all">Tous</SelectItem>
                             <SelectItem value="pending">En attente</SelectItem>
-                            <SelectItem value="accepted">Acceptés</SelectItem>
-                            <SelectItem value="in_progress">En cours</SelectItem>
+                            <SelectItem value="confirmed">Confirmés</SelectItem>
+                            <SelectItem value="completed">Terminés</SelectItem>
+                            <SelectItem value="cancelled">Annulés</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
@@ -319,11 +320,11 @@ const TransporteurDashboard = () => {
                                   {ride.status === 'pending' && (
                                     <Button size="sm" className="mr-2">Accepter</Button>
                                   )}
-                                  {ride.status === 'accepted' && (
+                                  {ride.status === 'confirmed' && (
                                     <Button size="sm" className="mr-2">Démarrer</Button>
                                   )}
-                                  {ride.status === 'in_progress' && (
-                                    <Button size="sm" className="mr-2">Terminer</Button>
+                                  {ride.status === 'completed' && (
+                                    <Button size="sm" variant="outline" className="mr-2">Détails</Button>
                                   )}
                                 </TableCell>
                               </TableRow>
