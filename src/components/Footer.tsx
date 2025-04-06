@@ -44,10 +44,10 @@ const Footer = () => {
                 <Link to="/contact" className="text-gray-300 hover:text-white transition-colors">Contact</Link>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">Tarifs</a>
+                <Link to="/tarifs" className="text-gray-300 hover:text-white transition-colors">Tarifs</Link>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">FAQ</a>
+                <Link to="/faq" className="text-gray-300 hover:text-white transition-colors">FAQ</Link>
               </li>
             </ul>
           </div>
@@ -56,22 +56,22 @@ const Footer = () => {
             <h3 className="text-lg font-semibold mb-6">Services</h3>
             <ul className="space-y-3">
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">Transport de marchandises</a>
+                <Link to="/services/transport-marchandises" className="text-gray-300 hover:text-white transition-colors">Transport de marchandises</Link>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">Livraison express</a>
+                <Link to="/services/livraison-express" className="text-gray-300 hover:text-white transition-colors">Livraison express</Link>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">Transport de personnes</a>
+                <Link to="/services/transport-personnes" className="text-gray-300 hover:text-white transition-colors">Transport de personnes</Link>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">Services corporatifs</a>
+                <Link to="/services/services-corporatifs" className="text-gray-300 hover:text-white transition-colors">Services corporatifs</Link>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">Entreposage</a>
+                <Link to="/services/entreposage" className="text-gray-300 hover:text-white transition-colors">Entreposage</Link>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors">Logistique internationale</a>
+                <Link to="/services/logistique-internationale" className="text-gray-300 hover:text-white transition-colors">Logistique internationale</Link>
               </li>
             </ul>
           </div>
@@ -102,15 +102,15 @@ const Footer = () => {
             © {new Date().getFullYear()} ZEMPRO. Tous droits réservés.
           </p>
           <div className="flex space-x-6">
-            <a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">
+            <Link to="/conditions" className="text-gray-400 hover:text-white text-sm transition-colors">
               Conditions d'utilisation
-            </a>
-            <a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">
+            </Link>
+            <Link to="/confidentialite" className="text-gray-400 hover:text-white text-sm transition-colors">
               Politique de confidentialité
-            </a>
-            <a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">
+            </Link>
+            <Link to="/cookies" className="text-gray-400 hover:text-white text-sm transition-colors">
               Cookies
-            </a>
+            </Link>
           </div>
         </div>
       </div>

@@ -9,6 +9,16 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Services from "./pages/Services";
 import NotFound from "./pages/NotFound";
+import Tarifs from "./pages/Tarifs";
+import FAQ from "./pages/FAQ";
+import TransportMarchandises from "./pages/services/TransportMarchandises";
+import LivraisonExpress from "./pages/services/LivraisonExpress";
+import TransportPersonnes from "./pages/services/TransportPersonnes";
+import ServicesCorporatifs from "./pages/services/ServicesCorporatifs";
+import Entreposage from "./pages/services/Entreposage";
+import LogistiqueInternationale from "./pages/services/LogistiqueInternationale";
+import ClientDashboard from "./pages/dashboard/ClientDashboard";
+import TransporteurDashboard from "./pages/dashboard/TransporteurDashboard";
 
 const queryClient = new QueryClient();
 
@@ -23,6 +33,16 @@ const App = () => (
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/tarifs" element={<Tarifs />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/services/transport-marchandises" element={<TransportMarchandises />} />
+          <Route path="/services/livraison-express" element={<LivraisonExpress />} />
+          <Route path="/services/transport-personnes" element={<TransportPersonnes />} />
+          <Route path="/services/services-corporatifs" element={<ServicesCorporatifs />} />
+          <Route path="/services/entreposage" element={<Entreposage />} />
+          <Route path="/services/logistique-internationale" element={<LogistiqueInternationale />} />
+          <Route path="/dashboard/client" element={<ClientDashboard />} />
+          <Route path="/dashboard/transporteur" element={<TransporteurDashboard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
