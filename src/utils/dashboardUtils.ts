@@ -25,3 +25,13 @@ export const showToast = (title: string, description: string, variant?: "default
     variant: variant || "default",
   };
 };
+
+/**
+ * ZEMPRO brand colors
+ */
+export const brandColors = {
+  blue: '#0051A1',  // Primary blue from the logo
+  red: '#E6323F',   // Red from the logo
+  yellow: '#FFC72C' // Yellow from the logo
+};
+
