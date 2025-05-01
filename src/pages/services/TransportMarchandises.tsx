@@ -18,7 +18,7 @@ const TransportMarchandises = () => {
       
       <div className="space-y-3 my-6">
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Transport sur mesure</h3>
             <p className="text-gray-600">Véhicules adaptés à tout type de marchandises, du petit colis aux charges lourdes.</p>
@@ -26,7 +26,7 @@ const TransportMarchandises = () => {
         </div>
         
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Suivi en temps réel</h3>
             <p className="text-gray-600">Suivez vos marchandises à chaque étape du transport grâce à notre système GPS.</p>
@@ -34,7 +34,7 @@ const TransportMarchandises = () => {
         </div>
         
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Assurance complète</h3>
             <p className="text-gray-600">Toutes vos marchandises sont assurées pendant le transport pour une tranquillité d'esprit totale.</p>
@@ -42,7 +42,7 @@ const TransportMarchandises = () => {
         </div>
         
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Service express</h3>
             <p className="text-gray-600">Options de livraison express disponibles pour vos besoins urgents.</p>

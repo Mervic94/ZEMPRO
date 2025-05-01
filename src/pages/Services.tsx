@@ -38,7 +38,7 @@ const Services = () => {
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-grow">
-        <section className="bg-zempro-blue py-16">
+        <section className="bg-zempro-green py-16">
           <div className="container-custom text-center">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Nos Services</h1>
             <p className="text-xl text-white/80 max-w-3xl mx-auto">

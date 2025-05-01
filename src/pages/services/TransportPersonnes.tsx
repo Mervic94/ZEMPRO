@@ -19,7 +19,7 @@ const TransportPersonnes = () => {
       
       <div className="space-y-3 my-6">
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Confort optimal</h3>
             <p className="text-gray-600">Véhicules climatisés et parfaitement entretenus pour votre confort.</p>
@@ -27,7 +27,7 @@ const TransportPersonnes = () => {
         </div>
         
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Chauffeurs professionnels</h3>
             <p className="text-gray-600">Des chauffeurs formés, ponctuels et courtois pour une expérience de qualité.</p>
@@ -35,7 +35,7 @@ const TransportPersonnes = () => {
         </div>
         
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Options spéciales</h3>
             <p className="text-gray-600">Véhicules adaptés aux personnes à mobilité réduite et services sur mesure.</p>

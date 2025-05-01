@@ -19,7 +19,7 @@ const Entreposage = () => {
       
       <div className="space-y-3 my-6">
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Espaces adaptés</h3>
             <p className="text-gray-600">Différentes tailles d'unités de stockage pour répondre à vos besoins spécifiques.</p>
@@ -27,7 +27,7 @@ const Entreposage = () => {
         </div>
         
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Sécurité maximale</h3>
             <p className="text-gray-600">Systèmes de surveillance 24/7, accès contrôlé et sécurité renforcée pour vos biens.</p>
@@ -35,7 +35,7 @@ const Entreposage = () => {
         </div>
         
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Conditions contrôlées</h3>
             <p className="text-gray-600">Options de stockage à température et humidité contrôlées pour marchandises sensibles.</p>
@@ -43,7 +43,7 @@ const Entreposage = () => {
         </div>
         
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Gestion des stocks</h3>
             <p className="text-gray-600">Services de gestion d'inventaire et plateforme en ligne pour suivre vos marchandises.</p>

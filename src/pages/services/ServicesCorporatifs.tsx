@@ -18,7 +18,7 @@ const ServicesCorporatifs = () => {
       
       <div className="space-y-3 my-6">
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Contrats entreprise</h3>
             <p className="text-gray-600">Tarifs préférentiels et conditions adaptées pour les entreprises avec contrat.</p>
@@ -26,7 +26,7 @@ const ServicesCorporatifs = () => {
         </div>
         
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Navettes d'entreprise</h3>
             <p className="text-gray-600">Service de navette régulier pour vos employés entre différents sites ou depuis les transports publics.</p>
@@ -34,7 +34,7 @@ const ServicesCorporatifs = () => {
         </div>
         
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Transport VIP</h3>
             <p className="text-gray-600">Service premium pour vos clients, partenaires et dirigeants.</p>
@@ -42,7 +42,7 @@ const ServicesCorporatifs = () => {
         </div>
         
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Logistique d'événements</h3>
             <p className="text-gray-600">Organisation de la logistique transport pour vos événements d'entreprise.</p>

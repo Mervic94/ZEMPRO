@@ -17,7 +17,7 @@ const ServicePageTemplate = ({ title, description, children, imageSrc }: Service
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-grow">
-        <section className="bg-zempro-blue py-16">
+        <section className="bg-zempro-green py-16">
           <div className="container-custom text-center">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">{title}</h1>
             <p className="text-xl text-white/80 max-w-3xl mx-auto">
@@ -46,9 +46,9 @@ const ServicePageTemplate = ({ title, description, children, imageSrc }: Service
                 {children}
                 <div className="mt-8 flex flex-wrap gap-4">
                   <Button asChild size="lg">
-                    <Link to="/tarifs">Consulter nos tarifs</Link>
+                    <Link to="/tarifs" className="hover:text-white transition-colors">Consulter nos tarifs</Link>
                   </Button>
-                  <Button asChild variant="outline" size="lg">
+                  <Button asChild variant="outline" size="lg" className="hover:text-zempro-red">
                     <Link to="/contact">Nous contacter</Link>
                   </Button>
                 </div>

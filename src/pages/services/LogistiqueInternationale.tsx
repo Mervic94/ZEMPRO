@@ -19,7 +19,7 @@ const LogistiqueInternationale = () => {
       
       <div className="space-y-3 my-6">
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Transport multimodal</h3>
             <p className="text-gray-600">Solutions combinant transport terrestre, maritime et aérien pour une efficacité optimale.</p>
@@ -27,7 +27,7 @@ const LogistiqueInternationale = () => {
         </div>
         
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Gestion douanière</h3>
             <p className="text-gray-600">Prise en charge complète des formalités douanières et des procédures d'importation/exportation.</p>
@@ -35,7 +35,7 @@ const LogistiqueInternationale = () => {
         </div>
         
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Réseau international</h3>
             <p className="text-gray-600">Partenaires fiables dans plus de 50 pays pour une couverture globale de vos besoins.</p>
@@ -43,7 +43,7 @@ const LogistiqueInternationale = () => {
         </div>
         
         <div className="flex items-start gap-3">
-          <CheckCircle className="h-6 w-6 text-zempro-blue flex-shrink-0 mt-0.5" />
+          <CheckCircle className="h-6 w-6 text-zempro-green flex-shrink-0 mt-0.5" />
           <div>
             <h3 className="font-semibold">Suivi international</h3>
             <p className="text-gray-600">Plateforme de suivi en temps réel de vos expéditions internationales.</p>
