@@ -2,10 +2,11 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Button } from "@/components/ui/button";
+import logoImage from '@/assets/logo.png';
 
 const Hero = () => {
   return (
-    <section className="bg-gradient-to-r from-zempro-blue to-zempro-lightBlue text-white py-16 md:py-24">
+    <section className="bg-gradient-to-r from-zempro-green to-emerald-600 text-white py-16 md:py-24">
       <div className="container-custom">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="order-2 md:order-1">
@@ -16,7 +17,7 @@ const Hero = () => {
               Une plateforme intégrée pour tous vos besoins de transport, de livraison et de logistique. Simple, rapide et fiable.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button className="btn-secondary" size="lg">
+              <Button className="bg-zempro-gold text-black hover:bg-amber-300 transition-colors" size="lg">
                 Commander maintenant
               </Button>
               <Button variant="outline" size="lg" className="bg-white/10 hover:bg-white/20 text-white border-white">
@@ -26,12 +27,10 @@ const Hero = () => {
           </div>
           <div className="order-1 md:order-2 flex justify-center">
             <div className="relative w-full max-w-md">
-              <div className="aspect-[4/3] rounded-2xl bg-white/10 p-4 backdrop-blur-sm shadow-xl border border-white/20">
-                <div className="h-full w-full rounded-xl bg-gradient-to-br from-white/30 to-white/10 flex items-center justify-center">
-                  <div className="text-4xl font-bold">ZEMPRO</div>
-                </div>
+              <div className="aspect-[4/3] rounded-2xl bg-white/10 p-6 backdrop-blur-sm shadow-xl border border-white/20 flex items-center justify-center">
+                <img src={logoImage} alt="ZEMPRO Logo" className="w-full max-w-[200px]" />
               </div>
-              <div className="absolute -bottom-6 -right-6 h-24 w-24 rounded-full bg-zempro-orange flex items-center justify-center text-white font-bold text-lg shadow-lg">
+              <div className="absolute -bottom-6 -right-6 h-24 w-24 rounded-full bg-zempro-red flex items-center justify-center text-white font-bold text-lg shadow-lg">
                 24/7
               </div>
             </div>

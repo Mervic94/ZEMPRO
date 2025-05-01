@@ -14,10 +14,10 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 212 100% 36%; /* ZEMPRO Blue */
+    --primary: 142 100% 28%; /* ZEMPRO Green */
     --primary-foreground: 210 40% 98%;
 
-    --secondary: 27 100% 50%; /* ZEMPRO Orange */
+    --secondary: 45 100% 50%; /* ZEMPRO Gold */
     --secondary-foreground: 210 40% 98%;
 
     --muted: 210 40% 96.1%;
@@ -53,11 +53,11 @@
   }
   
   .btn-primary {
-    @apply bg-zempro-blue hover:bg-zempro-lightBlue text-white font-semibold py-3 px-6 rounded-md transition-all duration-200;
+    @apply bg-zempro-green hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-md transition-all duration-200;
   }
   
   .btn-secondary {
-    @apply bg-zempro-orange hover:opacity-90 text-white font-semibold py-3 px-6 rounded-md transition-all duration-200;
+    @apply bg-zempro-gold hover:opacity-90 text-black font-semibold py-3 px-6 rounded-md transition-all duration-200;
   }
   
   .section-padding {

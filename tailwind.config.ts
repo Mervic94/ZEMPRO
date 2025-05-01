@@ -64,11 +64,11 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				zempro: {
-					blue: '#0057B8',
-					orange: '#FF6B00',
-					lightBlue: '#3A89D9',
-					gray: '#F5F5F5',
-					darkGray: '#333333'
+					green: '#009035',   // Nouveau vert du logo à la place du bleu
+					gold: '#FFD700',    // Jaune d'or du logo à la place de l'orange
+					red: '#E6323F',     // Rouge du logo conservé
+					gray: '#F5F5F5',    // Gris conservé
+					darkGray: '#333333' // Gris foncé conservé
 				}
 			},
 			borderRadius: {

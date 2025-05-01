@@ -30,8 +30,7 @@ export const showToast = (title: string, description: string, variant?: "default
  * ZEMPRO brand colors
  */
 export const brandColors = {
-  blue: '#0051A1',  // Primary blue from the logo
-  red: '#E6323F',   // Red from the logo
-  yellow: '#FFC72C' // Yellow from the logo
+  green: '#009035',   // Vert du logo (remplace le bleu)
+  gold: '#FFD700',    // Jaune d'or du logo (remplace l'orange)
+  red: '#E6323F'      // Rouge du logo
 };
-

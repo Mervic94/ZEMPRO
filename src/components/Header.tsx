@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { Button } from "@/components/ui/button";
+import logoImage from '@/assets/logo.png';
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -16,21 +17,21 @@ const Header = () => {
       <div className="container-custom flex justify-between items-center py-4">
         {/* Logo */}
         <Link to="/" className="flex items-center">
-          <span className="text-2xl font-bold text-zempro-blue">ZEM<span className="text-zempro-orange">PRO</span></span>
+          <img src={logoImage} alt="ZEMPRO Logo" className="h-10 mr-2" />
         </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center space-x-8">
-          <Link to="/" className="font-medium text-gray-700 hover:text-zempro-blue transition-colors">
+          <Link to="/" className="font-medium text-gray-700 hover:text-zempro-green transition-colors">
             Accueil
           </Link>
-          <Link to="/about" className="font-medium text-gray-700 hover:text-zempro-blue transition-colors">
+          <Link to="/about" className="font-medium text-gray-700 hover:text-zempro-green transition-colors">
             À propos
           </Link>
-          <Link to="/services" className="font-medium text-gray-700 hover:text-zempro-blue transition-colors">
+          <Link to="/services" className="font-medium text-gray-700 hover:text-zempro-green transition-colors">
             Services
           </Link>
-          <Link to="/contact" className="font-medium text-gray-700 hover:text-zempro-blue transition-colors">
+          <Link to="/contact" className="font-medium text-gray-700 hover:text-zempro-green transition-colors">
             Contact
           </Link>
           <Button asChild className="btn-primary">
@@ -53,28 +54,28 @@ const Header = () => {
           <div className="container-custom py-4 flex flex-col space-y-4">
             <Link 
               to="/" 
-              className="font-medium text-gray-700 hover:text-zempro-blue py-2"
+              className="font-medium text-gray-700 hover:text-zempro-green py-2"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Accueil
             </Link>
             <Link 
               to="/about" 
-              className="font-medium text-gray-700 hover:text-zempro-blue py-2"
+              className="font-medium text-gray-700 hover:text-zempro-green py-2"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               À propos
             </Link>
             <Link 
               to="/services" 
-              className="font-medium text-gray-700 hover:text-zempro-blue py-2"
+              className="font-medium text-gray-700 hover:text-zempro-green py-2"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Services
             </Link>
             <Link 
               to="/contact" 
-              className="font-medium text-gray-700 hover:text-zempro-blue py-2"
+              className="font-medium text-gray-700 hover:text-zempro-green py-2"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Contact
