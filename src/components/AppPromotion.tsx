@@ -61,7 +61,7 @@ const AppPromotion = () => {
           <div className="flex justify-center">
             <div className="relative">
               <div className="w-64 h-[500px] bg-black rounded-[40px] border-[8px] border-gray-800 shadow-xl relative z-10 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-zempro-green to-zempro-darkGray opacity-30"></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-teal-500 to-zempro-darkGray opacity-30"></div>
                 <div className="absolute inset-0 flex flex-col items-center justify-start pt-8">
                   <div className="w-16 h-1 rounded-full bg-gray-700 mb-4"></div>
                   <AppPreviewCarousel slides={appSlides} />

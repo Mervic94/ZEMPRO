@@ -21,6 +21,7 @@ import ClientDashboard from "./pages/dashboard/ClientDashboard";
 import TransporteurDashboard from "./pages/dashboard/TransporteurDashboard";
 import ShopPage from "./pages/ShopPage";
 import OrderPage from "./pages/OrderPage";
+import Auth from "./pages/Auth";
 
 const queryClient = new QueryClient();
 
@@ -39,6 +40,7 @@ const App = () => (
           <Route path="/faq" element={<FAQ />} />
           <Route path="/shop" element={<ShopPage />} />
           <Route path="/order/:id" element={<OrderPage />} />
+          <Route path="/auth" element={<Auth />} />
           <Route path="/services/transport-marchandises" element={<TransportMarchandises />} />
           <Route path="/services/livraison-express" element={<LivraisonExpress />} />
           <Route path="/services/transport-personnes" element={<TransportPersonnes />} />

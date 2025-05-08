@@ -1,6 +1,14 @@
 
 import React, { useEffect, useRef } from 'react';
 
+// Define types for Google Maps API
+declare global {
+  interface Window {
+    google: any;
+    initGoogleMap: () => void;
+  }
+}
+
 interface GoogleMapProps {
   address: string;
 }
@@ -13,10 +21,10 @@ const GoogleMap = ({ address }: GoogleMapProps) => {
     const initMap = () => {
       if (!mapRef.current) return;
       
-      const geocoder = new google.maps.Geocoder();
-      geocoder.geocode({ address }, (results, status) => {
+      const geocoder = new window.google.maps.Geocoder();
+      geocoder.geocode({ address }, (results: any, status: string) => {
         if (status === 'OK' && results && results[0]) {
-          const map = new google.maps.Map(mapRef.current, {
+          const map = new window.google.maps.Map(mapRef.current, {
             center: results[0].geometry.location,
             zoom: 16,
             mapTypeControl: true,
@@ -25,10 +33,10 @@ const GoogleMap = ({ address }: GoogleMapProps) => {
           });
           
           // Add a marker for the location
-          new google.maps.Marker({
+          new window.google.maps.Marker({
             map,
             position: results[0].geometry.location,
-            animation: google.maps.Animation.DROP,
+            animation: window.google.maps.Animation.DROP,
             title: address,
           });
         } else {
