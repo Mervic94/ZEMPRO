@@ -1,13 +1,33 @@
 
 import React, { useState, useEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Input } from '@/components/ui/input';
-import { ShoppingCart } from 'lucide-react';
+import { ShoppingCart, Package, Clock, FileText, Coffee, Home } from 'lucide-react';
+
+// Define item images
+const itemImages = {
+  "Colis Standard": "/images/colis-standard.jpg",
+  "Colis Volumineux": "/images/colis-volumineux.jpg",
+  "Livraison Express": "/images/livraison-express.jpg",
+  "Livraison Alimentaire": "/images/livraison-alimentaire.jpg",
+  "Transport de Documents": "/images/transport-documents.jpg",
+  "Déménagement": "/images/demenagement.jpg"
+};
+
+// Define item icons
+const itemIcons = {
+  "Colis Standard": <Package className="h-6 w-6 text-zempro-green" />,
+  "Colis Volumineux": <Package className="h-6 w-6 text-zempro-gold" />,
+  "Livraison Express": <Clock className="h-6 w-6 text-zempro-red" />,
+  "Livraison Alimentaire": <Coffee className="h-6 w-6 text-zempro-green" />,
+  "Transport de Documents": <FileText className="h-6 w-6 text-zempro-green" />,
+  "Déménagement": <Home className="h-6 w-6 text-zempro-gold" />
+};
 
 const ShopPage = () => {
   const [shopItems, setShopItems] = useState([]);
@@ -57,7 +77,7 @@ const ShopPage = () => {
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-grow">
-        <section className="bg-zempro-blue py-16">
+        <section className="bg-zempro-green py-16">
           <div className="container-custom text-center">
             <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Boutique de Livraisons</h1>
             <p className="text-xl text-white/80 max-w-3xl mx-auto">
@@ -109,10 +129,13 @@ const ShopPage = () => {
                     <Card key={item.id} className="overflow-hidden">
                       <div className="h-40 bg-gray-100 relative">
                         <img 
-                          src={item.image_url || '/placeholder.svg'} 
+                          src={itemImages[item.name] || '/placeholder.svg'} 
                           alt={item.name} 
                           className="w-full h-full object-cover"
                         />
+                        <div className="absolute top-4 left-4 h-10 w-10 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center">
+                          {itemIcons[item.name] || <Package className="h-6 w-6 text-zempro-green" />}
+                        </div>
                       </div>
                       <CardContent className="p-4">
                         <h3 className="font-semibold text-lg mb-1">{item.name}</h3>
@@ -120,7 +143,9 @@ const ShopPage = () => {
                         <div className="flex items-center justify-between mb-4">
                           <span className="font-bold">{item.price?.toLocaleString('fr-FR')} FCFA</span>
                         </div>
-                        <Button className="w-full">Commander</Button>
+                        <Link to={`/order/${item.id}`}>
+                          <Button className="w-full hover:bg-zempro-red transition-colors">Commander</Button>
+                        </Link>
                       </CardContent>
                     </Card>
                   ))}

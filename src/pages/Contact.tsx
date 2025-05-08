@@ -5,6 +5,7 @@ import Footer from '@/components/Footer';
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
+import GoogleMap from '@/components/GoogleMap';
 
 const Contact = () => {
   const { toast } = useToast();
@@ -41,13 +42,15 @@ const Contact = () => {
     });
   };
 
+  const address = 'Rue 18 Avenue Amazone, Cotonou, Bénin';
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="bg-zempro-blue text-white py-20">
+        <section className="bg-zempro-green text-white py-20">
           <div className="container-custom">
             <div className="max-w-3xl mx-auto text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6">Contactez-nous</h1>
@@ -69,27 +72,27 @@ const Contact = () => {
                 <div className="space-y-6">
                   <div className="flex items-start">
                     <div className="h-12 w-12 rounded-full bg-zempro-gray flex items-center justify-center mr-4 flex-shrink-0">
-                      <MapPin className="h-6 w-6 text-zempro-blue" />
+                      <MapPin className="h-6 w-6 text-zempro-green" />
                     </div>
                     <div>
                       <h3 className="text-lg font-semibold mb-1">Adresse</h3>
-                      <p className="text-gray-600">123 Avenue Principale, Ville, Pays</p>
+                      <p className="text-gray-600">{address}</p>
                     </div>
                   </div>
                   
                   <div className="flex items-start">
                     <div className="h-12 w-12 rounded-full bg-zempro-gray flex items-center justify-center mr-4 flex-shrink-0">
-                      <Phone className="h-6 w-6 text-zempro-blue" />
+                      <Phone className="h-6 w-6 text-zempro-green" />
                     </div>
                     <div>
                       <h3 className="text-lg font-semibold mb-1">Téléphone</h3>
-                      <p className="text-gray-600">+123 456 7890</p>
+                      <p className="text-gray-600">+229 01 681 226 50</p>
                     </div>
                   </div>
                   
                   <div className="flex items-start">
                     <div className="h-12 w-12 rounded-full bg-zempro-gray flex items-center justify-center mr-4 flex-shrink-0">
-                      <Mail className="h-6 w-6 text-zempro-blue" />
+                      <Mail className="h-6 w-6 text-zempro-green" />
                     </div>
                     <div>
                       <h3 className="text-lg font-semibold mb-1">Email</h3>
@@ -99,7 +102,7 @@ const Contact = () => {
                   
                   <div className="flex items-start">
                     <div className="h-12 w-12 rounded-full bg-zempro-gray flex items-center justify-center mr-4 flex-shrink-0">
-                      <Clock className="h-6 w-6 text-zempro-blue" />
+                      <Clock className="h-6 w-6 text-zempro-green" />
                     </div>
                     <div>
                       <h3 className="text-lg font-semibold mb-1">Heures d'ouverture</h3>
@@ -124,7 +127,7 @@ const Contact = () => {
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-zempro-blue"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-zempro-green"
                         placeholder="Votre nom"
                         required
                       />
@@ -138,7 +141,7 @@ const Contact = () => {
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-zempro-blue"
+                        className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-zempro-green"
                         placeholder="votre@email.com"
                         required
                       />
@@ -152,7 +155,7 @@ const Contact = () => {
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-zempro-blue"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-zempro-green"
                       required
                     >
                       <option value="">Sélectionnez un sujet</option>
@@ -172,13 +175,13 @@ const Contact = () => {
                       value={formData.message}
                       onChange={handleChange}
                       rows={6}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-zempro-blue"
+                      className="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-zempro-green"
                       placeholder="Votre message ici..."
                       required
                     ></textarea>
                   </div>
                   
-                  <Button type="submit" className="btn-primary w-full md:w-auto" size="lg">
+                  <Button type="submit" className="btn-primary w-full md:w-auto hover:bg-zempro-red transition-colors" size="lg">
                     Envoyer le message <Send className="ml-2 h-5 w-5" />
                   </Button>
                 </form>
@@ -189,17 +192,7 @@ const Contact = () => {
         
         {/* Map Section */}
         <section className="h-96 bg-zempro-gray">
-          <div className="h-full w-full flex items-center justify-center">
-            <div className="text-center px-4">
-              <h3 className="text-2xl font-bold mb-4 text-zempro-blue">Carte interactive</h3>
-              <p className="text-gray-600 mb-4">
-                Une carte Google Maps serait intégrée ici dans une implémentation réelle
-              </p>
-              <Button className="btn-primary">
-                Voir sur Google Maps
-              </Button>
-            </div>
-          </div>
+          <GoogleMap address={address} />
         </section>
       </main>
       
