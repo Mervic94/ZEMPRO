@@ -3,6 +3,7 @@ import React from 'react';
 import { Truck, Package, Navigation, Users, ShieldCheck, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+import ServiceItem from './ServiceItem';
 
 const serviceItems = [
   {
@@ -50,11 +51,12 @@ const Services = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {serviceItems.map((service, index) => (
-            <div key={index} className="bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 flex flex-col items-center text-center">
-              <div className="mb-6 p-4 rounded-full bg-zempro-gray">{service.icon}</div>
-              <h3 className="text-xl font-bold mb-4 text-zempro-darkGray">{service.title}</h3>
-              <p className="text-gray-600">{service.description}</p>
-            </div>
+            <ServiceItem
+              key={index}
+              icon={service.icon}
+              title={service.title}
+              description={service.description}
+            />
           ))}
         </div>
 
