@@ -19,7 +19,7 @@ const Contact = () => {
       <main className="flex-grow">
         <ContactHero />
         
-        <section className="section-padding bg-white">
+        <section className="section-padding bg-white py-16">
           <div className="container-custom">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
               <ContactInfo address={address} phone={phone} email={email} />

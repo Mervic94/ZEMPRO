@@ -11,9 +11,10 @@ declare global {
 
 interface GoogleMapProps {
   address: string;
+  onLoad?: () => void;
 }
 
-const GoogleMap = ({ address }: GoogleMapProps) => {
+const GoogleMap = ({ address, onLoad }: GoogleMapProps) => {
   const mapRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
@@ -39,6 +40,11 @@ const GoogleMap = ({ address }: GoogleMapProps) => {
             animation: window.google.maps.Animation.DROP,
             title: address,
           });
+          
+          // Call onLoad callback if provided
+          if (onLoad) {
+            onLoad();
+          }
         } else {
           console.error('Geocode was not successful for the following reason:', status);
         }
@@ -61,7 +67,7 @@ const GoogleMap = ({ address }: GoogleMapProps) => {
     return () => {
       window.initGoogleMap = undefined;
     };
-  }, [address]);
+  }, [address, onLoad]);
 
   return (
     <div ref={mapRef} className="w-full h-full rounded-lg shadow-md border border-gray-200" />
