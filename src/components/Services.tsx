@@ -41,30 +41,27 @@ const serviceItems = [
     title: "Disponibilité 24/7",
     description: "Nos services sont disponibles à tout moment, pour répondre à vos besoins urgents.",
     link: "/services"
-  }
-];
-
-const additionalServices = [
+  },
   {
-    icon: <ShoppingCart className="h-12 w-12 text-white" />,
+    icon: <ShoppingCart className="h-12 w-12 text-zempro-red" />,
     title: "Livraison de l'épicerie",
     description: "Faites-vous livrer vos courses et produits d'épicerie directement à votre domicile.",
     link: "/services/livraison-epicerie"
   },
   {
-    icon: <Utensils className="h-12 w-12 text-white" />,
+    icon: <Utensils className="h-12 w-12 text-zempro-red" />,
     title: "Livraison de nourriture et de repas",
     description: "Commandez vos repas préférés de restaurants partenaires et recevez-les à domicile.",
     link: "/services/livraison-nourriture"
   },
   {
-    icon: <Truck className="h-12 w-12 text-white" />,
+    icon: <Truck className="h-12 w-12 text-zempro-red" />,
     title: "Logistique et autres prestations d'e-commerce",
     description: "Solutions logistiques complètes pour votre activité d'e-commerce.",
     link: "/services/logistique-ecommerce"
   },
   {
-    icon: <Wallet className="h-12 w-12 text-white" />,
+    icon: <Wallet className="h-12 w-12 text-zempro-red" />,
     title: "Portefeuille et paiements sans espèces",
     description: "Effectuez vos paiements de manière sécurisée et sans contact via notre application.",
     link: "/services/paiements"
@@ -92,28 +89,6 @@ const Services = () => {
               link={service.link}
             />
           ))}
-        </div>
-
-        <div className="mt-20 bg-zempro-green py-16 rounded-xl">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white mb-4">Services additionnels</h2>
-            <div className="w-20 h-1 bg-white mx-auto"></div>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 px-6">
-            {additionalServices.map((service, index) => (
-              <div key={index} className="flex flex-col items-center text-center">
-                <div className="mb-4 p-4 bg-zempro-green rounded-full border-2 border-white">
-                  {service.icon}
-                </div>
-                <h3 className="font-bold text-white mb-2">{service.title}</h3>
-                <p className="text-white/80 text-sm">{service.description}</p>
-                <Link to={service.link} className="mt-3 text-white underline text-sm">
-                  En savoir plus
-                </Link>
-              </div>
-            ))}
-          </div>
         </div>
 
         <div className="mt-12 text-center">
