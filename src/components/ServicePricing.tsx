@@ -80,7 +80,7 @@ const ServicePricing = ({ pricingZones, isLoading }: ServicePricingProps) => {
                 </TableHeader>
                 <TableBody>
                   <TableRow>
-                    <TableCell className="font-medium">Petit colis (< 5kg)</TableCell>
+                    <TableCell className="font-medium">Petit colis (&lt; 5kg)</TableCell>
                     <TableCell>1000 FCFA</TableCell>
                     <TableCell>100 FCFA</TableCell>
                     <TableCell>2000 FCFA</TableCell>
@@ -92,7 +92,7 @@ const ServicePricing = ({ pricingZones, isLoading }: ServicePricingProps) => {
                     <TableCell>3000 FCFA</TableCell>
                   </TableRow>
                   <TableRow>
-                    <TableCell className="font-medium">Grand colis (> 20kg)</TableCell>
+                    <TableCell className="font-medium">Grand colis (&gt; 20kg)</TableCell>
                     <TableCell>2500 FCFA</TableCell>
                     <TableCell>200 FCFA</TableCell>
                     <TableCell>4500 FCFA</TableCell>
@@ -142,7 +142,7 @@ const ServicePricing = ({ pricingZones, isLoading }: ServicePricingProps) => {
                     <TableCell>250 FCFA</TableCell>
                   </TableRow>
                   <TableRow>
-                    <TableCell className="font-medium">Inter-villes (<100km)</TableCell>
+                    <TableCell className="font-medium">Inter-villes (&lt;100km)</TableCell>
                     <TableCell>4h maximum</TableCell>
                     <TableCell>5000 FCFA</TableCell>
                     <TableCell>300 FCFA</TableCell>
@@ -218,7 +218,7 @@ const ServicePricing = ({ pricingZones, isLoading }: ServicePricingProps) => {
                 </TableHeader>
                 <TableBody>
                   <TableRow>
-                    <TableCell className="font-medium">Petit panier (< 10 000 FCFA)</TableCell>
+                    <TableCell className="font-medium">Petit panier (&lt; 10 000 FCFA)</TableCell>
                     <TableCell>500 FCFA</TableCell>
                     <TableCell>1000 FCFA</TableCell>
                     <TableCell>1500 FCFA + achats</TableCell>
@@ -230,7 +230,7 @@ const ServicePricing = ({ pricingZones, isLoading }: ServicePricingProps) => {
                     <TableCell>1800 FCFA + achats</TableCell>
                   </TableRow>
                   <TableRow>
-                    <TableCell className="font-medium">Grand panier (> 30 000 FCFA)</TableCell>
+                    <TableCell className="font-medium">Grand panier (&gt; 30 000 FCFA)</TableCell>
                     <TableCell>1000 FCFA</TableCell>
                     <TableCell>1000 FCFA</TableCell>
                     <TableCell>2000 FCFA + achats</TableCell>
@@ -262,7 +262,7 @@ const ServicePricing = ({ pricingZones, isLoading }: ServicePricingProps) => {
                 </TableHeader>
                 <TableBody>
                   <TableRow>
-                    <TableCell className="font-medium">Proche (< 2km)</TableCell>
+                    <TableCell className="font-medium">Proche (&lt; 2km)</TableCell>
                     <TableCell>300 FCFA</TableCell>
                     <TableCell>700 FCFA</TableCell>
                     <TableCell>1000 FCFA + repas</TableCell>
@@ -274,7 +274,7 @@ const ServicePricing = ({ pricingZones, isLoading }: ServicePricingProps) => {
                     <TableCell>1500 FCFA + repas</TableCell>
                   </TableRow>
                   <TableRow>
-                    <TableCell className="font-medium">Longue distance (> 5km)</TableCell>
+                    <TableCell className="font-medium">Longue distance (&gt; 5km)</TableCell>
                     <TableCell>300 FCFA</TableCell>
                     <TableCell>1700 FCFA</TableCell>
                     <TableCell>2000 FCFA + repas</TableCell>
