@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { 
   Card, 
@@ -16,6 +16,7 @@ import { useToast } from '@/components/ui/use-toast';
 import { Eye, EyeOff, Mail, Lock, UserPlus, LogIn } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { supabase } from '@/integrations/supabase/client';
 
 const Auth = () => {
   const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
@@ -24,26 +25,84 @@ const Auth = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [userRole, setUserRole] = useState<'client' | 'transporteur'>('client');
   
   const { toast } = useToast();
   const navigate = useNavigate();
 
-  const handleLogin = (e: React.FormEvent) => {
+  // Vérifier si l'utilisateur est déjà connecté
+  useEffect(() => {
+    const checkSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
+        // Si l'utilisateur est déjà connecté, vérifier son rôle et le rediriger
+        redirectUserBasedOnRole(session.user.id);
+      }
+    };
+    
+    checkSession();
+  }, [navigate]);
+
+  // Fonction pour récupérer le rôle de l'utilisateur et rediriger
+  const redirectUserBasedOnRole = async (userId: string) => {
+    try {
+      // Vérifier si l'utilisateur est un transporteur
+      const { data: transporteur } = await supabase
+        .from('drivers')
+        .select('id')
+        .eq('user_id', userId)
+        .single();
+      
+      if (transporteur) {
+        // L'utilisateur est un transporteur
+        navigate('/dashboard/transporteur');
+        return;
+      }
+      
+      // Par défaut, c'est un client
+      navigate('/dashboard/client');
+    } catch (error) {
+      console.error('Erreur lors de la vérification du rôle:', error);
+      // Par défaut, rediriger vers le dashboard client
+      navigate('/dashboard/client');
+    }
+  };
+
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     
-    // Simulate API call
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+      
+      if (error) {
+        throw error;
+      }
+      
       toast({
         title: "Connexion réussie",
         description: "Bienvenue sur ZEMPRO",
       });
-      navigate('/');
-    }, 1500);
+      
+      // Rediriger l'utilisateur en fonction de son rôle
+      if (data.user) {
+        redirectUserBasedOnRole(data.user.id);
+      }
+    } catch (error: any) {
+      toast({
+        title: "Erreur de connexion",
+        description: error?.message || "Une erreur est survenue lors de la connexion",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  const handleRegister = (e: React.FormEvent) => {
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (password !== confirmPassword) {
@@ -57,29 +116,84 @@ const Auth = () => {
     
     setIsLoading(true);
     
-    // Simulate API call
-    setTimeout(() => {
-      setIsLoading(false);
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            role: userRole,
+          },
+        },
+      });
+      
+      if (error) {
+        throw error;
+      }
+      
+      // Créer un profil utilisateur
+      if (data.user) {
+        // Pour les clients, nous créons simplement un profil
+        await supabase.from('profiles').insert({
+          id: data.user.id,
+          full_name: '',
+          phone: '',
+        });
+        
+        // Pour les transporteurs, nous créons également une entrée dans la table drivers
+        if (userRole === 'transporteur') {
+          await supabase.from('drivers').insert({
+            user_id: data.user.id,
+            status: 'offline',
+            full_name: '',
+            phone: '',
+            station_id: '00000000-0000-0000-0000-000000000000', // ID temporaire, à mettre à jour plus tard
+          });
+        }
+      }
+      
       toast({
         title: "Inscription réussie",
         description: "Votre compte a été créé avec succès",
       });
+      
+      // Rediriger vers le login pour que l'utilisateur se connecte
       setActiveTab('login');
-    }, 1500);
+    } catch (error: any) {
+      toast({
+        title: "Erreur d'inscription",
+        description: error?.message || "Une erreur est survenue lors de l'inscription",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  const handleGoogleLogin = () => {
+  const handleGoogleLogin = async () => {
     setIsLoading(true);
     
-    // Simulate Google login
-    setTimeout(() => {
-      setIsLoading(false);
-      toast({
-        title: "Connexion Google réussie",
-        description: "Bienvenue sur ZEMPRO",
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/auth-callback`,
+        },
       });
-      navigate('/');
-    }, 1500);
+      
+      if (error) {
+        throw error;
+      }
+      
+      // La redirection est gérée par Supabase OAuth
+    } catch (error: any) {
+      toast({
+        title: "Erreur de connexion",
+        description: error?.message || "Une erreur est survenue lors de la connexion avec Google",
+        variant: "destructive",
+      });
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -250,6 +364,25 @@ const Auth = () => {
                         onChange={(e) => setConfirmPassword(e.target.value)}
                         required
                       />
+                    </div>
+                    
+                    <div className="grid grid-cols-2 gap-4">
+                      <Button 
+                        type="button" 
+                        variant={userRole === 'client' ? 'default' : 'outline'} 
+                        className={`${userRole === 'client' ? 'bg-zempro-green hover:bg-emerald-600' : ''}`}
+                        onClick={() => setUserRole('client')}
+                      >
+                        Client
+                      </Button>
+                      <Button 
+                        type="button" 
+                        variant={userRole === 'transporteur' ? 'default' : 'outline'} 
+                        className={`${userRole === 'transporteur' ? 'bg-zempro-green hover:bg-emerald-600' : ''}`}
+                        onClick={() => setUserRole('transporteur')}
+                      >
+                        Transporteur
+                      </Button>
                     </div>
                     
                     <Button 

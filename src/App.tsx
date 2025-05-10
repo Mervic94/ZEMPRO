@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
@@ -26,6 +26,8 @@ import TransporteurDashboard from "./pages/dashboard/TransporteurDashboard";
 import ShopPage from "./pages/ShopPage";
 import OrderPage from "./pages/OrderPage";
 import Auth from "./pages/Auth";
+import AuthCallback from "./pages/AuthCallback";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 
 const queryClient = new QueryClient();
 
@@ -45,6 +47,7 @@ const App = () => (
           <Route path="/shop" element={<ShopPage />} />
           <Route path="/order/:id" element={<OrderPage />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/auth-callback" element={<AuthCallback />} />
           <Route path="/services/transport-marchandises" element={<TransportMarchandises />} />
           <Route path="/services/livraison-express" element={<LivraisonExpress />} />
           <Route path="/services/transport-personnes" element={<TransportPersonnes />} />
@@ -57,6 +60,7 @@ const App = () => (
           <Route path="/services/paiements" element={<Paiements />} />
           <Route path="/dashboard/client" element={<ClientDashboard />} />
           <Route path="/dashboard/transporteur" element={<TransporteurDashboard />} />
+          <Route path="/admin" element={<AdminDashboard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
