@@ -17,6 +17,10 @@ import TransportPersonnes from "./pages/services/TransportPersonnes";
 import ServicesCorporatifs from "./pages/services/ServicesCorporatifs";
 import Entreposage from "./pages/services/Entreposage";
 import LogistiqueInternationale from "./pages/services/LogistiqueInternationale";
+import LivraisonEpicerie from "./pages/services/LivraisonEpicerie";
+import LivraisonNourriture from "./pages/services/LivraisonNourriture";
+import LogistiqueEcommerce from "./pages/services/LogistiqueEcommerce";
+import Paiements from "./pages/services/Paiements";
 import ClientDashboard from "./pages/dashboard/ClientDashboard";
 import TransporteurDashboard from "./pages/dashboard/TransporteurDashboard";
 import ShopPage from "./pages/ShopPage";
@@ -47,6 +51,10 @@ const App = () => (
           <Route path="/services/services-corporatifs" element={<ServicesCorporatifs />} />
           <Route path="/services/entreposage" element={<Entreposage />} />
           <Route path="/services/logistique-internationale" element={<LogistiqueInternationale />} />
+          <Route path="/services/livraison-epicerie" element={<LivraisonEpicerie />} />
+          <Route path="/services/livraison-nourriture" element={<LivraisonNourriture />} />
+          <Route path="/services/logistique-ecommerce" element={<LogistiqueEcommerce />} />
+          <Route path="/services/paiements" element={<Paiements />} />
           <Route path="/dashboard/client" element={<ClientDashboard />} />
           <Route path="/dashboard/transporteur" element={<TransporteurDashboard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
