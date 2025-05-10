@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Truck, Package, Navigation, Users, ShieldCheck, Clock } from 'lucide-react';
+import { Truck, Package, Navigation, Users, ShieldCheck, Clock, ShoppingCart, Utensils, Wallet, Box } from 'lucide-react';
 
 interface ServiceItemProps {
   icon: React.ReactNode;
@@ -53,6 +53,50 @@ const services: ServiceItemProps[] = [
       "Facturation mensuelle",
       "Rapports d'activité détaillés",
       "Service client dédié aux entreprises"
+    ]
+  },
+  {
+    icon: <ShoppingCart className="h-10 w-10 text-zempro-blue" />,
+    title: "Livraison de l'épicerie",
+    description: "Faites-vous livrer vos courses et produits d'épicerie directement à votre domicile.",
+    features: [
+      "Partenariats avec les principaux supermarchés",
+      "Livraison le jour même",
+      "Sélection minutieuse des produits frais",
+      "Conservation de la chaîne du froid"
+    ]
+  },
+  {
+    icon: <Utensils className="h-10 w-10 text-zempro-blue" />,
+    title: "Livraison de nourriture",
+    description: "Commandez vos repas préférés de restaurants partenaires et recevez-les à domicile.",
+    features: [
+      "Large sélection de restaurants partenaires",
+      "Livraison chaude et rapide",
+      "Commandes personnalisées possibles",
+      "Suivi de commande en temps réel"
+    ]
+  },
+  {
+    icon: <Box className="h-10 w-10 text-zempro-blue" />,
+    title: "Logistique et e-commerce",
+    description: "Solutions logistiques complètes pour votre activité d'e-commerce.",
+    features: [
+      "Stockage et gestion d'inventaire",
+      "Préparation et emballage de commandes",
+      "Livraison du dernier kilomètre",
+      "Intégration avec votre plateforme de vente en ligne"
+    ]
+  },
+  {
+    icon: <Wallet className="h-10 w-10 text-zempro-blue" />,
+    title: "Portefeuille numérique",
+    description: "Effectuez vos paiements de manière sécurisée et sans contact via notre application.",
+    features: [
+      "Transactions rapides et sécurisées",
+      "Historique complet des paiements",
+      "Recharges et transferts d'argent",
+      "Compatible avec les commerçants partenaires"
     ]
   }
 ];
