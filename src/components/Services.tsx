@@ -10,7 +10,8 @@ const serviceItems = [
     icon: <Truck className="h-12 w-12 text-zempro-red" />,
     title: "Transport de marchandises",
     description: "Solutions efficaces pour le transport de vos marchandises, adaptées à vos besoins spécifiques.",
-    link: "/services/transport-marchandises"
+    link: "/services/transport-marchandises",
+    altStyle: true
   },
   {
     icon: <Package className="h-12 w-12 text-zempro-red" />,
@@ -22,7 +23,8 @@ const serviceItems = [
     icon: <Navigation className="h-12 w-12 text-zempro-red" />,
     title: "Transport de personnes",
     description: "Service de transport sécurisé et confortable pour vos déplacements quotidiens.",
-    link: "/services/transport-personnes"
+    link: "/services/transport-personnes",
+    altStyle: true
   },
   {
     icon: <Users className="h-12 w-12 text-zempro-red" />,
@@ -34,7 +36,8 @@ const serviceItems = [
     icon: <ShieldCheck className="h-12 w-12 text-zempro-red" />,
     title: "Sécurité garantie",
     description: "Tous nos services sont assurés et suivis pour garantir la sécurité de vos biens et personnes.",
-    link: "/services"
+    link: "/services",
+    altStyle: true
   },
   {
     icon: <Clock className="h-12 w-12 text-zempro-red" />,
@@ -46,7 +49,8 @@ const serviceItems = [
     icon: <ShoppingCart className="h-12 w-12 text-zempro-red" />,
     title: "Livraison de l'épicerie",
     description: "Faites-vous livrer vos courses et produits d'épicerie directement à votre domicile.",
-    link: "/services/livraison-epicerie"
+    link: "/services/livraison-epicerie",
+    altStyle: true
   },
   {
     icon: <Utensils className="h-12 w-12 text-zempro-red" />,
@@ -58,7 +62,8 @@ const serviceItems = [
     icon: <Truck className="h-12 w-12 text-zempro-red" />,
     title: "Logistique et autres prestations d'e-commerce",
     description: "Solutions logistiques complètes pour votre activité d'e-commerce.",
-    link: "/services/logistique-ecommerce"
+    link: "/services/logistique-ecommerce",
+    altStyle: true
   },
   {
     icon: <Wallet className="h-12 w-12 text-zempro-red" />,
@@ -87,12 +92,13 @@ const Services = () => {
               title={service.title}
               description={service.description}
               link={service.link}
+              altStyle={service.altStyle}
             />
           ))}
         </div>
 
         <div className="mt-12 text-center">
-          <Button asChild size="lg" className="bg-zempro-blue hover:bg-zempro-blue/90">
+          <Button asChild size="lg" className="bg-zempro-green hover:bg-zempro-green/90">
             <Link to="/services">Voir tous nos services</Link>
           </Button>
         </div>

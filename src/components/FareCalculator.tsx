@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import GoogleMap from '@/components/GoogleMap';
+import { toast } from '@/components/ui/use-toast';
 
 const FareCalculator = () => {
   const [pickup, setPickup] = useState('');
@@ -14,28 +15,55 @@ const FareCalculator = () => {
   const [calculatedFare, setCalculatedFare] = useState<number | null>(null);
   const [vehicleType, setVehicleType] = useState('standard');
   const [isLoading, setIsLoading] = useState(false);
+  const [estimatedDistance, setEstimatedDistance] = useState<number | null>(null);
   
   const handleCalculate = () => {
-    if (!pickup || !destination) return;
+    if (!pickup || !destination) {
+      toast({
+        title: "Informations manquantes",
+        description: "Veuillez spécifier le lieu de prise en charge et la destination",
+        variant: "destructive",
+      });
+      return;
+    }
     
     setIsLoading(true);
     
-    // Simulate API call
+    // Calculate distance between two points (in a real app, would use Maps API)
+    // For now, generate a realistic distance based on input length as a simulation
+    const pickupLength = pickup.length;
+    const destinationLength = destination.length;
+    const randomFactor = Math.random() * 0.5 + 0.75; // Random factor between 0.75 and 1.25
+    
+    // Use input characteristics to simulate different distances
+    const calculatedDistance = Math.floor(
+      (Math.abs(pickupLength - destinationLength) * 2 + 5) * randomFactor
+    );
+    
+    setEstimatedDistance(calculatedDistance);
+    
+    // Tariff system based on vehicle type
+    const basePrices: Record<string, number> = {
+      standard: 500,
+      premium: 800,
+      express: 1200
+    };
+    
+    // Price per km varies by vehicle type
+    const pricePerKm = vehicleType === 'standard' ? 100 : vehicleType === 'premium' ? 150 : 200;
+    
+    // Calculate total fare
+    const fare = basePrices[vehicleType] + (calculatedDistance * pricePerKm);
+    
+    // Simulate network delay
     setTimeout(() => {
-      // Simple calculation based on the tariff system
-      const basePrices: Record<string, number> = {
-        standard: 500,
-        premium: 800,
-        express: 1200
-      };
-      
-      // Simple distance estimation (in reality would use Maps API)
-      const estimatedDistance = Math.floor(Math.random() * 15) + 5; // 5-20km
-      const pricePerKm = vehicleType === 'standard' ? 100 : vehicleType === 'premium' ? 150 : 200;
-      
-      const fare = basePrices[vehicleType] + (estimatedDistance * pricePerKm);
       setCalculatedFare(fare);
       setIsLoading(false);
+      
+      toast({
+        title: "Prix calculé",
+        description: `Distance estimée: ${calculatedDistance} km`,
+      });
     }, 1000);
   };
 
@@ -119,7 +147,9 @@ const FareCalculator = () => {
                 </CardHeader>
                 <CardContent>
                   <div className="text-3xl font-bold text-zempro-green">{calculatedFare} FCFA</div>
-                  <p className="text-gray-500 mt-1 text-sm">Prix estimé pour la course</p>
+                  <p className="text-gray-500 mt-1 text-sm">
+                    Prix estimé pour la course {estimatedDistance && `(${estimatedDistance} km)`}
+                  </p>
                 </CardContent>
               </Card>
             </div>
@@ -127,7 +157,7 @@ const FareCalculator = () => {
         </div>
         
         <div className="md:w-1/2 h-[400px] bg-gray-100 rounded-lg relative overflow-hidden">
-          <GoogleMap address="Lomé, Togo" />
+          <GoogleMap address={pickup || "Lomé, Togo"} />
         </div>
       </div>
     </div>
