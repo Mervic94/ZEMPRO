@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -87,8 +86,8 @@ const AdminDrivers = () => {
 
   const getStatusBadge = (status: DriverStatus | null) => {
     switch(status) {
-      case 'online':
-        return <Badge className="bg-green-500">En ligne</Badge>;
+      case 'available':
+        return <Badge className="bg-green-500">Disponible</Badge>;
       case 'offline':
         return <Badge variant="outline">Hors ligne</Badge>;
       case 'busy':
@@ -231,7 +230,7 @@ const AdminDrivers = () => {
                                         <Button 
                                           variant="outline" 
                                           size="sm"
-                                          onClick={() => updateDriverStatus(viewDriverId!, 'online')}
+                                          onClick={() => updateDriverStatus(viewDriverId!, 'available')}
                                         >
                                           <CheckCircle className="h-4 w-4 mr-1" /> Activer
                                         </Button>
