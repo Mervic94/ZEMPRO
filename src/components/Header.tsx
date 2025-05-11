@@ -152,7 +152,7 @@ const Header = () => {
             </DropdownMenu>
           ) : (
             <Button asChild className="bg-zempro-green hover:bg-emerald-600">
-              <Link to="/auth">Connexion / Inscription</Link>
+              <Link to="/auth">Login</Link>
             </Button>
           )}
           
@@ -228,7 +228,7 @@ const Header = () => {
                   to="/auth"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  Connexion / Inscription
+                  Login
                 </Link>
               </Button>
             )}

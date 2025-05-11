@@ -26,6 +26,8 @@ import TransporteurDashboard from "./pages/dashboard/TransporteurDashboard";
 import ShopPage from "./pages/ShopPage";
 import OrderPage from "./pages/OrderPage";
 import Auth from "./pages/Auth";
+import ResetPassword from "./pages/ResetPassword";
+import UpdatePassword from "./pages/UpdatePassword";
 import AuthCallback from "./pages/AuthCallback";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 
@@ -47,6 +49,8 @@ const App = () => (
           <Route path="/shop" element={<ShopPage />} />
           <Route path="/order/:id" element={<OrderPage />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/update-password" element={<UpdatePassword />} />
           <Route path="/auth-callback" element={<AuthCallback />} />
           <Route path="/services/transport-marchandises" element={<TransportMarchandises />} />
           <Route path="/services/livraison-express" element={<LivraisonExpress />} />
