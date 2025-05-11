@@ -30,6 +30,11 @@ import ResetPassword from "./pages/ResetPassword";
 import UpdatePassword from "./pages/UpdatePassword";
 import AuthCallback from "./pages/AuthCallback";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import ConditionsUtilisation from "./pages/ConditionsUtilisation";
+import Confidentialite from "./pages/Confidentialite";
+import Cookies from "./pages/Cookies";
+import MentionsLegales from "./pages/MentionsLegales";
+import CookieConsent from "./components/CookieConsent";
 
 const queryClient = new QueryClient();
 
@@ -65,9 +70,14 @@ const App = () => (
           <Route path="/dashboard/client" element={<ClientDashboard />} />
           <Route path="/dashboard/transporteur" element={<TransporteurDashboard />} />
           <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/conditions-utilisation" element={<ConditionsUtilisation />} />
+          <Route path="/confidentialite" element={<Confidentialite />} />
+          <Route path="/cookies" element={<Cookies />} />
+          <Route path="/mentions-legales" element={<MentionsLegales />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <CookieConsent />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

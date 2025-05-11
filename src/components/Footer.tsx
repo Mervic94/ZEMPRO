@@ -102,7 +102,7 @@ const Footer = () => {
             © {new Date().getFullYear()} ZEMPRO. Tous droits réservés.
           </p>
           <div className="flex space-x-6">
-            <Link to="/conditions" className="text-gray-400 hover:text-zempro-red text-sm transition-colors">
+            <Link to="/conditions-utilisation" className="text-gray-400 hover:text-zempro-red text-sm transition-colors">
               Conditions d'utilisation
             </Link>
             <Link to="/confidentialite" className="text-gray-400 hover:text-zempro-red text-sm transition-colors">
@@ -110,6 +110,9 @@ const Footer = () => {
             </Link>
             <Link to="/cookies" className="text-gray-400 hover:text-zempro-red text-sm transition-colors">
               Cookies
+            </Link>
+            <Link to="/mentions-legales" className="text-gray-400 hover:text-zempro-red text-sm transition-colors">
+              Mentions légales
             </Link>
           </div>
         </div>
