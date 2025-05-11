@@ -29,7 +29,9 @@ const UpdatePassword = () => {
 
   useEffect(() => {
     const checkSession = async () => {
+      console.log("Vérification de la session...");
       const { data: { session } } = await supabase.auth.getSession();
+      console.log("Session récupérée:", session ? "Session valide" : "Pas de session");
       setUserSession(session);
       
       if (!session) {
@@ -62,14 +64,17 @@ const UpdatePassword = () => {
     setIsLoading(true);
     
     try {
+      console.log("Tentative de mise à jour du mot de passe");
       const { error } = await supabase.auth.updateUser({
         password,
       });
       
       if (error) {
+        console.error("Erreur de mise à jour:", error);
         throw error;
       }
       
+      console.log("Mot de passe mis à jour avec succès");
       toast({
         title: "Mot de passe mis à jour",
         description: "Votre mot de passe a été modifié avec succès",
@@ -79,6 +84,7 @@ const UpdatePassword = () => {
         navigate('/auth');
       }, 2000);
     } catch (error: any) {
+      console.error("Erreur complète:", error);
       toast({
         title: "Erreur",
         description: error?.message || "Une erreur est survenue lors de la mise à jour du mot de passe",

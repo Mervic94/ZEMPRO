@@ -6,11 +6,12 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Eye, Search, Calendar } from 'lucide-react';
 import { formatDate } from '@/utils/dashboardUtils';
+import { RideStatusBadge } from './rides/RideStatusBadge';
+import { RideDetailView } from './rides/RideDetailView';
 import { Database } from '@/integrations/supabase/types';
 
 type RideHistoryRecord = {
@@ -91,7 +92,7 @@ const AdminRides = () => {
             .from('profiles')
             .select('full_name, phone')
             .eq('id', ride.user_id)
-            .single();
+            .maybeSingle();
           profileData = profile;
         }
 
@@ -100,7 +101,7 @@ const AdminRides = () => {
             .from('drivers')
             .select('full_name, phone')
             .eq('id', ride.driver_id)
-            .single();
+            .maybeSingle();
           driverData = driver;
         }
 
@@ -122,7 +123,7 @@ const AdminRides = () => {
             .from('profiles')
             .select('full_name, phone')
             .eq('id', ride.user_id)
-            .single();
+            .maybeSingle();
           profileData = profile;
         }
 
@@ -131,7 +132,7 @@ const AdminRides = () => {
             .from('drivers')
             .select('full_name, phone')
             .eq('id', ride.driver_id)
-            .single();
+            .maybeSingle();
           driverData = driver;
         }
 
@@ -170,7 +171,7 @@ const AdminRides = () => {
           .from('payments')
           .select('*')
           .eq('ride_id', viewRideId)
-          .single();
+          .maybeSingle();
           
         return { ...ride, payment };
       }
@@ -189,30 +190,6 @@ const AdminRides = () => {
     
     return pickupMatch || dropoffMatch || statusMatch || clientMatch || driverMatch;
   });
-
-  const getStatusBadge = (status: string, type: string) => {
-    if (type === 'scheduled') {
-      switch(status) {
-        case 'pending':
-          return <Badge className="bg-yellow-500">En attente</Badge>;
-        case 'confirmed':
-          return <Badge className="bg-blue-500">Confirmé</Badge>;
-        case 'canceled':
-          return <Badge className="bg-red-500">Annulé</Badge>;
-        default:
-          return <Badge variant="outline">{status}</Badge>;
-      }
-    } else {
-      switch(status) {
-        case 'completed':
-          return <Badge className="bg-green-500">Terminé</Badge>;
-        case 'canceled':
-          return <Badge className="bg-red-500">Annulé</Badge>;
-        default:
-          return <Badge variant="outline">{status}</Badge>;
-      }
-    }
-  };
 
   return (
     <div className="space-y-6">
@@ -273,11 +250,11 @@ const AdminRides = () => {
                       </TableCell>
                       <TableCell>
                         {ride.type === 'scheduled' 
-                          ? `${Number((ride as ScheduledRideRecord).estimated_price).toLocaleString('fr-FR')} FCFA` 
-                          : `${Number((ride as RideHistoryRecord).price).toLocaleString('fr-FR')} FCFA`
+                          ? `${Number((ride as ScheduledRideRecord).estimated_price || 0).toLocaleString('fr-FR')} FCFA` 
+                          : `${Number((ride as RideHistoryRecord).price || 0).toLocaleString('fr-FR')} FCFA`
                         }
                       </TableCell>
-                      <TableCell>{getStatusBadge(ride.status || '', ride.type)}</TableCell>
+                      <TableCell><RideStatusBadge status={ride.status || ''} type={ride.type} /></TableCell>
                       <TableCell>
                         <Dialog>
                           <DialogTrigger asChild>
@@ -293,70 +270,10 @@ const AdminRides = () => {
                             <DialogHeader>
                               <DialogTitle>Détails du trajet</DialogTitle>
                             </DialogHeader>
-                            {detailsLoading ? (
-                              <div className="space-y-2 p-4">
-                                <Skeleton className="h-6 w-full" />
-                                <Skeleton className="h-6 w-full" />
-                                <Skeleton className="h-6 w-full" />
-                              </div>
-                            ) : rideDetails ? (
-                              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div>
-                                  <h3 className="font-bold mb-2">Informations du trajet</h3>
-                                  <p><span className="font-medium">Type:</span> {rideDetails.type === 'scheduled' ? 'Programmé' : 'Historique'}</p>
-                                  <p><span className="font-medium">Départ:</span> {rideDetails.pickup_location}</p>
-                                  <p><span className="font-medium">Arrivée:</span> {rideDetails.dropoff_location}</p>
-                                  {rideDetails.type === 'scheduled' ? (
-                                    <p><span className="font-medium">Date prévue:</span> {formatDate((rideDetails as ScheduledRideRecord).scheduled_time)}</p>
-                                  ) : (
-                                    <>
-                                      <p><span className="font-medium">Date de début:</span> {(rideDetails as RideHistoryRecord).start_time ? formatDate((rideDetails as RideHistoryRecord).start_time) : 'N/A'}</p>
-                                      <p><span className="font-medium">Date de fin:</span> {(rideDetails as RideHistoryRecord).end_time ? formatDate((rideDetails as RideHistoryRecord).end_time) : 'N/A'}</p>
-                                    </>
-                                  )}
-                                  <p><span className="font-medium">Statut:</span> {rideDetails.status}</p>
-                                  {rideDetails.type === 'history' && (
-                                    <p><span className="font-medium">Distance:</span> {(rideDetails as RideHistoryRecord).distance} km</p>
-                                  )}
-                                  <p><span className="font-medium">Prix:</span> {rideDetails.type === 'scheduled' 
-                                    ? `${Number((rideDetails as ScheduledRideRecord).estimated_price).toLocaleString('fr-FR')} FCFA (estimé)` 
-                                    : `${Number((rideDetails as RideHistoryRecord).price).toLocaleString('fr-FR')} FCFA`
-                                  }</p>
-                                  {rideDetails.type === 'history' && (rideDetails as RideHistoryRecord).rating !== null && (
-                                    <p><span className="font-medium">Note:</span> {(rideDetails as RideHistoryRecord).rating}/5</p>
-                                  )}
-                                </div>
-                                <div>
-                                  <h3 className="font-bold mb-2">Client</h3>
-                                  <p><span className="font-medium">Nom:</span> {rideDetails.profile?.full_name || 'Non renseigné'}</p>
-                                  <p><span className="font-medium">Téléphone:</span> {rideDetails.profile?.phone || 'Non renseigné'}</p>
-                                  
-                                  <h3 className="font-bold mt-4 mb-2">Transporteur</h3>
-                                  {rideDetails.driver ? (
-                                    <>
-                                      <p><span className="font-medium">Nom:</span> {rideDetails.driver.full_name || 'Non renseigné'}</p>
-                                      <p><span className="font-medium">Téléphone:</span> {rideDetails.driver.phone || 'Non renseigné'}</p>
-                                    </>
-                                  ) : (
-                                    <p className="text-sm text-gray-500">Aucun transporteur assigné</p>
-                                  )}
-                                  
-                                  {rideDetails.type === 'history' && 'payment' in rideDetails && rideDetails.payment && (
-                                    <>
-                                      <h3 className="font-bold mt-4 mb-2">Paiement</h3>
-                                      <p><span className="font-medium">Montant:</span> {Number(rideDetails.payment.amount).toLocaleString('fr-FR')} FCFA</p>
-                                      <p><span className="font-medium">Méthode:</span> {rideDetails.payment.payment_method || 'Non spécifié'}</p>
-                                      <p><span className="font-medium">Statut:</span> {rideDetails.payment.status}</p>
-                                      <p><span className="font-medium">Date:</span> {formatDate(rideDetails.payment.created_at)}</p>
-                                    </>
-                                  )}
-                                </div>
-                              </div>
-                            ) : (
-                              <div className="text-center py-4 text-red-500">
-                                Impossible de charger les détails du trajet.
-                              </div>
-                            )}
+                            <RideDetailView 
+                              rideDetails={rideDetails} 
+                              isLoading={detailsLoading} 
+                            />
                           </DialogContent>
                         </Dialog>
                       </TableCell>

@@ -30,20 +30,25 @@ const ResetPassword = () => {
     setIsLoading(true);
     
     try {
+      console.log("Tentative de réinitialisation du mot de passe pour:", email);
+      
       const { error } = await supabase.auth.resetPasswordForEmail(email, {
         redirectTo: `${window.location.origin}/update-password`,
       });
       
       if (error) {
+        console.error("Erreur de réinitialisation:", error);
         throw error;
       }
       
+      console.log("Email de réinitialisation envoyé avec succès");
       setIsSubmitted(true);
       toast({
         title: "Email envoyé",
         description: "Consultez votre boîte de réception pour réinitialiser votre mot de passe",
       });
     } catch (error: any) {
+      console.error("Erreur complète:", error);
       toast({
         title: "Erreur",
         description: error?.message || "Une erreur est survenue lors de l'envoi du mail",
