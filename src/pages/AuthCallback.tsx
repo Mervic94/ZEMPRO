@@ -51,11 +51,15 @@ const AuthCallback = () => {
         }
         
         // Vérifier si l'utilisateur est un transporteur
-        const { data: transporteur } = await supabase
+        const { data: transporteur, error: transporteurError } = await supabase
           .from('drivers')
           .select('id')
           .eq('user_id', session.user.id)
-          .single();
+          .maybeSingle();
+        
+        if (transporteurError) {
+          console.error("Erreur lors de la vérification du statut de transporteur:", transporteurError);
+        }
         
         // Redirection basée sur le rôle
         if (transporteur) {

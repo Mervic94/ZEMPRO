@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -10,22 +9,57 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Search, ArrowUpRight, ArrowDownRight, LineChart } from 'lucide-react';
 import { formatDate } from '@/utils/dashboardUtils';
 
+// Define a type for payment data with profile information
+type PaymentWithProfile = {
+  id: string;
+  amount: number | null;
+  created_at: string | null;
+  payment_method: string | null;
+  ride_id: string | null;
+  status: string | null;
+  user_id: string | null;
+  profile?: {
+    full_name: string | null;
+    phone: string | null;
+  } | null;
+};
+
 const AdminPayments = () => {
   const [searchTerm, setSearchTerm] = useState('');
   
   const { data: payments, isLoading: paymentsLoading } = useQuery({
     queryKey: ['admin-payments'],
     queryFn: async () => {
-      const { data, error } = await supabase
+      // First, get all payments
+      const { data: paymentsData, error: paymentsError } = await supabase
         .from('payments')
-        .select(`
-          *,
-          profiles!payments_user_id_fkey(full_name, phone)
-        `)
+        .select('*')
         .order('created_at', { ascending: false });
 
-      if (error) throw error;
-      return data || [];
+      if (paymentsError) throw paymentsError;
+      if (!paymentsData) return [];
+
+      // Then, for each payment, fetch the associated profile
+      const paymentsWithProfiles: PaymentWithProfile[] = await Promise.all(
+        paymentsData.map(async (payment) => {
+          if (!payment.user_id) {
+            return { ...payment, profile: null };
+          }
+
+          const { data: profileData } = await supabase
+            .from('profiles')
+            .select('full_name, phone')
+            .eq('id', payment.user_id)
+            .single();
+            
+          return { 
+            ...payment, 
+            profile: profileData || null
+          };
+        })
+      );
+
+      return paymentsWithProfiles;
     },
   });
 
@@ -48,7 +82,7 @@ const AdminPayments = () => {
       const firstDayOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
       
       const currentMonthPayments = payments.filter(payment => {
-        const paymentDate = new Date(payment.created_at);
+        const paymentDate = new Date(payment.created_at || '');
         return paymentDate >= firstDayOfMonth;
       });
       
@@ -73,7 +107,7 @@ const AdminPayments = () => {
   const filteredPayments = payments?.filter(payment => {
     const searchLower = searchTerm.toLowerCase();
     return (
-      payment.profiles?.full_name?.toLowerCase().includes(searchLower) ||
+      payment.profile?.full_name?.toLowerCase().includes(searchLower) ||
       payment.payment_method?.toLowerCase().includes(searchLower) ||
       payment.status?.toLowerCase().includes(searchLower) ||
       String(payment.amount).includes(searchTerm)
@@ -207,7 +241,7 @@ const AdminPayments = () => {
                   filteredPayments.map((payment) => (
                     <TableRow key={payment.id}>
                       <TableCell className="font-mono text-xs">{payment.id.substring(0, 8)}...</TableCell>
-                      <TableCell>{payment.profiles?.full_name || "Utilisateur inconnu"}</TableCell>
+                      <TableCell>{payment.profile?.full_name || "Utilisateur inconnu"}</TableCell>
                       <TableCell className="font-medium">{Number(payment.amount).toLocaleString('fr-FR')} FCFA</TableCell>
                       <TableCell>
                         {payment.payment_method === 'credit_card' ? 'Carte bancaire' : 

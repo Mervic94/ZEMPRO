@@ -11,6 +11,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Skeleton } from '@/components/ui/skeleton';
 import { Eye, Search, CheckCircle, XCircle } from 'lucide-react';
 import { useToast } from '@/components/ui/use-toast';
+import { Database } from '@/integrations/supabase/types';
+
+type DriverStatus = Database["public"]["Enums"]["driver_status"];
 
 const AdminDrivers = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -43,8 +46,14 @@ const AdminDrivers = () => {
         .eq('id', viewDriverId)
         .single();
 
-      // Récupérer l'email de l'utilisateur depuis auth
-      const { data: authData } = await supabase.auth.admin.getUserById(driver?.user_id || '');
+      if (!driver?.user_id) return { driver, email: 'Non disponible', vehicle: null, rides: [] };
+
+      // Récupérer l'utilisateur associé
+      const { data: userProfile } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', driver.user_id)
+        .single();
 
       // Récupérer les informations du véhicule
       const { data: vehicle } = await supabase
@@ -63,7 +72,7 @@ const AdminDrivers = () => {
 
       return {
         driver,
-        email: authData?.user?.email || 'Non disponible',
+        email: userProfile?.full_name || 'Non disponible',
         vehicle,
         rides: rides || []
       };
@@ -76,7 +85,7 @@ const AdminDrivers = () => {
     driver.status?.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  const getStatusBadge = (status: string) => {
+  const getStatusBadge = (status: DriverStatus | null) => {
     switch(status) {
       case 'online':
         return <Badge className="bg-green-500">En ligne</Badge>;
@@ -85,11 +94,11 @@ const AdminDrivers = () => {
       case 'busy':
         return <Badge className="bg-yellow-500">Occupé</Badge>;
       default:
-        return <Badge variant="outline">{status}</Badge>;
+        return <Badge variant="outline">Inconnu</Badge>;
     }
   };
 
-  const updateDriverStatus = async (driverId: string, status: string) => {
+  const updateDriverStatus = async (driverId: string, status: DriverStatus) => {
     try {
       await supabase
         .from('drivers')

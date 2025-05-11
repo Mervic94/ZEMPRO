@@ -11,6 +11,54 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Skeleton } from '@/components/ui/skeleton';
 import { Eye, Search, Calendar } from 'lucide-react';
 import { formatDate } from '@/utils/dashboardUtils';
+import { Database } from '@/integrations/supabase/types';
+
+type RideHistoryRecord = {
+  id: string;
+  user_id: string | null;
+  driver_id: string | null;
+  pickup_location: string;
+  dropoff_location: string;
+  start_time: string | null;
+  end_time: string | null;
+  distance: number | null;
+  price: number | null;
+  rating: number | null;
+  status: string | null;
+  created_at: string | null;
+  type: 'history';
+  profile?: {
+    full_name: string | null;
+    phone: string | null;
+  } | null;
+  driver?: {
+    full_name: string | null;
+    phone: string | null;
+  } | null;
+};
+
+type ScheduledRideRecord = {
+  id: string;
+  user_id: string;
+  driver_id: string;
+  pickup_location: string;
+  dropoff_location: string;
+  scheduled_time: string;
+  estimated_price: number | null;
+  status: Database["public"]["Enums"]["ride_status"] | null;
+  created_at: string | null;
+  type: 'scheduled';
+  profile?: {
+    full_name: string | null;
+    phone: string | null;
+  } | null;
+  driver?: {
+    full_name: string | null;
+    phone: string | null;
+  } | null;
+};
+
+type RideRecord = RideHistoryRecord | ScheduledRideRecord;
 
 const AdminRides = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -19,44 +67,89 @@ const AdminRides = () => {
   const { data: rides, isLoading: ridesLoading } = useQuery({
     queryKey: ['admin-rides'],
     queryFn: async () => {
+      // Fetch ride history
       const { data: ridesHistory, error: historyError } = await supabase
         .from('ride_history')
-        .select(`
-          *,
-          profiles!ride_history_user_id_fkey(full_name, phone),
-          drivers(full_name, phone)
-        `)
-        .order('created_at', { ascending: false });
+        .select('*');
 
       if (historyError) throw historyError;
 
+      // Fetch scheduled rides
       const { data: scheduledRides, error: scheduledError } = await supabase
         .from('scheduled_rides')
-        .select(`
-          *,
-          profiles!scheduled_rides_user_id_fkey(full_name, phone),
-          drivers(full_name, phone)
-        `)
-        .order('scheduled_time', { ascending: true });
+        .select('*');
 
       if (scheduledError) throw scheduledError;
 
-      // Combiner les deux types de trajets
-      const allRides = [
-        ...(ridesHistory || []).map(ride => ({
-          ...ride,
-          type: 'history'
-        })),
-        ...(scheduledRides || []).map(ride => ({
-          ...ride,
-          type: 'scheduled'
-        }))
-      ];
+      // Process ride history to add profiles and drivers
+      const processedHistory: RideHistoryRecord[] = await Promise.all((ridesHistory || []).map(async ride => {
+        let profileData = null;
+        let driverData = null;
 
-      // Trier par date (created_at ou scheduled_time)
+        if (ride.user_id) {
+          const { data: profile } = await supabase
+            .from('profiles')
+            .select('full_name, phone')
+            .eq('id', ride.user_id)
+            .single();
+          profileData = profile;
+        }
+
+        if (ride.driver_id) {
+          const { data: driver } = await supabase
+            .from('drivers')
+            .select('full_name, phone')
+            .eq('id', ride.driver_id)
+            .single();
+          driverData = driver;
+        }
+
+        return { 
+          ...ride, 
+          type: 'history',
+          profile: profileData,
+          driver: driverData
+        };
+      }));
+
+      // Process scheduled rides to add profiles and drivers
+      const processedScheduled: ScheduledRideRecord[] = await Promise.all((scheduledRides || []).map(async ride => {
+        let profileData = null;
+        let driverData = null;
+
+        if (ride.user_id) {
+          const { data: profile } = await supabase
+            .from('profiles')
+            .select('full_name, phone')
+            .eq('id', ride.user_id)
+            .single();
+          profileData = profile;
+        }
+
+        if (ride.driver_id) {
+          const { data: driver } = await supabase
+            .from('drivers')
+            .select('full_name, phone')
+            .eq('id', ride.driver_id)
+            .single();
+          driverData = driver;
+        }
+
+        return { 
+          ...ride, 
+          type: 'scheduled',
+          profile: profileData,
+          driver: driverData
+        };
+      }));
+
+      // Combine all rides
+      const allRides: RideRecord[] = [...processedHistory, ...processedScheduled];
+
+      // Sort by date
       return allRides.sort((a, b) => {
-        const dateA = a.type === 'scheduled' ? new Date(a.scheduled_time) : new Date(a.created_at);
-        const dateB = b.type === 'scheduled' ? new Date(b.scheduled_time) : new Date(b.created_at);
+        const dateA = a.type === 'scheduled' ? new Date(a.scheduled_time) : new Date(a.created_at || '');
+        const dateB = b.type === 'scheduled' ? new Date(b.scheduled_time) : new Date(b.created_at || '');
         return dateB.getTime() - dateA.getTime();
       });
     },
@@ -91,8 +184,8 @@ const AdminRides = () => {
     const pickupMatch = ride.pickup_location?.toLowerCase().includes(searchLower);
     const dropoffMatch = ride.dropoff_location?.toLowerCase().includes(searchLower);
     const statusMatch = ride.status?.toLowerCase().includes(searchLower);
-    const clientMatch = ride.profiles?.full_name?.toLowerCase().includes(searchLower);
-    const driverMatch = ride.drivers?.full_name?.toLowerCase().includes(searchLower);
+    const clientMatch = ride.profile?.full_name?.toLowerCase().includes(searchLower);
+    const driverMatch = ride.driver?.full_name?.toLowerCase().includes(searchLower);
     
     return pickupMatch || dropoffMatch || statusMatch || clientMatch || driverMatch;
   });
@@ -168,24 +261,23 @@ const AdminRides = () => {
                   filteredRides.map((ride) => (
                     <TableRow key={ride.id}>
                       <TableCell>{ride.pickup_location} → {ride.dropoff_location}</TableCell>
-                      <TableCell>{ride.profiles?.full_name || "Non renseigné"}</TableCell>
-                      <TableCell>{ride.drivers?.full_name || "Non assigné"}</TableCell>
+                      <TableCell>{ride.profile?.full_name || "Non renseigné"}</TableCell>
+                      <TableCell>{ride.driver?.full_name || "Non assigné"}</TableCell>
                       <TableCell>
                         {ride.type === 'scheduled' 
                           ? <div className="flex items-center text-sm">
                               <Calendar className="h-3 w-3 mr-1 text-blue-500" />
-                              {formatDate(ride.scheduled_time)}
+                              {formatDate((ride as ScheduledRideRecord).scheduled_time)}
                             </div>
-                          : formatDate(ride.created_at)
-                        }
+                          : formatDate(ride.created_at)}
                       </TableCell>
                       <TableCell>
                         {ride.type === 'scheduled' 
-                          ? `${Number(ride.estimated_price).toLocaleString('fr-FR')} FCFA` 
-                          : `${Number(ride.price).toLocaleString('fr-FR')} FCFA`
+                          ? `${Number((ride as ScheduledRideRecord).estimated_price).toLocaleString('fr-FR')} FCFA` 
+                          : `${Number((ride as RideHistoryRecord).price).toLocaleString('fr-FR')} FCFA`
                         }
                       </TableCell>
-                      <TableCell>{getStatusBadge(ride.status, ride.type)}</TableCell>
+                      <TableCell>{getStatusBadge(ride.status || '', ride.type)}</TableCell>
                       <TableCell>
                         <Dialog>
                           <DialogTrigger asChild>
@@ -215,41 +307,41 @@ const AdminRides = () => {
                                   <p><span className="font-medium">Départ:</span> {rideDetails.pickup_location}</p>
                                   <p><span className="font-medium">Arrivée:</span> {rideDetails.dropoff_location}</p>
                                   {rideDetails.type === 'scheduled' ? (
-                                    <p><span className="font-medium">Date prévue:</span> {formatDate(rideDetails.scheduled_time)}</p>
+                                    <p><span className="font-medium">Date prévue:</span> {formatDate((rideDetails as ScheduledRideRecord).scheduled_time)}</p>
                                   ) : (
                                     <>
-                                      <p><span className="font-medium">Date de début:</span> {rideDetails.start_time ? formatDate(rideDetails.start_time) : 'N/A'}</p>
-                                      <p><span className="font-medium">Date de fin:</span> {rideDetails.end_time ? formatDate(rideDetails.end_time) : 'N/A'}</p>
+                                      <p><span className="font-medium">Date de début:</span> {(rideDetails as RideHistoryRecord).start_time ? formatDate((rideDetails as RideHistoryRecord).start_time) : 'N/A'}</p>
+                                      <p><span className="font-medium">Date de fin:</span> {(rideDetails as RideHistoryRecord).end_time ? formatDate((rideDetails as RideHistoryRecord).end_time) : 'N/A'}</p>
                                     </>
                                   )}
                                   <p><span className="font-medium">Statut:</span> {rideDetails.status}</p>
                                   {rideDetails.type === 'history' && (
-                                    <p><span className="font-medium">Distance:</span> {rideDetails.distance} km</p>
+                                    <p><span className="font-medium">Distance:</span> {(rideDetails as RideHistoryRecord).distance} km</p>
                                   )}
                                   <p><span className="font-medium">Prix:</span> {rideDetails.type === 'scheduled' 
-                                    ? `${Number(rideDetails.estimated_price).toLocaleString('fr-FR')} FCFA (estimé)` 
-                                    : `${Number(rideDetails.price).toLocaleString('fr-FR')} FCFA`
+                                    ? `${Number((rideDetails as ScheduledRideRecord).estimated_price).toLocaleString('fr-FR')} FCFA (estimé)` 
+                                    : `${Number((rideDetails as RideHistoryRecord).price).toLocaleString('fr-FR')} FCFA`
                                   }</p>
-                                  {rideDetails.type === 'history' && rideDetails.rating !== null && (
-                                    <p><span className="font-medium">Note:</span> {rideDetails.rating}/5</p>
+                                  {rideDetails.type === 'history' && (rideDetails as RideHistoryRecord).rating !== null && (
+                                    <p><span className="font-medium">Note:</span> {(rideDetails as RideHistoryRecord).rating}/5</p>
                                   )}
                                 </div>
                                 <div>
                                   <h3 className="font-bold mb-2">Client</h3>
-                                  <p><span className="font-medium">Nom:</span> {rideDetails.profiles?.full_name || 'Non renseigné'}</p>
-                                  <p><span className="font-medium">Téléphone:</span> {rideDetails.profiles?.phone || 'Non renseigné'}</p>
+                                  <p><span className="font-medium">Nom:</span> {rideDetails.profile?.full_name || 'Non renseigné'}</p>
+                                  <p><span className="font-medium">Téléphone:</span> {rideDetails.profile?.phone || 'Non renseigné'}</p>
                                   
                                   <h3 className="font-bold mt-4 mb-2">Transporteur</h3>
-                                  {rideDetails.drivers ? (
+                                  {rideDetails.driver ? (
                                     <>
-                                      <p><span className="font-medium">Nom:</span> {rideDetails.drivers.full_name || 'Non renseigné'}</p>
-                                      <p><span className="font-medium">Téléphone:</span> {rideDetails.drivers.phone || 'Non renseigné'}</p>
+                                      <p><span className="font-medium">Nom:</span> {rideDetails.driver.full_name || 'Non renseigné'}</p>
+                                      <p><span className="font-medium">Téléphone:</span> {rideDetails.driver.phone || 'Non renseigné'}</p>
                                     </>
                                   ) : (
                                     <p className="text-sm text-gray-500">Aucun transporteur assigné</p>
                                   )}
                                   
-                                  {rideDetails.type === 'history' && rideDetails.payment && (
+                                  {rideDetails.type === 'history' && 'payment' in rideDetails && rideDetails.payment && (
                                     <>
                                       <h3 className="font-bold mt-4 mb-2">Paiement</h3>
                                       <p><span className="font-medium">Montant:</span> {Number(rideDetails.payment.amount).toLocaleString('fr-FR')} FCFA</p>
