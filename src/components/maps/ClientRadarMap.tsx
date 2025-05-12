@@ -1,6 +1,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { toast } from '@/components/ui/use-toast';
+import { MapPin, User } from 'lucide-react';
 
 interface ClientRadarMapProps {
   isActive: boolean;
@@ -57,52 +58,64 @@ export const ClientRadarMap: React.FC<ClientRadarMapProps> = ({ isActive }) => {
 
   return (
     <div className="w-full h-full rounded-md overflow-hidden relative">
-      {/* Simuler une carte avec une image placeholder */}
-      <div className="absolute inset-0 bg-gray-200 flex items-center justify-center">
-        <div className="text-gray-400 text-center">
+      {/* Carte stylisée */}
+      <div className="absolute inset-0 bg-blue-50 flex items-center justify-center">
+        <div className="w-full h-full relative">
           {!isActive ? (
-            <p>Démarrez la recherche pour afficher la carte</p>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="text-center">
+                <MapPin className="h-12 w-12 mx-auto text-gray-300 mb-2" />
+                <p className="text-gray-500">Démarrez la recherche pour afficher la carte</p>
+              </div>
+            </div>
           ) : (
-            <div className="relative w-full h-full">
-              <div className="absolute inset-0 bg-blue-50" ref={mapRef}>
-                {/* Simuler une interface de carte */}
-                <div className="w-full h-full relative">
-                  <div className="absolute inset-0 grid grid-cols-3 grid-rows-3 gap-0 opacity-10">
-                    {Array(9).fill(0).map((_, i) => (
-                      <div key={i} className="border border-blue-300"></div>
-                    ))}
-                  </div>
-                  
-                  {/* Position de l'utilisateur */}
-                  <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                    <div className="w-6 h-6 bg-blue-500 rounded-full border-2 border-white flex items-center justify-center">
-                      <span className="text-white text-xs">Vous</span>
-                    </div>
-                    <div className="absolute top-0 left-0 w-6 h-6 bg-blue-500 rounded-full opacity-30 animate-ping"></div>
-                  </div>
-                  
-                  {/* Positions des transporteurs */}
-                  {drivers.map((driver) => (
-                    <div 
-                      key={driver.id} 
-                      className="absolute w-6 h-6 bg-green-500 rounded-full border-2 border-white"
-                      style={{ 
-                        top: `${Math.random() * 60 + 20}%`, 
-                        left: `${Math.random() * 60 + 20}%`,
-                      }}
-                    >
-                      <div className="absolute top-0 left-0 w-6 h-6 bg-green-500 rounded-full opacity-30 animate-ping"></div>
-                    </div>
-                  ))}
-                </div>
+            <>
+              {/* Grille de carte stylisée */}
+              <div className="absolute inset-0 grid grid-cols-8 grid-rows-8 gap-0 opacity-10">
+                {Array(64).fill(0).map((_, i) => (
+                  <div key={i} className="border border-blue-300"></div>
+                ))}
               </div>
               
-              {/* Radar effect overlay */}
+              {/* Routes simulées */}
+              <div className="absolute inset-0 pointer-events-none">
+                <div className="absolute top-1/2 left-0 w-full h-1 bg-blue-200"></div>
+                <div className="absolute top-0 left-1/2 w-1 h-full bg-blue-200"></div>
+                <div className="absolute top-[30%] left-0 w-full h-1 bg-blue-100"></div>
+                <div className="absolute top-[70%] left-0 w-full h-1 bg-blue-100"></div>
+                <div className="absolute top-0 left-[30%] w-1 h-full bg-blue-100"></div>
+                <div className="absolute top-0 left-[70%] w-1 h-full bg-blue-100"></div>
+              </div>
+              
+              {/* Position de l'utilisateur */}
+              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                <div className="w-6 h-6 bg-blue-500 rounded-full border-2 border-white flex items-center justify-center">
+                  <User className="h-3 w-3 text-white" />
+                </div>
+                <div className="absolute top-0 left-0 w-6 h-6 bg-blue-500 rounded-full opacity-30 animate-ping"></div>
+              </div>
+              
+              {/* Positions des transporteurs */}
+              {drivers.map((driver) => (
+                <div 
+                  key={driver.id} 
+                  className="absolute w-6 h-6 bg-green-500 rounded-full border-2 border-white flex items-center justify-center"
+                  style={{ 
+                    top: `${Math.random() * 60 + 20}%`, 
+                    left: `${Math.random() * 60 + 20}%`,
+                  }}
+                >
+                  <span className="text-white text-[8px] font-bold">T</span>
+                  <div className="absolute top-0 left-0 w-6 h-6 bg-green-500 rounded-full opacity-30 animate-ping"></div>
+                </div>
+              ))}
+              
+              {/* Effet de radar */}
               <div className="absolute inset-0 pointer-events-none">
                 <div className="absolute top-1/2 left-1/2 w-[300px] h-[300px] rounded-full border-2 border-blue-400 transform -translate-x-1/2 -translate-y-1/2"></div>
                 <div className="absolute top-1/2 left-1/2 w-[300px] h-[300px] rounded-full border-2 border-blue-400 transform -translate-x-1/2 -translate-y-1/2 animate-ping opacity-30"></div>
               </div>
-            </div>
+            </>
           )}
         </div>
       </div>

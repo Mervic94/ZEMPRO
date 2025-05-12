@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react';
-import GoogleMap from '@/components/GoogleMap';
+import MapPlaceholder from '@/components/MapPlaceholder';
 
 interface MapSectionProps {
   address: string;
@@ -21,7 +21,7 @@ const MapSection = ({ address }: MapSectionProps) => {
           </div>
         </div>
       )}
-      <GoogleMap address={address} onLoad={() => setIsLoaded(true)} />
+      <MapPlaceholder address={address} onLoad={() => setIsLoaded(true)} />
     </section>
   );
 };

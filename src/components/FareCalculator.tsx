@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import GoogleMap from '@/components/GoogleMap';
+import MapPlaceholder from '@/components/MapPlaceholder';
 import { toast } from '@/components/ui/use-toast';
 
 const FareCalculator = () => {
@@ -157,7 +157,7 @@ const FareCalculator = () => {
         </div>
         
         <div className="md:w-1/2 h-[400px] bg-gray-100 rounded-lg relative overflow-hidden">
-          <GoogleMap address={pickup || "Lomé, Togo"} />
+          <MapPlaceholder address={pickup || destination || "Lomé, Togo"} />
         </div>
       </div>
     </div>

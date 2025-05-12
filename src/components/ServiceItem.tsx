@@ -1,49 +1,39 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Button } from '@/components/ui/button';
+import { ArrowRight } from 'lucide-react';
 
 interface ServiceItemProps {
-  icon: React.ReactNode;
   title: string;
   description: string;
-  link?: string;
-  onClick?: () => void;
-  altStyle?: boolean;
+  imageUrl: string;
+  link: string;
 }
 
-const ServiceItem = ({ icon, title, description, link, onClick, altStyle = false }: ServiceItemProps) => {
-  const content = (
-    <div className={`p-8 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 border border-gray-100 flex flex-col items-center text-center group hover:-translate-y-1 h-full 
-      ${altStyle ? 'bg-zempro-green' : 'bg-white'}`}>
-      <div className={`mb-6 p-4 rounded-full transition-colors duration-300 
-        ${altStyle ? 'bg-white group-hover:bg-zempro-gray' : 'bg-zempro-gray group-hover:bg-zempro-green'}`}>
-        <div className={`transition-colors duration-300 
-          ${altStyle ? 'text-zempro-green group-hover:text-zempro-red' : 'text-zempro-red group-hover:text-white'}`}>
-          {icon}
-        </div>
+const ServiceItem = ({ title, description, imageUrl, link }: ServiceItemProps) => {
+  return (
+    <div className="bg-white rounded-xl shadow-sm overflow-hidden transition-all hover:shadow-md group">
+      <div className="h-48 overflow-hidden relative">
+        <img 
+          src={imageUrl} 
+          alt={title}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
       </div>
-      <h3 className={`text-xl font-bold mb-4 ${altStyle ? 'text-white' : 'text-zempro-darkGray'}`}>{title}</h3>
-      <p className={altStyle ? 'text-white/90' : 'text-gray-600'}>{description}</p>
+      
+      <div className="p-5">
+        <h3 className="text-xl font-semibold mb-2 group-hover:text-zempro-green transition-colors">{title}</h3>
+        <p className="text-gray-600 mb-4 text-sm">{description}</p>
+        <Button variant="outline" asChild className="group-hover:border-zempro-green group-hover:text-zempro-green transition-all">
+          <Link to={link}>
+            En savoir plus <ArrowRight className="ml-2 h-4 w-4" />
+          </Link>
+        </Button>
+      </div>
     </div>
   );
-
-  if (link) {
-    return (
-      <Link to={link} className="block h-full">
-        {content}
-      </Link>
-    );
-  }
-
-  if (onClick) {
-    return (
-      <button onClick={onClick} className="block w-full text-left h-full">
-        {content}
-      </button>
-    );
-  }
-
-  return content;
 };
 
 export default ServiceItem;

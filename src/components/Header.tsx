@@ -110,7 +110,7 @@ const Header = () => {
       <div className="container-custom flex justify-between items-center py-4">
         {/* Logo */}
         <Link to="/" className="flex items-center">
-          <img src={logoImage} alt="ZEMPRO Logo" className="h-10 mr-2" />
+          <img src={logoImage} alt="ZEMPRO Logo" className="h-10" />
         </Link>
 
         {/* Desktop Navigation */}
