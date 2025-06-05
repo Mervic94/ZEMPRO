@@ -1,9 +1,8 @@
 
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useToast } from '@/components/ui/use-toast';
-import logoImage from '@/assets/logo.png';
+import Logo from '@/components/Logo';
 import { useAuthStatus } from './useAuthStatus';
 import DesktopNavigation from './DesktopNavigation';
 import MobileMenu from './MobileMenu';
@@ -12,7 +11,6 @@ const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [{ user, userRole }, handleLogout] = useAuthStatus();
   const { toast } = useToast();
-  const navigate = useNavigate();
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -29,8 +27,6 @@ const Header = () => {
       title: "Déconnexion réussie",
       description: "Vous avez été déconnecté avec succès",
     });
-    
-    navigate('/');
   };
 
   const getDashboardLink = () => {
@@ -43,9 +39,7 @@ const Header = () => {
     <header className="bg-white shadow-sm sticky top-0 z-50">
       <div className="container-custom flex justify-between items-center py-4">
         {/* Logo */}
-        <Link to="/" className="flex items-center">
-          <img src={logoImage} alt="ZEMPRO Logo" className="h-10" />
-        </Link>
+        <Logo />
 
         {/* Desktop Navigation */}
         <DesktopNavigation 
