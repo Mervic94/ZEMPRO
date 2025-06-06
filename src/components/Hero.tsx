@@ -2,7 +2,6 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Button } from "@/components/ui/button";
-import logoImage from '@/assets/logo.png';
 
 const Hero = () => {
   return (
@@ -27,8 +26,12 @@ const Hero = () => {
           </div>
           <div className="order-1 md:order-2 flex justify-center">
             <div className="relative w-full max-w-md">
-              <div className="aspect-[4/3] rounded-2xl bg-white/10 p-6 backdrop-blur-sm shadow-xl border border-white/20 flex items-center justify-center">
-                <img src={logoImage} alt="ZEMPRO Logo" className="w-full max-w-[200px]" />
+              <div className="aspect-[4/3] rounded-2xl bg-white/10 p-8 backdrop-blur-sm shadow-xl border border-white/20 flex items-center justify-center">
+                <img 
+                  src="/lovable-uploads/258a9af7-e3d5-4d1e-8b65-e4cf14867fcb.png" 
+                  alt="ZEMPRO Logo" 
+                  className="w-full max-w-[250px] h-auto object-contain"
+                />
               </div>
               <div className="absolute -bottom-6 -right-6 h-24 w-24 rounded-full bg-zempro-red flex items-center justify-center text-white font-bold text-lg shadow-lg">
                 24/7

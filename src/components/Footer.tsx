@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from 'lucide-react';
@@ -13,7 +12,7 @@ const Footer = () => {
             <img 
               src="/lovable-uploads/258a9af7-e3d5-4d1e-8b65-e4cf14867fcb.png" 
               alt="ZEMPRO Logo" 
-              className="h-16 w-auto object-contain"
+              className="h-12 w-auto object-contain"
             />
             <p className="text-gray-300 text-sm">
               ZEMPRO révolutionne le transport en Côte d'Ivoire avec des solutions rapides, sûres et partout.
