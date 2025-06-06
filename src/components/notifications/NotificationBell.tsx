@@ -2,100 +2,98 @@
 import React, { useState, useEffect } from 'react';
 import { Bell } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from '@/components/ui/popover';
-import { supabase } from '@/integrations/supabase/client';
+import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/contexts/AuthContext';
 import NotificationList from './NotificationList';
 
+interface Notification {
+  id: string;
+  title: string;
+  message: string;
+  type: 'info' | 'success' | 'warning' | 'error';
+  read_at: string | null;
+  created_at: string;
+}
+
 const NotificationBell = () => {
   const { user } = useAuth();
-  const [notifications, setNotifications] = useState<any[]>([]);
+  const [notifications, setNotifications] = useState<Notification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     if (!user) return;
 
-    fetchNotifications();
+    // Pour l'instant, simulons des notifications jusqu'à ce que la table soit créée
+    const mockNotifications: Notification[] = [
+      {
+        id: '1',
+        title: 'Bienvenue sur ZEMPRO',
+        message: 'Votre compte a été créé avec succès',
+        type: 'success',
+        read_at: null,
+        created_at: new Date().toISOString(),
+      },
+      {
+        id: '2',
+        title: 'Nouvelle fonctionnalité',
+        message: 'Découvrez notre nouveau système de chat',
+        type: 'info',
+        read_at: null,
+        created_at: new Date().toISOString(),
+      },
+    ];
 
-    // Subscribe to real-time notifications
-    const channel = supabase
-      .channel('notifications')
-      .on(
-        'postgres_changes',
-        {
-          event: 'INSERT',
-          schema: 'public',
-          table: 'notifications',
-          filter: `user_id=eq.${user.id}`,
-        },
-        (payload) => {
-          setNotifications(prev => [payload.new, ...prev]);
-          setUnreadCount(prev => prev + 1);
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
+    setNotifications(mockNotifications);
+    setUnreadCount(mockNotifications.filter(n => !n.read_at).length);
   }, [user]);
 
-  const fetchNotifications = async () => {
-    if (!user) return;
-
-    const { data, error } = await supabase
-      .from('notifications')
-      .select('*')
-      .eq('user_id', user.id)
-      .order('created_at', { ascending: false })
-      .limit(20);
-
-    if (!error && data) {
-      setNotifications(data);
-      setUnreadCount(data.filter(n => !n.read_at).length);
-    }
-  };
-
-  const markAsRead = async (notificationId: string) => {
-    await supabase
-      .from('notifications')
-      .update({ read_at: new Date().toISOString() })
-      .eq('id', notificationId);
-
-    setNotifications(prev =>
-      prev.map(n =>
-        n.id === notificationId ? { ...n, read_at: new Date().toISOString() } : n
+  const markAsRead = (notificationId: string) => {
+    setNotifications(prev => 
+      prev.map(notification => 
+        notification.id === notificationId 
+          ? { ...notification, read_at: new Date().toISOString() }
+          : notification
       )
     );
     setUnreadCount(prev => Math.max(0, prev - 1));
   };
 
+  const markAllAsRead = () => {
+    const now = new Date().toISOString();
+    setNotifications(prev => 
+      prev.map(notification => ({ ...notification, read_at: now }))
+    );
+    setUnreadCount(0);
+  };
+
   if (!user) return null;
 
   return (
-    <Popover>
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="sm" className="relative">
-          <Bell className="h-5 w-5" />
+        <Button variant="outline" size="icon" className="relative">
+          <Bell className="h-4 w-4" />
           {unreadCount > 0 && (
-            <Badge
-              variant="destructive"
+            <Badge 
+              variant="destructive" 
               className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 text-xs"
             >
-              {unreadCount > 9 ? '9+' : unreadCount}
+              {unreadCount}
             </Badge>
           )}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-80">
+      <PopoverContent className="w-80 p-0">
         <NotificationList
           notifications={notifications}
           onMarkAsRead={markAsRead}
+          onMarkAllAsRead={markAllAsRead}
         />
       </PopoverContent>
     </Popover>
