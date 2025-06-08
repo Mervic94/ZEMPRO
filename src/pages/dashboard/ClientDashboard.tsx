@@ -1,83 +1,72 @@
 
-import React, { useState } from 'react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { History, MapPin, CreditCard, Navigation, ShoppingCart } from 'lucide-react';
-
-// Import refactored dashboard components
 import DashboardOverview from '@/components/dashboard/client/DashboardOverview';
 import ClientRides from '@/components/dashboard/client/ClientRides';
 import ClientPayments from '@/components/dashboard/client/ClientPayments';
-import ClientSearch from '@/components/dashboard/client/ClientSearch';
 import ClientShop from '@/components/dashboard/client/ClientShop';
+import RideBookingForm from '@/components/ride/RideBookingForm';
+import RideTracking from '@/components/ride/RideTracking';
+import NotificationSystem from '@/components/notifications/NotificationSystem';
+import { useRealtimeUpdates } from '@/hooks/useRealtimeUpdates';
 
 const ClientDashboard = () => {
-  const [activeTab, setActiveTab] = useState('overview');
+  // Activer les mises à jour en temps réel
+  useRealtimeUpdates();
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-grow">
-        <section className="bg-zempro-blue py-16">
-          <div className="container-custom text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Tableau de bord client</h1>
-            <p className="text-xl text-white/80 max-w-3xl mx-auto">
-              Gérez vos trajets et suivez votre activité
-            </p>
-          </div>
-        </section>
+    <div className="min-h-screen bg-gray-50">
+      <NotificationSystem />
+      <div className="container-custom py-8">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">
+            Tableau de bord Client
+          </h1>
+          <p className="text-gray-600">
+            Gérez vos courses, paiements et commandes
+          </p>
+        </div>
 
-        <section className="py-16">
-          <div className="container-custom">
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-5 max-w-3xl mx-auto mb-8">
-                <TabsTrigger value="overview" className="flex items-center gap-2">
-                  <History className="h-4 w-4" />
-                  <span>Aperçu</span>
-                </TabsTrigger>
-                <TabsTrigger value="rides" className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4" />
-                  <span>Mes trajets</span>
-                </TabsTrigger>
-                <TabsTrigger value="payments" className="flex items-center gap-2">
-                  <CreditCard className="h-4 w-4" />
-                  <span>Paiements</span>
-                </TabsTrigger>
-                <TabsTrigger value="search" className="flex items-center gap-2">
-                  <Navigation className="h-4 w-4" />
-                  <span>Recherche</span>
-                </TabsTrigger>
-                <TabsTrigger value="shop" className="flex items-center gap-2">
-                  <ShoppingCart className="h-4 w-4" />
-                  <span>Boutique</span>
-                </TabsTrigger>
-              </TabsList>
+        <Tabs defaultValue="overview" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-6">
+            <TabsTrigger value="overview">Aperçu</TabsTrigger>
+            <TabsTrigger value="book-ride">Réserver</TabsTrigger>
+            <TabsTrigger value="tracking">Suivi</TabsTrigger>
+            <TabsTrigger value="rides">Mes courses</TabsTrigger>
+            <TabsTrigger value="payments">Paiements</TabsTrigger>
+            <TabsTrigger value="shop">Boutique</TabsTrigger>
+          </TabsList>
 
-              <TabsContent value="overview">
-                <DashboardOverview />
-              </TabsContent>
+          <TabsContent value="overview">
+            <DashboardOverview />
+          </TabsContent>
 
-              <TabsContent value="rides">
-                <ClientRides />
-              </TabsContent>
+          <TabsContent value="book-ride">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <RideBookingForm />
+              <div className="h-96 bg-gray-100 rounded-lg flex items-center justify-center">
+                <p className="text-gray-500">Carte de réservation</p>
+              </div>
+            </div>
+          </TabsContent>
 
-              <TabsContent value="payments">
-                <ClientPayments />
-              </TabsContent>
+          <TabsContent value="tracking">
+            <RideTracking />
+          </TabsContent>
 
-              <TabsContent value="search">
-                <ClientSearch />
-              </TabsContent>
+          <TabsContent value="rides">
+            <ClientRides />
+          </TabsContent>
 
-              <TabsContent value="shop">
-                <ClientShop />
-              </TabsContent>
-            </Tabs>
-          </div>
-        </section>
-      </main>
-      <Footer />
+          <TabsContent value="payments">
+            <ClientPayments />
+          </TabsContent>
+
+          <TabsContent value="shop">
+            <ClientShop />
+          </TabsContent>
+        </Tabs>
+      </div>
     </div>
   );
 };

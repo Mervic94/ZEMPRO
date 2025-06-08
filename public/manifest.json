@@ -1,0 +1,62 @@
+
+{
+  "name": "ZEMPRO - Transport & Logistique",
+  "short_name": "ZEMPRO",
+  "description": "Application de transport et livraison en Côte d'Ivoire",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#22c55e",
+  "orientation": "portrait-primary",
+  "categories": ["travel", "utilities"],
+  "lang": "fr",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/lovable-uploads/258a9af7-e3d5-4d1e-8b65-e4cf14867fcb.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/lovable-uploads/258a9af7-e3d5-4d1e-8b65-e4cf14867fcb.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/lovable-uploads/258a9af7-e3d5-4d1e-8b65-e4cf14867fcb.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Réserver une course",
+      "short_name": "Réserver",
+      "description": "Réserver une course rapidement",
+      "url": "/dashboard/client?tab=book-ride",
+      "icons": [
+        {
+          "src": "/lovable-uploads/258a9af7-e3d5-4d1e-8b65-e4cf14867fcb.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Mes courses",
+      "short_name": "Courses",
+      "description": "Voir mes courses en cours",
+      "url": "/dashboard/client?tab=tracking",
+      "icons": [
+        {
+          "src": "/lovable-uploads/258a9af7-e3d5-4d1e-8b65-e4cf14867fcb.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+}
