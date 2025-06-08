@@ -10,7 +10,17 @@ const RideTracking = () => {
   const { activeRide } = useRideBooking();
 
   if (!activeRide) {
-    return null;
+    return (
+      <Card>
+        <CardContent className="p-6">
+          <div className="text-center py-8">
+            <MapPin className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+            <h3 className="text-lg font-medium text-gray-900 mb-2">Aucune course active</h3>
+            <p className="text-gray-500">Réservez une course pour commencer le suivi</p>
+          </div>
+        </CardContent>
+      </Card>
+    );
   }
 
   const getStatusText = (status: string) => {
@@ -50,6 +60,25 @@ const RideTracking = () => {
         return 'text-gray-600 bg-gray-50';
     }
   };
+
+  // Parse coordinates safely
+  const parseCoordinates = (coordString: string | null | undefined) => {
+    if (!coordString || typeof coordString !== 'string') return null;
+    try {
+      // Format: POINT(lng lat)
+      const match = coordString.match(/POINT\(([^)]+)\)/);
+      if (match) {
+        const [lng, lat] = match[1].split(' ').map(Number);
+        return { lat, lng };
+      }
+    } catch (error) {
+      console.error('Error parsing coordinates:', error);
+    }
+    return null;
+  };
+
+  const pickupCoords = parseCoordinates(activeRide.pickup_coordinates as string);
+  const dropoffCoords = parseCoordinates(activeRide.dropoff_coordinates as string);
 
   return (
     <div className="space-y-6">
@@ -103,7 +132,7 @@ const RideTracking = () => {
                   <p className="font-medium">{activeRide.drivers.full_name}</p>
                   <div className="flex items-center gap-1">
                     <Star className="h-4 w-4 text-yellow-500 fill-current" />
-                    <span className="text-sm">{activeRide.drivers.rating}/5</span>
+                    <span className="text-sm">{activeRide.drivers.rating || 'N/A'}/5</span>
                   </div>
                   <Button variant="outline" size="sm" className="w-full">
                     <Phone className="h-4 w-4 mr-2" />
@@ -123,14 +152,8 @@ const RideTracking = () => {
         <CardContent>
           <div className="h-96">
             <RealTimeMap
-              pickupLocation={activeRide.pickup_coordinates ? {
-                lat: parseFloat(activeRide.pickup_coordinates.split('(')[1].split(' ')[1]),
-                lng: parseFloat(activeRide.pickup_coordinates.split('(')[1].split(' ')[0])
-              } : undefined}
-              dropoffLocation={activeRide.dropoff_coordinates ? {
-                lat: parseFloat(activeRide.dropoff_coordinates.split('(')[1].split(' ')[1]),
-                lng: parseFloat(activeRide.dropoff_coordinates.split('(')[1].split(' ')[0])
-              } : undefined}
+              pickupLocation={pickupCoords}
+              dropoffLocation={dropoffCoords}
             />
           </div>
         </CardContent>
