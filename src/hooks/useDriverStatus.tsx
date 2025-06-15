@@ -1,4 +1,3 @@
-
 import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
@@ -34,7 +33,7 @@ export const useDriverStatus = () => {
     enabled: !!user,
   });
 
-  const { latitude, longitude, heading, speed, accuracy } = useGeolocation({ enableHighAccuracy: true });
+  const { latitude, longitude, heading, speed, accuracy } = useGeolocation(true);
   
   const [isOnline, setIsOnline] = useState(false);
   const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
