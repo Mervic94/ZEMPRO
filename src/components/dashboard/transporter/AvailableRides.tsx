@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { MapPin, Clock, DollarSign, Loader2 } from 'lucide-react';
 import { Tables } from '@/integrations/supabase/types';
+import { useDriverRides } from '@/hooks/useDriverRides';
 
 const fetchAvailableRides = async (): Promise<Tables<'active_rides'>[]> => {
   const { data, error } = await supabase
@@ -24,7 +25,20 @@ const AvailableRides = () => {
   const { data: rides, isLoading, error, isSuccess } = useQuery({
     queryKey: ['availableRides'],
     queryFn: fetchAvailableRides,
+    refetchInterval: 10000,
   });
+
+  const { acceptRide, isAcceptingRide } = useDriverRides();
+  const [acceptingRideId, setAcceptingRideId] = useState<string | null>(null);
+
+  const handleAcceptRide = (rideId: string) => {
+    setAcceptingRideId(rideId);
+    acceptRide(rideId, {
+      onSettled: () => {
+        setAcceptingRideId(null);
+      },
+    });
+  };
 
   if (isLoading) {
     return (
@@ -99,8 +113,15 @@ const AvailableRides = () => {
                  )}
               </CardContent>
               <CardFooter>
-                <Button className="w-full bg-zempro-green hover:bg-zempro-green/90">
-                  Accepter la course
+                <Button
+                  className="w-full bg-zempro-green hover:bg-zempro-green/90"
+                  onClick={() => handleAcceptRide(ride.id)}
+                  disabled={isAcceptingRide && acceptingRideId === ride.id}
+                >
+                  {isAcceptingRide && acceptingRideId === ride.id ? (
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  ) : null}
+                  {isAcceptingRide && acceptingRideId === ride.id ? 'Acceptation...' : 'Accepter la course'}
                 </Button>
               </CardFooter>
             </Card>
