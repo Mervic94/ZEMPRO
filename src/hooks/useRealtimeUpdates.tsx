@@ -1,4 +1,3 @@
-
 import { useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
@@ -25,6 +24,7 @@ export const useRealtimeUpdates = () => {
           // Invalider les requêtes liées aux courses
           queryClient.invalidateQueries({ queryKey: ['activeRide'] });
           queryClient.invalidateQueries({ queryKey: ['rideHistory'] });
+          queryClient.invalidateQueries({ queryKey: ['availableRides'] });
         }
       )
       .subscribe();

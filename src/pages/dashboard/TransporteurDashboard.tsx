@@ -1,85 +1,96 @@
 
-import React, { useState } from 'react';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
+import React from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Clock, MapPin, Truck, ShoppingCart, Navigation } from 'lucide-react';
-
-// Import refactored dashboard components
 import TransporterOverview from '@/components/dashboard/transporter/TransporterOverview';
+import AvailableRides from '@/components/dashboard/transporter/AvailableRides';
 import TransporterRides from '@/components/dashboard/transporter/TransporterRides';
-import TransporterVehicle from '@/components/dashboard/transporter/TransporterVehicle';
 import TransporterDeliveries from '@/components/dashboard/transporter/TransporterDeliveries';
-import TransporterRadar from '@/components/dashboard/transporter/TransporterRadar';
+import TransporterVehicle from '@/components/dashboard/transporter/TransporterVehicle';
+import NotificationSystem from '@/components/notifications/NotificationSystem';
+import { useRealtimeUpdates } from '@/hooks/useRealtimeUpdates';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
+import { useDriverStatus } from '@/hooks/useDriverStatus';
+import { Loader2 } from 'lucide-react';
 
-const TransporteurDashboard = () => {
-  const [activeTab, setActiveTab] = useState('overview');
+const TransporterDashboard = () => {
+  useRealtimeUpdates();
+  const { isOnline, toggleStatus, isLoading } = useDriverStatus();
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-grow">
-        <section className="bg-zempro-blue py-16">
-          <div className="container-custom text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Tableau de bord transporteur</h1>
-            <p className="text-xl text-white/80 max-w-3xl mx-auto">
-              Gérez vos trajets et suivez votre activité
+    <div className="min-h-screen bg-gray-50">
+      <NotificationSystem />
+      <div className="container-custom py-8">
+        <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">
+              Tableau de bord Transporteur
+            </h1>
+            <p className="text-gray-600">
+              Gérez vos courses et votre disponibilité.
             </p>
           </div>
-        </section>
-
-        <section className="py-16">
-          <div className="container-custom">
-            <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-5 max-w-3xl mx-auto mb-8">
-                <TabsTrigger value="overview" className="flex items-center gap-2">
-                  <Clock className="h-4 w-4" />
-                  <span>Aperçu</span>
-                </TabsTrigger>
-                <TabsTrigger value="rides" className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4" />
-                  <span>Mes trajets</span>
-                </TabsTrigger>
-                <TabsTrigger value="vehicle" className="flex items-center gap-2">
-                  <Truck className="h-4 w-4" />
-                  <span>Mon véhicule</span>
-                </TabsTrigger>
-                <TabsTrigger value="deliveries" className="flex items-center gap-2">
-                  <ShoppingCart className="h-4 w-4" />
-                  <span>Livraisons</span>
-                </TabsTrigger>
-                <TabsTrigger value="radar" className="flex items-center gap-2">
-                  <Navigation className="h-4 w-4" />
-                  <span>Radar</span>
-                </TabsTrigger>
-              </TabsList>
-
-              <TabsContent value="overview">
-                <TransporterOverview />
-              </TabsContent>
-
-              <TabsContent value="rides">
-                <TransporterRides />
-              </TabsContent>
-
-              <TabsContent value="vehicle">
-                <TransporterVehicle />
-              </TabsContent>
-
-              <TabsContent value="deliveries">
-                <TransporterDeliveries />
-              </TabsContent>
-
-              <TabsContent value="radar">
-                <TransporterRadar />
-              </TabsContent>
-            </Tabs>
+          <div className="flex items-center space-x-2 p-4 border rounded-lg bg-white shadow-sm">
+            <Label htmlFor="online-status" className="text-lg font-medium flex-shrink-0">
+              Mon statut
+            </Label>
+            {isLoading ? (
+                <Loader2 className="h-6 w-6 animate-spin text-zempro-green" />
+            ) : (
+                <Switch
+                    id="online-status"
+                    checked={isOnline}
+                    onCheckedChange={toggleStatus}
+                    disabled={isLoading}
+                />
+            )}
+            <span className={`font-semibold ${isOnline ? 'text-green-600' : 'text-red-600'}`}>
+              {isOnline ? 'En ligne' : 'Hors ligne'}
+            </span>
           </div>
-        </section>
-      </main>
-      <Footer />
+        </div>
+
+        <Tabs defaultValue="available-rides" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-5">
+            <TabsTrigger value="available-rides">Disponibles</TabsTrigger>
+            <TabsTrigger value="overview">Aperçu</TabsTrigger>
+            <TabsTrigger value="my-rides">Mes courses</TabsTrigger>
+            <TabsTrigger value="deliveries">Livraisons</TabsTrigger>
+            <TabsTrigger value="vehicle">Véhicule</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="available-rides">
+            {isOnline ? (
+              <AvailableRides />
+            ) : (
+              <div className="text-center py-16 bg-white rounded-lg border">
+                <h3 className="text-xl font-semibold">Vous êtes hors ligne</h3>
+                <p className="text-gray-500 mt-2">
+                  Passez en ligne pour voir les courses disponibles.
+                </p>
+              </div>
+            )}
+          </TabsContent>
+
+          <TabsContent value="overview">
+            <TransporterOverview />
+          </TabsContent>
+          
+          <TabsContent value="my-rides">
+            <TransporterRides />
+          </TabsContent>
+          
+          <TabsContent value="deliveries">
+            <TransporterDeliveries />
+          </TabsContent>
+          
+          <TabsContent value="vehicle">
+            <TransporterVehicle />
+          </TabsContent>
+        </Tabs>
+      </div>
     </div>
   );
 };
 
-export default TransporteurDashboard;
+export default TransporterDashboard;
