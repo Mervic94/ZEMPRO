@@ -47,6 +47,7 @@ export const useRideBooking = () => {
       return data;
     },
     enabled: !!user,
+    refetchInterval: 3000, // Refresh every 3 seconds for real-time updates
   });
 
   // Mutation pour créer une nouvelle course
@@ -82,6 +83,11 @@ export const useRideBooking = () => {
       });
       setCurrentRide(data);
       queryClient.invalidateQueries({ queryKey: ['activeRide'] });
+      
+      // Start searching for drivers automatically
+      setTimeout(() => {
+        assignDriverToRide(data.id);
+      }, 2000);
     },
     onError: (error) => {
       toast({
@@ -92,6 +98,46 @@ export const useRideBooking = () => {
       console.error('Error creating ride:', error);
     },
   });
+
+  // Auto-assign driver (simulation)
+  const assignDriverToRide = async (rideId: string) => {
+    try {
+      // Trouver un conducteur disponible
+      const { data: availableDrivers } = await supabase
+        .from('drivers')
+        .select('*')
+        .eq('status', 'online')
+        .limit(1);
+
+      if (availableDrivers && availableDrivers.length > 0) {
+        const driver = availableDrivers[0];
+        
+        // Assigner le conducteur à la course
+        await supabase
+          .from('active_rides')
+          .update({ 
+            driver_id: driver.id,
+            status: 'driver_assigned'
+          })
+          .eq('id', rideId);
+
+        // Mettre le conducteur comme occupé
+        await supabase
+          .from('drivers')
+          .update({ status: 'busy' })
+          .eq('id', driver.id);
+
+        queryClient.invalidateQueries({ queryKey: ['activeRide'] });
+        
+        toast({
+          title: "Conducteur trouvé !",
+          description: `${driver.full_name} arrive vers vous`,
+        });
+      }
+    } catch (error) {
+      console.error('Error assigning driver:', error);
+    }
+  };
 
   // Mutation pour annuler une course
   const cancelRide = useMutation({
@@ -104,6 +150,21 @@ export const useRideBooking = () => {
         .single();
 
       if (error) throw error;
+
+      // Libérer le conducteur si assigné
+      const ride = await supabase
+        .from('active_rides')
+        .select('driver_id')
+        .eq('id', rideId)
+        .single();
+
+      if (ride.data?.driver_id) {
+        await supabase
+          .from('drivers')
+          .update({ status: 'online' })
+          .eq('id', ride.data.driver_id);
+      }
+
       return data;
     },
     onSuccess: () => {
