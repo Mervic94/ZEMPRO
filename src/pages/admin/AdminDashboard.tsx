@@ -15,6 +15,7 @@ import AdminRides from '@/components/admin/AdminRides';
 import AdminSettings from '@/components/admin/AdminSettings';
 import AdminDeliveries from '@/components/admin/AdminDeliveries';
 import AdminPayments from '@/components/admin/AdminPayments';
+import CRMDashboard from '@/components/admin/crm/CRMDashboard';
 
 const AdminDashboard = () => {
   const [activeTab, setActiveTab] = useState('overview');
@@ -87,7 +88,7 @@ const AdminDashboard = () => {
         <section className="py-16">
           <div className="container-custom">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-7 max-w-4xl mx-auto mb-8">
+              <TabsList className="grid w-full grid-cols-8 max-w-5xl mx-auto mb-8">
                 <TabsTrigger value="overview" className="flex items-center gap-2">
                   <Database className="h-4 w-4" />
                   <span className="hidden md:inline">Vue d'ensemble</span>
@@ -111,6 +112,10 @@ const AdminDashboard = () => {
                 <TabsTrigger value="payments" className="flex items-center gap-2">
                   <CreditCard className="h-4 w-4" />
                   <span className="hidden md:inline">Paiements</span>
+                </TabsTrigger>
+                <TabsTrigger value="crm" className="flex items-center gap-2">
+                  <Users className="h-4 w-4" />
+                  <span className="hidden md:inline">CRM</span>
                 </TabsTrigger>
                 <TabsTrigger value="settings" className="flex items-center gap-2">
                   <Settings className="h-4 w-4" />
@@ -236,6 +241,10 @@ const AdminDashboard = () => {
 
               <TabsContent value="payments">
                 <AdminPayments />
+              </TabsContent>
+
+              <TabsContent value="crm">
+                <CRMDashboard />
               </TabsContent>
 
               <TabsContent value="settings">
