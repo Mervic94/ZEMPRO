@@ -106,7 +106,7 @@ export const useRideBooking = () => {
       const { data: availableDrivers } = await supabase
         .from('drivers')
         .select('*')
-        .eq('status', 'online')
+        .eq('status', 'available')
         .limit(1);
 
       if (availableDrivers && availableDrivers.length > 0) {
@@ -161,7 +161,7 @@ export const useRideBooking = () => {
       if (ride.data?.driver_id) {
         await supabase
           .from('drivers')
-          .update({ status: 'online' })
+          .update({ status: 'available' })
           .eq('id', ride.data.driver_id);
       }
 
