@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import Index from '@/pages/Index';
 import Auth from '@/pages/Auth';
+import AuthCallback from '@/pages/AuthCallback';
 import ClientDashboard from '@/pages/dashboard/ClientDashboard';
 import TransporterDashboard from '@/pages/dashboard/TransporteurDashboard';
 import ProtectedRoute from '@/components/ProtectedRoute';
@@ -21,6 +22,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/auth" element={<Auth />} />
+            <Route path="/auth-callback" element={<AuthCallback />} />
             <Route
               path="/dashboard/client"
               element={

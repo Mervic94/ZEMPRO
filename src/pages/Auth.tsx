@@ -9,6 +9,7 @@ import Footer from '@/components/Footer';
 import { supabase } from '@/integrations/supabase/client';
 import LoginForm from '@/components/auth/LoginForm';
 import RegisterForm from '@/components/auth/RegisterForm';
+import AuthDiagnostic from '@/components/AuthDiagnostic';
 
 const Auth = () => {
   const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
@@ -85,7 +86,9 @@ const Auth = () => {
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-grow bg-gray-50 py-16">
-        <div className="container-custom max-w-md">
+        <div className="container-custom max-w-4xl space-y-8">
+          <AuthDiagnostic />
+        <div className="max-w-md mx-auto">
           <Tabs 
             value={activeTab} 
             onValueChange={(v) => setActiveTab(v as 'login' | 'register')} 
@@ -115,6 +118,7 @@ const Auth = () => {
               />
             </TabsContent>
           </Tabs>
+        </div>
         </div>
       </main>
       <Footer />
