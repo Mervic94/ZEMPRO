@@ -74,13 +74,6 @@ export type Database = {
             foreignKeyName: "active_rides_driver_id_fkey"
             columns: ["driver_id"]
             isOneToOne: false
-            referencedRelation: "driver_public_info"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "active_rides_driver_id_fkey"
-            columns: ["driver_id"]
-            isOneToOne: false
             referencedRelation: "drivers"
             referencedColumns: ["id"]
           },
@@ -146,13 +139,6 @@ export type Database = {
             foreignKeyName: "deliveries_driver_id_fkey"
             columns: ["driver_id"]
             isOneToOne: false
-            referencedRelation: "driver_public_info"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "deliveries_driver_id_fkey"
-            columns: ["driver_id"]
-            isOneToOne: false
             referencedRelation: "drivers"
             referencedColumns: ["id"]
           },
@@ -187,13 +173,6 @@ export type Database = {
           timestamp?: string | null
         }
         Relationships: [
-          {
-            foreignKeyName: "driver_locations_driver_id_fkey"
-            columns: ["driver_id"]
-            isOneToOne: true
-            referencedRelation: "driver_public_info"
-            referencedColumns: ["id"]
-          },
           {
             foreignKeyName: "driver_locations_driver_id_fkey"
             columns: ["driver_id"]
@@ -525,13 +504,6 @@ export type Database = {
             foreignKeyName: "ratings_driver_id_fkey"
             columns: ["driver_id"]
             isOneToOne: false
-            referencedRelation: "driver_public_info"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "ratings_driver_id_fkey"
-            columns: ["driver_id"]
-            isOneToOne: false
             referencedRelation: "drivers"
             referencedColumns: ["id"]
           },
@@ -592,13 +564,6 @@ export type Database = {
             foreignKeyName: "ride_history_driver_id_fkey"
             columns: ["driver_id"]
             isOneToOne: false
-            referencedRelation: "driver_public_info"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "ride_history_driver_id_fkey"
-            columns: ["driver_id"]
-            isOneToOne: false
             referencedRelation: "drivers"
             referencedColumns: ["id"]
           },
@@ -639,13 +604,6 @@ export type Database = {
           user_id?: string
         }
         Relationships: [
-          {
-            foreignKeyName: "scheduled_rides_driver_id_fkey"
-            columns: ["driver_id"]
-            isOneToOne: false
-            referencedRelation: "driver_public_info"
-            referencedColumns: ["id"]
-          },
           {
             foreignKeyName: "scheduled_rides_driver_id_fkey"
             columns: ["driver_id"]
@@ -831,13 +789,6 @@ export type Database = {
             foreignKeyName: "vehicles_driver_id_fkey"
             columns: ["driver_id"]
             isOneToOne: false
-            referencedRelation: "driver_public_info"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "vehicles_driver_id_fkey"
-            columns: ["driver_id"]
-            isOneToOne: false
             referencedRelation: "drivers"
             referencedColumns: ["id"]
           },
@@ -845,18 +796,7 @@ export type Database = {
       }
     }
     Views: {
-      driver_public_info: {
-        Row: {
-          color: string | null
-          display_name: string | null
-          id: string | null
-          license_plate: string | null
-          model: string | null
-          rating: number | null
-          status: Database["public"]["Enums"]["driver_status"] | null
-        }
-        Relationships: []
-      }
+      [_ in never]: never
     }
     Functions: {
       get_user_role: {
