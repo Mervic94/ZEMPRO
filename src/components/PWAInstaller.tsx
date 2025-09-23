@@ -45,7 +45,7 @@ const PWAInstaller = () => {
 
   return (
     <div className="fixed bottom-4 left-4 right-4 z-50 max-w-sm mx-auto">
-      <Card className="shadow-lg border-2 border-zempro-green">
+      <Card className="shadow-lg border-2 border-primary">
         <CardContent className="p-4">
           <div className="flex items-start justify-between mb-3">
             <div className="flex items-center gap-2">
@@ -73,7 +73,7 @@ const PWAInstaller = () => {
           <div className="flex gap-2">
             <Button 
               onClick={handleInstall}
-              className="flex-1 bg-zempro-green hover:bg-zempro-green/90"
+              className="flex-1"
               size="sm"
             >
               <Download className="h-4 w-4 mr-2" />

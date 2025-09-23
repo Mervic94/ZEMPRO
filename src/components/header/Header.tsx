@@ -50,7 +50,7 @@ const Header = () => {
 
         {/* Mobile Menu Button */}
         <button 
-          className="md:hidden text-gray-700 focus:outline-none"
+          className="md:hidden text-muted-foreground focus:outline-none"
           onClick={toggleMobileMenu}
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}

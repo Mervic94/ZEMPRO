@@ -9,7 +9,6 @@ import Footer from '@/components/Footer';
 import { supabase } from '@/integrations/supabase/client';
 import LoginForm from '@/components/auth/LoginForm';
 import RegisterForm from '@/components/auth/RegisterForm';
-import AuthDiagnostic from '@/components/AuthDiagnostic';
 
 const Auth = () => {
   const [activeTab, setActiveTab] = useState<'login' | 'register'>('login');
@@ -85,9 +84,8 @@ const Auth = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      <main className="flex-grow bg-gray-50 py-16">
+      <main className="flex-grow bg-muted py-16">
         <div className="container-custom max-w-4xl space-y-8">
-          <AuthDiagnostic />
         <div className="max-w-md mx-auto">
           <Tabs 
             value={activeTab} 
@@ -95,11 +93,11 @@ const Auth = () => {
             className="w-full"
           >
             <TabsList className="grid w-full grid-cols-2 mb-8">
-              <TabsTrigger value="login" className="data-[state=active]:bg-zempro-green data-[state=active]:text-white">
+              <TabsTrigger value="login" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 <LogIn className="h-4 w-4 mr-2" />
                 Connexion
               </TabsTrigger>
-              <TabsTrigger value="register" className="data-[state=active]:bg-zempro-green data-[state=active]:text-white">
+              <TabsTrigger value="register" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 <UserPlus className="h-4 w-4 mr-2" />
                 Inscription
               </TabsTrigger>

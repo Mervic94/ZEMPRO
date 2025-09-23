@@ -24,9 +24,9 @@ const ServiceItem = ({ title, description, imageUrl, link }: ServiceItemProps) =
       </div>
       
       <div className="p-5">
-        <h3 className="text-xl font-semibold mb-2 group-hover:text-zempro-green transition-colors">{title}</h3>
-        <p className="text-gray-600 mb-4 text-sm">{description}</p>
-        <Button variant="outline" asChild className="group-hover:border-zempro-green group-hover:text-zempro-green transition-all">
+        <h3 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{title}</h3>
+        <p className="text-muted-foreground mb-4 text-sm">{description}</p>
+        <Button variant="outline" asChild className="group-hover:border-primary group-hover:text-primary transition-all">
           <Link to={link}>
             En savoir plus <ArrowRight className="ml-2 h-4 w-4" />
           </Link>

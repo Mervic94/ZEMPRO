@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 const Hero = () => {
   return (
-    <section className="bg-gradient-to-r from-zempro-green to-emerald-600 text-white py-16 md:py-24">
+    <section className="bg-gradient-to-r from-primary to-emerald-600 text-primary-foreground py-16 md:py-24">
       <div className="container-custom">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="order-2 md:order-1">
@@ -16,7 +16,7 @@ const Hero = () => {
               Une plateforme intégrée pour tous vos besoins de transport, de livraison et de logistique. Simple, rapide et fiable.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button className="bg-zempro-gold text-black hover:bg-amber-300 transition-colors" size="lg">
+              <Button className="bg-secondary text-secondary-foreground hover:bg-amber-300 transition-colors" size="lg">
                 Commander maintenant
               </Button>
               <Button variant="outline" size="lg" className="bg-white/10 hover:bg-white/20 text-white border-white">
@@ -33,7 +33,7 @@ const Hero = () => {
                   className="w-full max-w-[250px] h-auto object-contain"
                 />
               </div>
-              <div className="absolute -bottom-6 -right-6 h-24 w-24 rounded-full bg-zempro-red flex items-center justify-center text-white font-bold text-lg shadow-lg">
+              <div className="absolute -bottom-6 -right-6 h-24 w-24 rounded-full bg-destructive flex items-center justify-center text-destructive-foreground font-bold text-lg shadow-lg">
                 24/7
               </div>
             </div>

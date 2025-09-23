@@ -63,13 +63,11 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				zempro: {
-					green: '#009035',   // Nouveau vert du logo à la place du bleu
-					gold: '#FFD700',    // Jaune d'or du logo à la place de l'orange
-					red: '#E6323F',     // Rouge du logo conservé
-					gray: '#F5F5F5',    // Gris conservé
-					darkGray: '#333333' // Gris foncé conservé
-				}
+				'zempro-green': 'hsl(var(--zempro-green))',
+				'zempro-gold': 'hsl(var(--zempro-gold))',
+				'zempro-red': 'hsl(var(--zempro-red))',
+				'zempro-gray': 'hsl(var(--zempro-gray))',
+				'zempro-darkGray': 'hsl(var(--zempro-darkGray))'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

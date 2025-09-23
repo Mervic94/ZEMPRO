@@ -14,7 +14,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 142 100% 28%; /* ZEMPRO Green */
+    --primary: 142 76% 19%; /* ZEMPRO Green */
     --primary-foreground: 210 40% 98%;
 
     --secondary: 45 100% 50%; /* ZEMPRO Gold */
@@ -34,6 +34,13 @@
     --ring: 222.2 84% 4.9%;
 
     --radius: 0.5rem;
+
+    /* ZEMPRO Color System */
+    --zempro-green: 142 76% 19%;
+    --zempro-gold: 45 100% 50%;
+    --zempro-red: 0 71% 53%;
+    --zempro-gray: 0 0% 96%;
+    --zempro-darkGray: 0 0% 20%;
   }
 }
 
@@ -53,11 +60,11 @@
   }
   
   .btn-primary {
-    @apply bg-zempro-green hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-md transition-all duration-200;
+    @apply bg-primary hover:opacity-90 text-primary-foreground font-semibold py-3 px-6 rounded-md transition-all duration-200;
   }
   
   .btn-secondary {
-    @apply bg-zempro-gold hover:opacity-90 text-black font-semibold py-3 px-6 rounded-md transition-all duration-200;
+    @apply bg-secondary hover:opacity-90 text-secondary-foreground font-semibold py-3 px-6 rounded-md transition-all duration-200;
   }
   
   .section-padding {
@@ -65,7 +72,7 @@
   }
   
   .section-title {
-    @apply text-3xl md:text-4xl font-bold mb-4 text-zempro-darkGray;
+    @apply text-3xl md:text-4xl font-bold mb-4 text-foreground;
   }
   
   .section-subtitle {

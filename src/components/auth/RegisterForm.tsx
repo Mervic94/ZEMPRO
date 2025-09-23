@@ -109,7 +109,7 @@ const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) =
       <form onSubmit={handleRegister}>
         <CardContent className="space-y-4">
           <div className="relative">
-            <Mail className="absolute left-3 top-3 h-4 w-4 text-gray-500" />
+            <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
               type="email"
               placeholder="Email"
@@ -120,7 +120,7 @@ const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) =
             />
           </div>
           <div className="relative">
-            <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-500" />
+            <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
               type={showPassword ? "text" : "password"}
               placeholder="Mot de passe"
@@ -135,14 +135,14 @@ const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) =
               className="absolute right-3 top-3"
             >
               {showPassword ? (
-                <EyeOff className="h-4 w-4 text-red-500" />
+                <EyeOff className="h-4 w-4 text-destructive" />
               ) : (
-                <Eye className="h-4 w-4 text-green-500" />
+                <Eye className="h-4 w-4 text-primary" />
               )}
             </button>
           </div>
           <div className="relative">
-            <Lock className="absolute left-3 top-3 h-4 w-4 text-gray-500" />
+            <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
               type={showPassword ? "text" : "password"}
               placeholder="Confirmer le mot de passe"
@@ -157,7 +157,6 @@ const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) =
             <Button 
               type="button" 
               variant={userRole === 'client' ? 'default' : 'outline'} 
-              className={`${userRole === 'client' ? 'bg-zempro-green hover:bg-emerald-600' : ''}`}
               onClick={() => setUserRole('client')}
             >
               Client
@@ -165,7 +164,6 @@ const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) =
             <Button 
               type="button" 
               variant={userRole === 'transporteur' ? 'default' : 'outline'} 
-              className={`${userRole === 'transporteur' ? 'bg-zempro-green hover:bg-emerald-600' : ''}`}
               onClick={() => setUserRole('transporteur')}
             >
               Transporteur
@@ -174,22 +172,22 @@ const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) =
           
           <Button 
             type="submit" 
-            className="w-full bg-zempro-green hover:bg-emerald-600" 
+            className="w-full" 
             disabled={isLoading}
           >
             {isLoading ? "Inscription en cours..." : "S'inscrire"}
           </Button>
           
           <div className="relative flex items-center py-2">
-            <div className="flex-grow border-t border-gray-300"></div>
-            <span className="flex-shrink mx-4 text-gray-600">ou</span>
-            <div className="flex-grow border-t border-gray-300"></div>
+            <div className="flex-grow border-t border-border"></div>
+            <span className="flex-shrink mx-4 text-muted-foreground">ou</span>
+            <div className="flex-grow border-t border-border"></div>
           </div>
           
           <Button 
             type="button" 
             variant="outline" 
-            className="w-full border-gray-300" 
+            className="w-full" 
             onClick={handleGoogleLogin}
             disabled={isLoading}
           >
@@ -199,11 +197,11 @@ const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) =
         </CardContent>
       </form>
       <CardFooter>
-        <p className="text-sm text-center w-full text-gray-600">
+        <p className="text-sm text-center w-full text-muted-foreground">
           Déjà un compte?{" "}
           <button 
             type="button" 
-            className="text-zempro-green hover:text-zempro-red font-medium transition-colors"
+            className="text-primary hover:text-destructive font-medium transition-colors"
             onClick={switchToLogin}
           >
             Connexion

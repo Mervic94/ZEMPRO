@@ -71,12 +71,12 @@ const FareCalculator = () => {
     <div className="bg-white rounded-lg shadow-lg p-4 lg:p-6">
       <div className="flex flex-col md:flex-row gap-6">
         <div className="md:w-1/2">
-          <h2 className="text-2xl font-bold text-zempro-darkGray mb-4">Combien coûte un trajet avec l'application ZEMPRO ?</h2>
-          <p className="text-gray-600 mb-6">Planifiez votre prochain voyage avec le calculateur de prix.</p>
+          <h2 className="text-2xl font-bold text-foreground mb-4">Combien coûte un trajet avec l'application ZEMPRO ?</h2>
+          <p className="text-muted-foreground mb-6">Planifiez votre prochain voyage avec le calculateur de prix.</p>
           
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Sélectionnez le pays</label>
+              <label className="block text-sm font-medium text-muted-foreground mb-1">Sélectionnez le pays</label>
               <Select defaultValue={country} onValueChange={setCountry}>
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Sélectionnez le pays" />
@@ -91,7 +91,7 @@ const FareCalculator = () => {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Type de véhicule</label>
+              <label className="block text-sm font-medium text-muted-foreground mb-1">Type de véhicule</label>
               <Select defaultValue={vehicleType} onValueChange={setVehicleType}>
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Sélectionnez le type de véhicule" />
@@ -105,7 +105,7 @@ const FareCalculator = () => {
             </div>
             
             <div className="relative">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Entrez le lieu de prise en charge</label>
+              <label className="block text-sm font-medium text-muted-foreground mb-1">Entrez le lieu de prise en charge</label>
               <div className="relative">
                 <Input
                   value={pickup}
@@ -132,7 +132,7 @@ const FareCalculator = () => {
             
             <Button 
               onClick={handleCalculate} 
-              className="w-full bg-zempro-green hover:bg-zempro-green/90"
+              className="w-full"
               disabled={isLoading || !pickup || !destination}
             >
               {isLoading ? 'Calcul en cours...' : 'Calculer le prix'}
@@ -141,12 +141,12 @@ const FareCalculator = () => {
           
           {calculatedFare !== null && (
             <div className="mt-6">
-              <Card className="border-2 border-zempro-green">
+              <Card className="border-2 border-primary">
                 <CardHeader className="pb-2">
                   <CardTitle>Estimation de prix</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold text-zempro-green">{calculatedFare} FCFA</div>
+                  <div className="text-3xl font-bold text-primary">{calculatedFare} FCFA</div>
                   <p className="text-gray-500 mt-1 text-sm">
                     Prix estimé pour la course {estimatedDistance && `(${estimatedDistance} km)`}
                   </p>
