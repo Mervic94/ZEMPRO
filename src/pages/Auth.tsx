@@ -33,16 +33,22 @@ const Auth = () => {
   // Fonction pour récupérer le rôle de l'utilisateur et rediriger
   const redirectUserBasedOnRole = async (userId: string) => {
     try {
-      // Vérifier si l'utilisateur est un transporteur
-      const { data: transporteur } = await supabase
-        .from('drivers')
-        .select('id')
+      // Récupérer le rôle depuis la table user_roles sécurisée
+      const { data: userRole } = await supabase
+        .from('user_roles')
+        .select('role')
         .eq('user_id', userId)
+        .order('role', { ascending: true })
+        .limit(1)
         .single();
       
-      if (transporteur) {
-        // L'utilisateur est un transporteur
+      if (userRole?.role === 'transporteur') {
         navigate('/dashboard/transporteur');
+        return;
+      }
+      
+      if (userRole?.role === 'admin') {
+        navigate('/admin');
         return;
       }
       

@@ -62,25 +62,34 @@ const AuthCallback = () => {
           console.log("Profil créé avec succès");
         }
         
-        // Vérifier si l'utilisateur est un transporteur
-        const { data: transporteur, error: transporteurError } = await supabase
-          .from('drivers')
-          .select('id')
+        // Vérifier le rôle de l'utilisateur depuis user_roles
+        const { data: userRole, error: roleError } = await supabase
+          .from('user_roles')
+          .select('role')
           .eq('user_id', session.user.id)
-          .maybeSingle();
+          .order('role', { ascending: true })
+          .limit(1)
+          .single();
         
-        if (transporteurError) {
-          console.error("Erreur lors de la vérification du statut de transporteur:", transporteurError);
+        if (roleError && roleError.code !== 'PGRST116') {
+          console.error("Erreur lors de la vérification du rôle:", roleError);
         }
         
         // Redirection basée sur le rôle
-        if (transporteur) {
+        if (userRole?.role === 'transporteur') {
           console.log("Redirection vers le dashboard transporteur");
           toast({
             title: "Connexion réussie",
             description: "Vous êtes maintenant connecté en tant que transporteur",
           });
           navigate('/dashboard/transporteur');
+        } else if (userRole?.role === 'admin') {
+          console.log("Redirection vers le dashboard admin");
+          toast({
+            title: "Connexion réussie",
+            description: "Vous êtes maintenant connecté en tant qu'administrateur",
+          });
+          navigate('/admin');
         } else {
           console.log("Redirection vers le dashboard client");
           toast({
@@ -110,7 +119,7 @@ const AuthCallback = () => {
           {error ? "Erreur d'authentification" : "Authentification en cours..."}
         </h2>
         {loading ? (
-          <div className="w-16 h-16 border-4 border-zempro-green border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
         ) : error ? (
           <div>
             <p className="text-red-500 mb-4">{error}</p>

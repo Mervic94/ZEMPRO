@@ -27,10 +27,11 @@ export const showToast = (title: string, description: string, variant?: "default
 };
 
 /**
- * ZEMPRO brand colors
+ * ZEMPRO brand colors - Use HSL from design system
+ * For usage in charts and data visualization
  */
 export const brandColors = {
-  green: '#009035',   // Vert du logo (remplace le bleu)
-  gold: '#FFD700',    // Jaune d'or du logo (remplace l'orange)
-  red: '#E6323F'      // Rouge du logo
+  green: 'hsl(var(--primary))',
+  gold: 'hsl(var(--secondary))',
+  red: 'hsl(var(--destructive))'
 };

@@ -24,18 +24,17 @@ export const useAuthStatus = (): [
       if (session) {
         setAuthStatus(prev => ({ ...prev, user: session.user }));
         
-        // Vérifier si l'utilisateur est un transporteur
-        const { data: transporteur } = await supabase
-          .from('drivers')
-          .select('id')
+        // Récupérer le rôle depuis la table user_roles
+        const { data: userRole } = await supabase
+          .from('user_roles')
+          .select('role')
           .eq('user_id', session.user.id)
+          .order('role', { ascending: true })
+          .limit(1)
           .single();
         
-        if (transporteur) {
-          setAuthStatus(prev => ({ ...prev, userRole: 'transporteur' }));
-        } else {
-          // Par défaut, c'est un client
-          setAuthStatus(prev => ({ ...prev, userRole: 'client' }));
+        if (userRole) {
+          setAuthStatus(prev => ({ ...prev, userRole: userRole.role as 'client' | 'transporteur' | 'admin' }));
         }
       }
     };
@@ -52,16 +51,16 @@ export const useAuthStatus = (): [
           setTimeout(async () => {
             if (!session.user) return;
             
-            const { data: transporteur } = await supabase
-              .from('drivers')
-              .select('id')
+            const { data: userRole } = await supabase
+              .from('user_roles')
+              .select('role')
               .eq('user_id', session.user.id)
+              .order('role', { ascending: true })
+              .limit(1)
               .single();
             
-            if (transporteur) {
-              setAuthStatus(prev => ({ ...prev, userRole: 'transporteur' }));
-            } else {
-              setAuthStatus(prev => ({ ...prev, userRole: 'client' }));
+            if (userRole) {
+              setAuthStatus(prev => ({ ...prev, userRole: userRole.role as 'client' | 'transporteur' | 'admin' }));
             }
           }, 0);
         } else if (event === 'SIGNED_OUT') {

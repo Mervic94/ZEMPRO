@@ -61,6 +61,12 @@ const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) =
       
       // Créer un profil utilisateur
       if (data.user) {
+        // Insérer le rôle dans la table user_roles sécurisée
+        await supabase.from('user_roles').insert({
+          user_id: data.user.id,
+          role: userRole,
+        });
+
         // Pour les clients, nous créons simplement un profil
         await supabase.from('profiles').insert({
           id: data.user.id,

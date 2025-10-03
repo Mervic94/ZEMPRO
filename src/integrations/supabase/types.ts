@@ -738,6 +738,27 @@ export type Database = {
           },
         ]
       }
+      user_roles: {
+        Row: {
+          created_at: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       vehicles: {
         Row: {
           capacity_kg: number | null
@@ -799,12 +820,24 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_primary_user_role: {
+        Args: { _user_id: string }
+        Returns: Database["public"]["Enums"]["app_role"]
+      }
       get_user_role: {
         Args: { user_uuid: string }
         Returns: string
       }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
+      app_role: "admin" | "transporteur" | "client"
       driver_status: "available" | "busy" | "offline"
       ride_status: "pending" | "confirmed" | "completed" | "cancelled"
     }
@@ -934,6 +967,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      app_role: ["admin", "transporteur", "client"],
       driver_status: ["available", "busy", "offline"],
       ride_status: ["pending", "confirmed", "completed", "cancelled"],
     },

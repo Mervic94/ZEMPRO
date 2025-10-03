@@ -69,19 +69,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const fetchUserRole = async (userId: string) => {
     try {
-      // Check if user is a driver/transporteur
-      const { data: driver, error: driverError } = await supabase
-        .from('drivers')
-        .select('id')
+      // Récupérer le rôle depuis la table user_roles sécurisée
+      const { data: userRole, error } = await supabase
+        .from('user_roles')
+        .select('role')
         .eq('user_id', userId)
-        .maybeSingle();
+        .order('role', { ascending: true })
+        .limit(1)
+        .single();
 
-      if (driverError && driverError.code !== 'PGRST116') {
-        console.error('Error checking driver status:', driverError);
+      if (error && error.code !== 'PGRST116') {
+        console.error('Error checking user role:', error);
       }
 
-      if (driver) {
-        setUserRole('transporteur');
+      if (userRole) {
+        setUserRole(userRole.role as 'client' | 'transporteur' | 'admin');
       } else {
         setUserRole('client');
       }
@@ -132,6 +134,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         variant: "destructive",
       });
     } else if (data.user) {
+      // Insert role into user_roles table
+      const { error: roleError } = await supabase.from('user_roles').insert({
+        user_id: data.user.id,
+        role: role,
+      });
+
+      if (roleError) {
+        console.error('Error creating user role:', roleError);
+      }
+
       // Create driver entry if role is transporteur
       if (role === 'transporteur') {
         const { error: driverError } = await supabase.from('drivers').insert({
