@@ -13,7 +13,14 @@ const AuthCallback = () => {
   useEffect(() => {
     const handleAuthCallback = async () => {
       try {
-        // Récupérer la session actuelle
+        // Échanger le code OAuth contre une session (Google)
+        const { data: exchangeData, error: exchangeError } = await supabase.auth.exchangeCodeForSession(window.location.href);
+        if (exchangeError) {
+          console.warn("Avertissement exchangeCodeForSession:", exchangeError.message);
+          // On continue quand même, au cas où la session a déjà été créée
+        }
+        
+        // Récupérer la session actuelle après l'échange
         const { data: { session }, error: sessionError } = await supabase.auth.getSession();
         
         if (sessionError) {
@@ -22,7 +29,7 @@ const AuthCallback = () => {
         }
         
         if (!session?.user) {
-          console.error("Pas de session utilisateur");
+          console.error("Pas de session utilisateur après OAuth");
           navigate('/auth');
           return;
         }
