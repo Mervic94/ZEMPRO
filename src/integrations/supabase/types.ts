@@ -18,16 +18,16 @@ export type Database = {
         Row: {
           completed_at: string | null
           created_at: string | null
-          current_driver_location: unknown | null
+          current_driver_location: unknown
           distance_km: number | null
           driver_id: string | null
-          dropoff_coordinates: unknown | null
+          dropoff_coordinates: unknown
           dropoff_location: string
           estimated_duration: number | null
           estimated_price: number | null
           final_price: number | null
           id: string
-          pickup_coordinates: unknown | null
+          pickup_coordinates: unknown
           pickup_location: string
           started_at: string | null
           status: string | null
@@ -36,16 +36,16 @@ export type Database = {
         Insert: {
           completed_at?: string | null
           created_at?: string | null
-          current_driver_location?: unknown | null
+          current_driver_location?: unknown
           distance_km?: number | null
           driver_id?: string | null
-          dropoff_coordinates?: unknown | null
+          dropoff_coordinates?: unknown
           dropoff_location: string
           estimated_duration?: number | null
           estimated_price?: number | null
           final_price?: number | null
           id?: string
-          pickup_coordinates?: unknown | null
+          pickup_coordinates?: unknown
           pickup_location: string
           started_at?: string | null
           status?: string | null
@@ -54,16 +54,16 @@ export type Database = {
         Update: {
           completed_at?: string | null
           created_at?: string | null
-          current_driver_location?: unknown | null
+          current_driver_location?: unknown
           distance_km?: number | null
           driver_id?: string | null
-          dropoff_coordinates?: unknown | null
+          dropoff_coordinates?: unknown
           dropoff_location?: string
           estimated_duration?: number | null
           estimated_price?: number | null
           final_price?: number | null
           id?: string
-          pickup_coordinates?: unknown | null
+          pickup_coordinates?: unknown
           pickup_location?: string
           started_at?: string | null
           status?: string | null
@@ -83,16 +83,16 @@ export type Database = {
         Row: {
           client_name: string
           created_at: string | null
-          current_driver_location: unknown | null
+          current_driver_location: unknown
           delivery_address: string
-          delivery_coordinates: unknown | null
+          delivery_coordinates: unknown
           distance_km: number | null
           driver_id: string | null
           estimated_duration: number | null
           id: string
           item_description: string | null
           pickup_address: string
-          pickup_coordinates: unknown | null
+          pickup_coordinates: unknown
           price: number
           scheduled_time: string | null
           status: string
@@ -101,16 +101,16 @@ export type Database = {
         Insert: {
           client_name: string
           created_at?: string | null
-          current_driver_location?: unknown | null
+          current_driver_location?: unknown
           delivery_address: string
-          delivery_coordinates?: unknown | null
+          delivery_coordinates?: unknown
           distance_km?: number | null
           driver_id?: string | null
           estimated_duration?: number | null
           id?: string
           item_description?: string | null
           pickup_address: string
-          pickup_coordinates?: unknown | null
+          pickup_coordinates?: unknown
           price?: number
           scheduled_time?: string | null
           status?: string
@@ -119,16 +119,16 @@ export type Database = {
         Update: {
           client_name?: string
           created_at?: string | null
-          current_driver_location?: unknown | null
+          current_driver_location?: unknown
           delivery_address?: string
-          delivery_coordinates?: unknown | null
+          delivery_coordinates?: unknown
           distance_km?: number | null
           driver_id?: string | null
           estimated_duration?: number | null
           id?: string
           item_description?: string | null
           pickup_address?: string
-          pickup_coordinates?: unknown | null
+          pickup_coordinates?: unknown
           price?: number
           scheduled_time?: string | null
           status?: string
@@ -824,10 +824,7 @@ export type Database = {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"]
       }
-      get_user_role: {
-        Args: { user_uuid: string }
-        Returns: string
-      }
+      get_user_role: { Args: { user_uuid: string }; Returns: string }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
