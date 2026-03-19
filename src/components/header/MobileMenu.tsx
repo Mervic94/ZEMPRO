@@ -84,7 +84,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
             </button>
           </>
         ) : (
-          <Button className="w-full bg-zempro-green hover:bg-emerald-600" asChild>
+          <Button className="w-full" asChild>
             <Link 
               to="/auth"
               onClick={onMenuItemClick}
