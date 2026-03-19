@@ -78,7 +78,7 @@ const OrderPage = () => {
         <main className="flex-grow container-custom py-16 flex flex-col items-center justify-center">
           <h2 className="text-2xl font-bold text-red-500 mb-4">Erreur</h2>
           <p className="text-gray-600 mb-6">{error}</p>
-          <Button onClick={() => navigate('/shop')} className="flex items-center gap-2">
+          <Button onClick={() => navigate('/boutique')} className="flex items-center gap-2">
             <ArrowLeft className="h-4 w-4" /> Retour à la boutique
           </Button>
         </main>
