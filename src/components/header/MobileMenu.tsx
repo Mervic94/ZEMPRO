@@ -58,7 +58,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
         </div>
         <Link 
           to="/contact" 
-          className="font-medium text-gray-700 hover:text-zempro-green py-2"
+          className="font-medium text-foreground/80 hover:text-primary py-2"
           onClick={onMenuItemClick}
         >
           Contact
