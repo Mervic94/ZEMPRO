@@ -108,7 +108,7 @@ const OrderPage = () => {
               <Button 
                 variant="outline" 
                 className="flex items-center gap-2"
-                onClick={() => navigate('/shop')}
+                onClick={() => navigate('/boutique')}
               >
                 <ArrowLeft className="h-4 w-4" /> Retour à la boutique
               </Button>

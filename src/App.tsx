@@ -67,6 +67,7 @@ function App() {
               {/* Public pages */}
               <Route path="/services" element={<Services />} />
               <Route path="/boutique" element={<ShopPage />} />
+              <Route path="/shop" element={<ShopPage />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/a-propos" element={<About />} />
               <Route path="/faq" element={<FAQ />} />
