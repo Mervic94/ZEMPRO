@@ -25,7 +25,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="md:hidden bg-white border-t border-gray-100">
+    <div className="md:hidden bg-background border-t border-border">
       <div className="container-custom py-4 flex flex-col space-y-4">
         <Link 
           to="/" 
