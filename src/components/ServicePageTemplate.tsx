@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import AppPreviewCarousel from './AppPreviewCarousel';
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, ShoppingCart } from 'lucide-react';
 
 interface ServicePageTemplateProps {
   title: string;
