@@ -40,7 +40,7 @@ const ServicePageTemplate = ({ title, description, children, imageSrc }: Service
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Button asChild size="lg" variant="secondary" className="text-base font-semibold">
-                <Link to="/shop">
+                <Link to="/boutique">
                   <ShoppingCart className="mr-2 h-5 w-5" />
                   Commander ce service
                 </Link>
