@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import AppPreviewCarousel from './AppPreviewCarousel';
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, ShoppingCart } from 'lucide-react';
 
 interface ServicePageTemplateProps {
   title: string;
@@ -32,12 +32,23 @@ const ServicePageTemplate = ({ title, description, children, imageSrc }: Service
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-grow">
-        <section className="bg-zempro-green py-16">
+        <section className="bg-primary py-16">
           <div className="container-custom text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">{title}</h1>
-            <p className="text-xl text-white/80 max-w-3xl mx-auto">
+            <h1 className="text-4xl md:text-5xl font-bold text-primary-foreground mb-4">{title}</h1>
+            <p className="text-xl text-primary-foreground/80 max-w-3xl mx-auto mb-8">
               {description}
             </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Button asChild size="lg" variant="secondary" className="text-base font-semibold">
+                <Link to="/shop">
+                  <ShoppingCart className="mr-2 h-5 w-5" />
+                  Commander ce service
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 text-base">
+                <Link to="/tarifs">Voir les tarifs</Link>
+              </Button>
+            </div>
           </div>
         </section>
 
@@ -52,18 +63,21 @@ const ServicePageTemplate = ({ title, description, children, imageSrc }: Service
                     className="rounded-lg shadow-lg object-cover w-full h-[400px]"
                   />
                 ) : (
-                  <div className="bg-gray-200 rounded-lg h-[400px] flex items-center justify-center">
-                    <span className="text-gray-500">Image du service</span>
+                  <div className="bg-muted rounded-lg h-[400px] flex items-center justify-center">
+                    <span className="text-muted-foreground">Image du service</span>
                   </div>
                 )}
               </div>
               <div>
                 {children}
                 <div className="mt-8 flex flex-wrap gap-4">
-                  <Button asChild size="lg" className="bg-zempro-green hover:bg-emerald-600 transition-colors">
-                    <Link to="/tarifs" className="text-white">Consulter nos tarifs</Link>
+                  <Button asChild size="lg">
+                    <Link to="/shop">
+                      <ShoppingCart className="mr-2 h-5 w-5" />
+                      Commander maintenant
+                    </Link>
                   </Button>
-                  <Button asChild variant="outline" size="lg" className="border-zempro-green text-zempro-green hover:bg-zempro-green hover:text-white">
+                  <Button asChild variant="outline" size="lg">
                     <Link to="/contact">Nous contacter</Link>
                   </Button>
                 </div>
