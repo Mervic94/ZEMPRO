@@ -41,13 +41,21 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
         >
           À propos
         </Link>
-        <Link 
-          to="/services" 
-          className="font-medium text-gray-700 hover:text-zempro-green py-2"
-          onClick={onMenuItemClick}
-        >
-          Services
-        </Link>
+        <div>
+          <button
+            className="font-medium text-foreground/80 hover:text-primary py-2 flex items-center gap-1 w-full"
+            onClick={() => {
+              const el = document.getElementById('mobile-services-submenu');
+              if (el) el.classList.toggle('hidden');
+            }}
+          >
+            Services
+            <ChevronDown className="h-4 w-4" />
+          </button>
+          <div id="mobile-services-submenu" className="hidden">
+            <ServicesDropdown mobile onItemClick={onMenuItemClick} />
+          </div>
+        </div>
         <Link 
           to="/contact" 
           className="font-medium text-gray-700 hover:text-zempro-green py-2"

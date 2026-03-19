@@ -3,6 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import UserMenu from './UserMenu';
+import ServicesDropdown from './ServicesDropdown';
 
 interface DesktopNavigationProps {
   user: any;
@@ -13,16 +14,14 @@ interface DesktopNavigationProps {
 const DesktopNavigation: React.FC<DesktopNavigationProps> = ({ user, userRole, onLogout }) => {
   return (
     <nav className="hidden md:flex items-center space-x-8">
-      <Link to="/" className="font-medium text-gray-700 hover:text-zempro-green transition-colors">
+      <Link to="/" className="font-medium text-foreground/80 hover:text-primary transition-colors">
         Accueil
       </Link>
-      <Link to="/about" className="font-medium text-gray-700 hover:text-zempro-green transition-colors">
+      <Link to="/about" className="font-medium text-foreground/80 hover:text-primary transition-colors">
         À propos
       </Link>
-      <Link to="/services" className="font-medium text-gray-700 hover:text-zempro-green transition-colors">
-        Services
-      </Link>
-      <Link to="/contact" className="font-medium text-gray-700 hover:text-zempro-green transition-colors">
+      <ServicesDropdown />
+      <Link to="/contact" className="font-medium text-foreground/80 hover:text-primary transition-colors">
         Contact
       </Link>
       
