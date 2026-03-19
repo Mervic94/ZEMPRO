@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Truck, MapPin, Calendar, Clock, User, Phone, Mail, Check } from 'lucide-react';
+import { Truck, MapPin, Calendar, Clock, User, Phone, Mail, Check, ArrowLeft, ArrowRight, Package, CreditCard } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 interface OrderFormProps {
   serviceName: string;
@@ -17,330 +18,354 @@ interface OrderFormProps {
   serviceImage?: string;
 }
 
+const steps = [
+  { icon: Truck, label: 'Collecte' },
+  { icon: MapPin, label: 'Livraison' },
+  { icon: User, label: 'Contact' },
+  { icon: CreditCard, label: 'Paiement' },
+];
+
 const OrderForm = ({ serviceName, servicePrice, serviceDescription, serviceImage }: OrderFormProps) => {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
-    // Pickup details
     pickupAddress: '',
     pickupDate: '',
     pickupTime: '',
-    // Delivery details
     deliveryAddress: '',
-    // Contact information
+    deliveryType: 'standard',
+    packageWeight: '',
+    instructions: '',
     fullName: '',
     phone: '',
     email: '',
-    // Special instructions
-    instructions: '',
-    // Payment method
-    paymentMethod: 'cash' // Default to cash
+    paymentMethod: 'cash',
   });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleRadioChange = (value: string) => {
-    setFormData(prev => ({
-      ...prev,
-      paymentMethod: value
-    }));
+  const handleSelectChange = (name: string, value: string) => {
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const validateStep = (): boolean => {
+    switch (step) {
+      case 1:
+        if (!formData.pickupAddress.trim() || !formData.pickupDate || !formData.pickupTime) {
+          toast({ title: "Champs requis", description: "Veuillez remplir tous les champs de collecte.", variant: "destructive" });
+          return false;
+        }
+        return true;
+      case 2:
+        if (!formData.deliveryAddress.trim()) {
+          toast({ title: "Champs requis", description: "Veuillez entrer l'adresse de livraison.", variant: "destructive" });
+          return false;
+        }
+        return true;
+      case 3:
+        if (!formData.fullName.trim() || !formData.phone.trim() || !formData.email.trim()) {
+          toast({ title: "Champs requis", description: "Veuillez remplir vos coordonnées.", variant: "destructive" });
+          return false;
+        }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(formData.email)) {
+          toast({ title: "Email invalide", description: "Veuillez entrer un email valide.", variant: "destructive" });
+          return false;
+        }
+        return true;
+      default:
+        return true;
+    }
   };
 
   const handleNext = () => {
-    setStep(prevStep => prevStep + 1);
+    if (validateStep()) setStep(prev => prev + 1);
   };
 
-  const handleBack = () => {
-    setStep(prevStep => prevStep - 1);
-  };
+  const handleBack = () => setStep(prev => prev - 1);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Order submitted:', formData);
+    setIsSubmitting(true);
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1500));
     
     toast({
-      title: "Commande confirmée !",
+      title: "✅ Commande confirmée !",
       description: `Votre commande de ${serviceName} a été enregistrée avec succès.`,
     });
     
-    // Redirect to success page or dashboard after short delay
-    setTimeout(() => {
-      navigate('/');
-    }, 2000);
+    setIsSubmitting(false);
+    setTimeout(() => navigate('/boutique'), 2000);
   };
 
+  const deliveryFee = formData.deliveryType === 'express' ? 1500 : 0;
+  const totalPrice = servicePrice + deliveryFee;
+
   return (
-    <Card className="shadow-lg">
-      <CardHeader className="border-b bg-muted/40">
-        <CardTitle className="text-2xl">{serviceName}</CardTitle>
-        <CardDescription>{serviceDescription}</CardDescription>
-      </CardHeader>
-      
-      <CardContent className="pt-6">
-        <form onSubmit={handleSubmit}>
-          {/* Step 1: Pickup Details */}
-          {step === 1 && (
-            <div className="space-y-6">
-              <div className="flex items-center gap-2 mb-6">
-                <div className="h-8 w-8 rounded-full bg-zempro-green flex items-center justify-center">
-                  <Truck className="h-4 w-4 text-white" />
+    <div className="space-y-6 animate-fade-in">
+      {/* Progress Steps */}
+      <div className="flex items-center justify-between mb-8">
+        {steps.map((s, i) => {
+          const StepIcon = s.icon;
+          const isActive = step === i + 1;
+          const isDone = step > i + 1;
+          return (
+            <React.Fragment key={i}>
+              <div className="flex flex-col items-center gap-1">
+                <div
+                  className={`h-10 w-10 rounded-full flex items-center justify-center transition-all duration-300 ${
+                    isDone
+                      ? 'bg-primary text-primary-foreground'
+                      : isActive
+                      ? 'bg-primary text-primary-foreground ring-4 ring-primary/20'
+                      : 'bg-muted text-muted-foreground'
+                  }`}
+                >
+                  {isDone ? <Check className="h-5 w-5" /> : <StepIcon className="h-5 w-5" />}
                 </div>
-                <h2 className="text-xl font-semibold">Détails de la collecte</h2>
+                <span className={`text-xs font-medium hidden sm:block ${isActive ? 'text-primary' : 'text-muted-foreground'}`}>
+                  {s.label}
+                </span>
               </div>
-              
-              <div className="space-y-4">
+              {i < steps.length - 1 && (
+                <div className={`flex-1 h-0.5 mx-2 transition-colors duration-300 ${step > i + 1 ? 'bg-primary' : 'bg-border'}`} />
+              )}
+            </React.Fragment>
+          );
+        })}
+      </div>
+
+      <Card className="shadow-lg border-border/50">
+        <CardHeader className="border-b bg-muted/30">
+          <div className="flex items-center gap-4">
+            {serviceImage && (
+              <img src={serviceImage} alt={serviceName} className="h-12 w-12 rounded-lg object-cover" />
+            )}
+            <div>
+              <CardTitle className="text-xl text-foreground">{serviceName}</CardTitle>
+              <CardDescription>{serviceDescription}</CardDescription>
+            </div>
+            <span className="ml-auto font-bold text-primary text-lg">{servicePrice.toLocaleString('fr-FR')} FCFA</span>
+          </div>
+        </CardHeader>
+
+        <CardContent className="pt-6">
+          <form onSubmit={handleSubmit}>
+            {/* Step 1: Pickup */}
+            <div className={`space-y-5 transition-all duration-300 ${step === 1 ? 'animate-fade-in' : 'hidden'}`}>
+              <h2 className="text-lg font-semibold flex items-center gap-2 text-foreground">
+                <Truck className="h-5 w-5 text-primary" /> Détails de la collecte
+              </h2>
+
+              <div>
+                <Label htmlFor="pickupAddress">Adresse de collecte *</Label>
+                <div className="relative mt-1">
+                  <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input id="pickupAddress" name="pickupAddress" value={formData.pickupAddress} onChange={handleChange} className="pl-10" placeholder="Entrez l'adresse complète" />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <Label htmlFor="pickupAddress">Adresse de collecte</Label>
-                  <div className="relative">
-                    <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                    <Input
-                      id="pickupAddress"
-                      name="pickupAddress"
-                      value={formData.pickupAddress}
-                      onChange={handleChange}
-                      className="pl-10"
-                      placeholder="Entrez l'adresse complète"
-                      required
-                    />
+                  <Label htmlFor="pickupDate">Date *</Label>
+                  <div className="relative mt-1">
+                    <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input id="pickupDate" name="pickupDate" type="date" value={formData.pickupDate} onChange={handleChange} className="pl-10" min={new Date().toISOString().split('T')[0]} />
                   </div>
                 </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="pickupDate">Date de collecte</Label>
-                    <div className="relative">
-                      <Calendar className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                      <Input
-                        id="pickupDate"
-                        name="pickupDate"
-                        type="date"
-                        value={formData.pickupDate}
-                        onChange={handleChange}
-                        className="pl-10"
-                        required
-                      />
+                <div>
+                  <Label htmlFor="pickupTime">Heure *</Label>
+                  <div className="relative mt-1">
+                    <Clock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input id="pickupTime" name="pickupTime" type="time" value={formData.pickupTime} onChange={handleChange} className="pl-10" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 2: Delivery */}
+            <div className={`space-y-5 transition-all duration-300 ${step === 2 ? 'animate-fade-in' : 'hidden'}`}>
+              <h2 className="text-lg font-semibold flex items-center gap-2 text-foreground">
+                <MapPin className="h-5 w-5 text-primary" /> Détails de la livraison
+              </h2>
+
+              <div>
+                <Label htmlFor="deliveryAddress">Adresse de livraison *</Label>
+                <div className="relative mt-1">
+                  <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input id="deliveryAddress" name="deliveryAddress" value={formData.deliveryAddress} onChange={handleChange} className="pl-10" placeholder="Adresse de destination" />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <Label>Type de livraison</Label>
+                  <Select value={formData.deliveryType} onValueChange={(v) => handleSelectChange('deliveryType', v)}>
+                    <SelectTrigger className="mt-1">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="standard">Standard (24-48h)</SelectItem>
+                      <SelectItem value="express">Express (+1 500 FCFA)</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <Label>Poids du colis</Label>
+                  <Select value={formData.packageWeight} onValueChange={(v) => handleSelectChange('packageWeight', v)}>
+                    <SelectTrigger className="mt-1">
+                      <SelectValue placeholder="Sélectionner" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="0-5">Moins de 5 kg</SelectItem>
+                      <SelectItem value="5-15">5 à 15 kg</SelectItem>
+                      <SelectItem value="15-30">15 à 30 kg</SelectItem>
+                      <SelectItem value="30+">Plus de 30 kg</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div>
+                <Label htmlFor="instructions">Instructions spéciales</Label>
+                <Textarea id="instructions" name="instructions" value={formData.instructions} onChange={handleChange} placeholder="Détails supplémentaires pour le livreur..." rows={3} className="mt-1 resize-none" />
+              </div>
+            </div>
+
+            {/* Step 3: Contact */}
+            <div className={`space-y-5 transition-all duration-300 ${step === 3 ? 'animate-fade-in' : 'hidden'}`}>
+              <h2 className="text-lg font-semibold flex items-center gap-2 text-foreground">
+                <User className="h-5 w-5 text-primary" /> Vos coordonnées
+              </h2>
+
+              <div>
+                <Label htmlFor="fullName">Nom complet *</Label>
+                <div className="relative mt-1">
+                  <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input id="fullName" name="fullName" value={formData.fullName} onChange={handleChange} className="pl-10" placeholder="Votre nom et prénom" />
+                </div>
+              </div>
+
+              <div>
+                <Label htmlFor="phone">Téléphone *</Label>
+                <div className="relative mt-1">
+                  <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} className="pl-10" placeholder="+229 XX XXX XX XX" />
+                </div>
+              </div>
+
+              <div>
+                <Label htmlFor="email">Email *</Label>
+                <div className="relative mt-1">
+                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} className="pl-10" placeholder="votre@email.com" />
+                </div>
+              </div>
+            </div>
+
+            {/* Step 4: Payment & Summary */}
+            <div className={`space-y-5 transition-all duration-300 ${step === 4 ? 'animate-fade-in' : 'hidden'}`}>
+              <h2 className="text-lg font-semibold flex items-center gap-2 text-foreground">
+                <CreditCard className="h-5 w-5 text-primary" /> Récapitulatif et paiement
+              </h2>
+
+              {/* Summary */}
+              <Card className="bg-muted/30 border-border/50">
+                <CardContent className="p-4 space-y-3">
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">De</span>
+                    <span className="font-medium text-foreground">{formData.pickupAddress || '—'}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Vers</span>
+                    <span className="font-medium text-foreground">{formData.deliveryAddress || '—'}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Date</span>
+                    <span className="font-medium text-foreground">{formData.pickupDate} à {formData.pickupTime}</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-muted-foreground">Type</span>
+                    <span className="font-medium text-foreground">{formData.deliveryType === 'express' ? 'Express' : 'Standard'}</span>
+                  </div>
+                  <div className="border-t border-border pt-3 space-y-1">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-muted-foreground">Service</span>
+                      <span className="text-foreground">{servicePrice.toLocaleString('fr-FR')} FCFA</span>
                     </div>
-                  </div>
-                  
-                  <div>
-                    <Label htmlFor="pickupTime">Heure de collecte</Label>
-                    <div className="relative">
-                      <Clock className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                      <Input
-                        id="pickupTime"
-                        name="pickupTime"
-                        type="time"
-                        value={formData.pickupTime}
-                        onChange={handleChange}
-                        className="pl-10"
-                        required
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              <div className="flex justify-end mt-6">
-                <Button type="button" onClick={handleNext} className="bg-zempro-green hover:bg-zempro-green/80 text-white">
-                  Continuer
-                </Button>
-              </div>
-            </div>
-          )}
-          
-          {/* Step 2: Delivery Details */}
-          {step === 2 && (
-            <div className="space-y-6">
-              <div className="flex items-center gap-2 mb-6">
-                <div className="h-8 w-8 rounded-full bg-zempro-green flex items-center justify-center">
-                  <MapPin className="h-4 w-4 text-white" />
-                </div>
-                <h2 className="text-xl font-semibold">Détails de la livraison</h2>
-              </div>
-              
-              <div className="space-y-4">
-                <div>
-                  <Label htmlFor="deliveryAddress">Adresse de livraison</Label>
-                  <div className="relative">
-                    <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                    <Input
-                      id="deliveryAddress"
-                      name="deliveryAddress"
-                      value={formData.deliveryAddress}
-                      onChange={handleChange}
-                      className="pl-10"
-                      placeholder="Entrez l'adresse de livraison"
-                      required
-                    />
-                  </div>
-                </div>
-                
-                <div>
-                  <Label htmlFor="instructions">Instructions spéciales (optionnel)</Label>
-                  <Textarea
-                    id="instructions"
-                    name="instructions"
-                    value={formData.instructions}
-                    onChange={handleChange}
-                    placeholder="Détails supplémentaires pour la livraison"
-                    rows={3}
-                    className="resize-none"
-                  />
-                </div>
-              </div>
-              
-              <div className="flex justify-between mt-6">
-                <Button type="button" onClick={handleBack} variant="outline">
-                  Retour
-                </Button>
-                <Button type="button" onClick={handleNext} className="bg-zempro-green hover:bg-zempro-green/80 text-white">
-                  Continuer
-                </Button>
-              </div>
-            </div>
-          )}
-          
-          {/* Step 3: Contact Information */}
-          {step === 3 && (
-            <div className="space-y-6">
-              <div className="flex items-center gap-2 mb-6">
-                <div className="h-8 w-8 rounded-full bg-zempro-green flex items-center justify-center">
-                  <User className="h-4 w-4 text-white" />
-                </div>
-                <h2 className="text-xl font-semibold">Vos coordonnées</h2>
-              </div>
-              
-              <div className="space-y-4">
-                <div>
-                  <Label htmlFor="fullName">Nom complet</Label>
-                  <div className="relative">
-                    <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                    <Input
-                      id="fullName"
-                      name="fullName"
-                      value={formData.fullName}
-                      onChange={handleChange}
-                      className="pl-10"
-                      placeholder="Votre nom et prénom"
-                      required
-                    />
-                  </div>
-                </div>
-                
-                <div>
-                  <Label htmlFor="phone">Téléphone</Label>
-                  <div className="relative">
-                    <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                    <Input
-                      id="phone"
-                      name="phone"
-                      type="tel"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className="pl-10"
-                      placeholder="+229 XX XXX XX XX"
-                      required
-                    />
-                  </div>
-                </div>
-                
-                <div>
-                  <Label htmlFor="email">Email</Label>
-                  <div className="relative">
-                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
-                    <Input
-                      id="email"
-                      name="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="pl-10"
-                      placeholder="votre@email.com"
-                      required
-                    />
-                  </div>
-                </div>
-              </div>
-              
-              <div className="flex justify-between mt-6">
-                <Button type="button" onClick={handleBack} variant="outline">
-                  Retour
-                </Button>
-                <Button type="button" onClick={handleNext} className="bg-zempro-green hover:bg-zempro-green/80 text-white">
-                  Continuer
-                </Button>
-              </div>
-            </div>
-          )}
-          
-          {/* Step 4: Payment Method & Confirmation */}
-          {step === 4 && (
-            <div className="space-y-6">
-              <div className="flex items-center gap-2 mb-6">
-                <div className="h-8 w-8 rounded-full bg-zempro-green flex items-center justify-center">
-                  <Check className="h-4 w-4 text-white" />
-                </div>
-                <h2 className="text-xl font-semibold">Récapitulatif et paiement</h2>
-              </div>
-              
-              <div className="space-y-6">
-                <div className="bg-gray-50 p-4 rounded-md">
-                  <h3 className="font-medium mb-2">Détails du service</h3>
-                  <div className="flex items-center gap-4">
-                    {serviceImage && (
-                      <img 
-                        src={serviceImage} 
-                        alt={serviceName} 
-                        className="h-16 w-16 object-cover rounded-md"
-                      />
+                    {deliveryFee > 0 && (
+                      <div className="flex justify-between text-sm">
+                        <span className="text-muted-foreground">Supplément express</span>
+                        <span className="text-foreground">{deliveryFee.toLocaleString('fr-FR')} FCFA</span>
+                      </div>
                     )}
-                    <div>
-                      <p className="font-semibold">{serviceName}</p>
-                      <p className="text-sm text-gray-600">{serviceDescription}</p>
-                      <p className="font-bold text-zempro-green mt-1">{servicePrice.toLocaleString('fr-FR')} FCFA</p>
+                    <div className="flex justify-between font-bold text-lg pt-2 border-t border-border">
+                      <span className="text-foreground">Total</span>
+                      <span className="text-primary">{totalPrice.toLocaleString('fr-FR')} FCFA</span>
                     </div>
                   </div>
-                </div>
-                
-                <div className="space-y-4">
-                  <h3 className="font-medium">Méthode de paiement</h3>
-                  <RadioGroup value={formData.paymentMethod} onValueChange={handleRadioChange} className="space-y-2">
-                    <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="cash" id="cash" />
-                      <Label htmlFor="cash">Paiement en espèces à la livraison</Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="mobile" id="mobile" />
-                      <Label htmlFor="mobile">Mobile Money (MTN, Moov, etc.)</Label>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <RadioGroupItem value="card" id="card" />
-                      <Label htmlFor="card">Carte bancaire</Label>
-                    </div>
-                  </RadioGroup>
-                </div>
-              </div>
-              
-              <div className="flex justify-between mt-6">
-                <Button type="button" onClick={handleBack} variant="outline">
-                  Retour
-                </Button>
-                <Button type="submit" className="bg-zempro-green hover:bg-zempro-red transition-colors text-white">
-                  Confirmer la commande
-                </Button>
+                </CardContent>
+              </Card>
+
+              {/* Payment method */}
+              <div>
+                <Label className="text-base font-medium">Méthode de paiement</Label>
+                <RadioGroup value={formData.paymentMethod} onValueChange={(v) => handleSelectChange('paymentMethod', v)} className="mt-3 space-y-2">
+                  <label className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${formData.paymentMethod === 'cash' ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted/50'}`}>
+                    <RadioGroupItem value="cash" id="cash" />
+                    <span className="text-foreground">💵 Espèces à la livraison</span>
+                  </label>
+                  <label className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${formData.paymentMethod === 'mobile' ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted/50'}`}>
+                    <RadioGroupItem value="mobile" id="mobile" />
+                    <span className="text-foreground">📱 Mobile Money (MTN, Moov, Orange)</span>
+                  </label>
+                  <label className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${formData.paymentMethod === 'card' ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted/50'}`}>
+                    <RadioGroupItem value="card" id="card" />
+                    <span className="text-foreground">💳 Carte bancaire</span>
+                  </label>
+                </RadioGroup>
               </div>
             </div>
-          )}
-        </form>
-      </CardContent>
-    </Card>
+
+            {/* Navigation */}
+            <div className="flex justify-between mt-8 pt-6 border-t border-border">
+              {step > 1 ? (
+                <Button type="button" onClick={handleBack} variant="outline">
+                  <ArrowLeft className="mr-2 h-4 w-4" /> Retour
+                </Button>
+              ) : (
+                <div />
+              )}
+              {step < 4 ? (
+                <Button type="button" onClick={handleNext}>
+                  Continuer <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              ) : (
+                <Button type="submit" disabled={isSubmitting} className="min-w-[180px]">
+                  {isSubmitting ? (
+                    <span className="flex items-center gap-2">
+                      <span className="animate-spin h-4 w-4 border-2 border-primary-foreground border-t-transparent rounded-full" />
+                      Traitement...
+                    </span>
+                  ) : (
+                    <>
+                      <Check className="mr-2 h-4 w-4" /> Confirmer la commande
+                    </>
+                  )}
+                </Button>
+              )}
+            </div>
+          </form>
+        </CardContent>
+      </Card>
+    </div>
   );
 };
 
