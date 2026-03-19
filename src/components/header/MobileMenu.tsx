@@ -74,7 +74,7 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
               Tableau de bord
             </Link>
             <button 
-              className="font-medium text-red-600 text-left hover:text-red-700 py-2"
+              className="font-medium text-destructive text-left hover:text-destructive/80 py-2"
               onClick={() => {
                 handleLogout();
                 onMenuItemClick();
