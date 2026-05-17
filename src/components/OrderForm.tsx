@@ -93,17 +93,64 @@ const OrderForm = ({ serviceName, servicePrice, serviceDescription, serviceImage
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    toast({
-      title: "✅ Commande confirmée !",
-      description: `Votre commande de ${serviceName} a été enregistrée avec succès.`,
-    });
-    
-    setIsSubmitting(false);
-    setTimeout(() => navigate('/boutique'), 2000);
+
+    try {
+      // Cash → just save the order
+      if (formData.paymentMethod === 'cash') {
+        const { data: { user } } = await supabase.auth.getUser();
+        const { data: order, error } = await supabase.from('orders').insert({
+          user_id: user?.id ?? null,
+          service_name: serviceName,
+          service_price: servicePrice,
+          delivery_fee: deliveryFee,
+          total_amount: totalPrice,
+          pickup_address: formData.pickupAddress,
+          pickup_date: formData.pickupDate || null,
+          pickup_time: formData.pickupTime,
+          delivery_address: formData.deliveryAddress,
+          delivery_type: formData.deliveryType,
+          package_weight: formData.packageWeight,
+          instructions: formData.instructions,
+          full_name: formData.fullName,
+          phone: formData.phone,
+          email: formData.email,
+          payment_method: 'cash',
+          payment_status: 'pending',
+          order_status: 'confirmed',
+        }).select().single();
+        if (error) throw error;
+        toast({ title: "✅ Commande enregistrée", description: "Vous paierez en espèces à la livraison." });
+        navigate(`/payment-status?order_id=${order.id}`);
+        return;
+      }
+
+      // Mobile Money / Card → FedaPay
+      const returnUrl = `${window.location.origin}/payment-status`;
+      const { data, error } = await supabase.functions.invoke('fedapay-create-transaction', {
+        body: {
+          amount: totalPrice,
+          currency: 'XOF',
+          returnUrl,
+          orderData: {
+            ...formData,
+            serviceName,
+            servicePrice,
+            deliveryFee,
+          },
+        },
+      });
+
+      if (error || !data?.paymentUrl) {
+        throw new Error(data?.error || error?.message || "Erreur lors de l'initiation du paiement");
+      }
+
+      toast({ title: "Redirection vers FedaPay...", description: "Vous allez être redirigé pour finaliser le paiement." });
+      window.location.href = data.paymentUrl;
+    } catch (err: any) {
+      console.error(err);
+      toast({ title: "Erreur", description: err.message || "Impossible de traiter le paiement.", variant: "destructive" });
+      setIsSubmitting(false);
+    }
   };
 
   const deliveryFee = formData.deliveryType === 'express' ? 1500 : 0;
