@@ -89,6 +89,8 @@ function App() {
 
               {/* Order */}
               <Route path="/order/:id" element={<OrderPage />} />
+              <Route path="/payment-status" element={<PaymentStatus />} />
+              <Route path="/mes-commandes" element={<MyOrders />} />
 
               {/* Legal pages */}
               <Route path="/mentions-legales" element={<MentionsLegales />} />
