@@ -89,7 +89,7 @@ const AdminDashboard = () => {
         <section className="py-16">
           <div className="container-custom">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-8 max-w-5xl mx-auto mb-8">
+              <TabsList className="grid w-full grid-cols-9 max-w-6xl mx-auto mb-8">
                 <TabsTrigger value="overview" className="flex items-center gap-2">
                   <Database className="h-4 w-4" />
                   <span className="hidden md:inline">Vue d'ensemble</span>
