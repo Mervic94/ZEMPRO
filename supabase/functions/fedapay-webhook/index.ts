@@ -29,8 +29,7 @@ function verifySignature(rawBody: string, sigHeader: string | null): boolean {
   }
 }
 
-// Polyfill Buffer for Deno
-import { Buffer } from 'node:buffer'
+
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
