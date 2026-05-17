@@ -114,6 +114,10 @@ const AdminDashboard = () => {
                   <CreditCard className="h-4 w-4" />
                   <span className="hidden md:inline">Paiements</span>
                 </TabsTrigger>
+                <TabsTrigger value="orders" className="flex items-center gap-2">
+                  <ShoppingBag className="h-4 w-4" />
+                  <span className="hidden md:inline">Commandes</span>
+                </TabsTrigger>
                 <TabsTrigger value="crm" className="flex items-center gap-2">
                   <Users className="h-4 w-4" />
                   <span className="hidden md:inline">CRM</span>
