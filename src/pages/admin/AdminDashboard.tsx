@@ -7,7 +7,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { formatDate } from '@/utils/dashboardUtils';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { Users, Truck, Clock, Database, Settings, Package, CreditCard } from 'lucide-react';
+import { Users, Truck, Clock, Database, Settings, Package, CreditCard, ShoppingBag } from 'lucide-react';
+import AdminOrders from '@/components/admin/AdminOrders';
 import { Skeleton } from '@/components/ui/skeleton';
 import AdminClients from '@/components/admin/AdminClients';
 import AdminDrivers from '@/components/admin/AdminDrivers';
@@ -88,7 +89,7 @@ const AdminDashboard = () => {
         <section className="py-16">
           <div className="container-custom">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-              <TabsList className="grid w-full grid-cols-8 max-w-5xl mx-auto mb-8">
+              <TabsList className="grid w-full grid-cols-9 max-w-6xl mx-auto mb-8">
                 <TabsTrigger value="overview" className="flex items-center gap-2">
                   <Database className="h-4 w-4" />
                   <span className="hidden md:inline">Vue d'ensemble</span>
@@ -112,6 +113,10 @@ const AdminDashboard = () => {
                 <TabsTrigger value="payments" className="flex items-center gap-2">
                   <CreditCard className="h-4 w-4" />
                   <span className="hidden md:inline">Paiements</span>
+                </TabsTrigger>
+                <TabsTrigger value="orders" className="flex items-center gap-2">
+                  <ShoppingBag className="h-4 w-4" />
+                  <span className="hidden md:inline">Commandes</span>
                 </TabsTrigger>
                 <TabsTrigger value="crm" className="flex items-center gap-2">
                   <Users className="h-4 w-4" />
@@ -241,6 +246,10 @@ const AdminDashboard = () => {
 
               <TabsContent value="payments">
                 <AdminPayments />
+              </TabsContent>
+
+              <TabsContent value="orders">
+                <AdminOrders />
               </TabsContent>
 
               <TabsContent value="crm">
