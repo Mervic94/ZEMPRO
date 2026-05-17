@@ -248,6 +248,10 @@ const AdminDashboard = () => {
                 <AdminPayments />
               </TabsContent>
 
+              <TabsContent value="orders">
+                <AdminOrders />
+              </TabsContent>
+
               <TabsContent value="crm">
                 <CRMDashboard />
               </TabsContent>
