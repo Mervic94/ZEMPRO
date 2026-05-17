@@ -1,1 +1,7 @@
 project_id = "lxfsftdjlosgvuzzttdr"
+
+[functions.fedapay-create-transaction]
+verify_jwt = false
+
+[functions.fedapay-webhook]
+verify_jwt = false

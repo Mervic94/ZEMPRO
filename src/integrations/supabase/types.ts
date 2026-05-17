@@ -351,6 +351,87 @@ export type Database = {
         }
         Relationships: []
       }
+      orders: {
+        Row: {
+          created_at: string
+          currency: string
+          delivery_address: string | null
+          delivery_fee: number
+          delivery_type: string | null
+          email: string
+          fedapay_reference: string | null
+          fedapay_transaction_id: string | null
+          full_name: string
+          id: string
+          instructions: string | null
+          order_status: string
+          package_weight: string | null
+          payment_method: string
+          payment_status: string
+          phone: string
+          pickup_address: string | null
+          pickup_date: string | null
+          pickup_time: string | null
+          service_name: string
+          service_price: number
+          total_amount: number
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          currency?: string
+          delivery_address?: string | null
+          delivery_fee?: number
+          delivery_type?: string | null
+          email: string
+          fedapay_reference?: string | null
+          fedapay_transaction_id?: string | null
+          full_name: string
+          id?: string
+          instructions?: string | null
+          order_status?: string
+          package_weight?: string | null
+          payment_method?: string
+          payment_status?: string
+          phone: string
+          pickup_address?: string | null
+          pickup_date?: string | null
+          pickup_time?: string | null
+          service_name: string
+          service_price?: number
+          total_amount?: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          currency?: string
+          delivery_address?: string | null
+          delivery_fee?: number
+          delivery_type?: string | null
+          email?: string
+          fedapay_reference?: string | null
+          fedapay_transaction_id?: string | null
+          full_name?: string
+          id?: string
+          instructions?: string | null
+          order_status?: string
+          package_weight?: string | null
+          payment_method?: string
+          payment_status?: string
+          phone?: string
+          pickup_address?: string | null
+          pickup_date?: string | null
+          pickup_time?: string | null
+          service_name?: string
+          service_price?: number
+          total_amount?: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       payments: {
         Row: {
           amount: number | null
@@ -814,6 +895,33 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      webhook_events: {
+        Row: {
+          event_id: string
+          event_type: string | null
+          id: string
+          payload: Json | null
+          processed_at: string
+          provider: string
+        }
+        Insert: {
+          event_id: string
+          event_type?: string | null
+          id?: string
+          payload?: Json | null
+          processed_at?: string
+          provider: string
+        }
+        Update: {
+          event_id?: string
+          event_type?: string | null
+          id?: string
+          payload?: Json | null
+          processed_at?: string
+          provider?: string
+        }
+        Relationships: []
       }
     }
     Views: {

@@ -24,6 +24,8 @@ const FAQ = lazy(() => import('@/pages/FAQ'));
 const Tarifs = lazy(() => import('@/pages/Tarifs'));
 const ResetPassword = lazy(() => import('@/pages/ResetPassword'));
 const UpdatePassword = lazy(() => import('@/pages/UpdatePassword'));
+const PaymentStatus = lazy(() => import('@/pages/PaymentStatus'));
+const MyOrders = lazy(() => import('@/pages/MyOrders'));
 
 // Service pages
 const TransportMarchandises = lazy(() => import('@/pages/services/TransportMarchandises'));
@@ -87,6 +89,8 @@ function App() {
 
               {/* Order */}
               <Route path="/order/:id" element={<OrderPage />} />
+              <Route path="/payment-status" element={<PaymentStatus />} />
+              <Route path="/mes-commandes" element={<MyOrders />} />
 
               {/* Legal pages */}
               <Route path="/mentions-legales" element={<MentionsLegales />} />
