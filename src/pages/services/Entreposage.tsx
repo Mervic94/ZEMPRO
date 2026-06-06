@@ -1,7 +1,8 @@
 
 import React from 'react';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
-import { CheckCircle, Warehouse } from 'lucide-react';
+import ServiceExtras from '@/components/services/ServiceExtras';
+import { CheckCircle, Warehouse, Boxes, Camera, Thermometer, ClipboardList, ShieldCheck, Forklift } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const Entreposage = () => {
