@@ -1,7 +1,8 @@
 
 import React from 'react';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
-import { CheckCircle, Clock } from 'lucide-react';
+import ServiceExtras from '@/components/services/ServiceExtras';
+import { CheckCircle, Clock, Bike, Bell, MapPin, ShieldCheck, Zap } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 const LivraisonExpress = () => {
