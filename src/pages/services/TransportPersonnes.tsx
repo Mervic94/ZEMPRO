@@ -77,7 +77,7 @@ const TransportPersonnes = () => {
         highlights={['Chauffeurs vérifiés', 'Véhicules climatisés', 'Tarif fixe à l\'avance', 'Course ou réservation']}
         tools={[
           { icon: MapPin, title: 'Réservation géolocalisée', description: 'Indiquez votre position et votre destination en quelques secondes.' },
-          { icon: Calculator as any, title: 'Estimation du prix', description: 'Tarif transparent affiché avant la commande.' },
+          { icon: Calculator, title: 'Estimation du prix', description: 'Tarif transparent affiché avant la commande.' },
           { icon: CalendarClock, title: 'Réservation à l\'avance', description: 'Programmez une course pour plus tard ou des trajets récurrents.' },
           { icon: Star, title: 'Notation chauffeurs', description: 'Évaluez votre course et consultez les avis avant de réserver.' },
           { icon: Shield, title: 'Bouton SOS', description: 'Partage de trajet et alerte d\'urgence accessible pendant la course.' },
