@@ -1,7 +1,8 @@
 
 import React from 'react';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
-import { CheckCircle } from 'lucide-react';
+import ServiceExtras from '@/components/services/ServiceExtras';
+import { CheckCircle, MapPin, Calculator, ShieldCheck, FileText, Bell, Truck } from 'lucide-react';
 
 const TransportMarchandises = () => {
   return (
