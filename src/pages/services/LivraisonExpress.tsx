@@ -66,6 +66,31 @@ const LivraisonExpress = () => {
           </Card>
         </div>
       </div>
+
+      <ServiceExtras
+        serviceName="Livraison Express"
+        highlights={['Livraison en 1h', 'Disponible 24/7', 'Coursiers vérifiés', 'Paiement Mobile Money']}
+        tools={[
+          { icon: Zap, title: 'Commande en 30 sec', description: 'Formulaire express avec adresses, contact et description du colis.' },
+          { icon: MapPin, title: 'Tracking en direct', description: 'Suivez votre coursier sur la carte jusqu\'à la livraison.' },
+          { icon: Bike, title: 'Flotte 2-roues', description: 'Motos et tricycles agiles pour traverser le trafic de Cotonou.' },
+          { icon: Bell, title: 'Alertes instantanées', description: 'Notification dès qu\'un coursier accepte et à chaque étape.' },
+          { icon: ShieldCheck, title: 'Photo de remise', description: 'Preuve photo automatique transmise au destinataire et à l\'expéditeur.' },
+          { icon: Clock, title: 'Garantie de délai', description: 'Remboursement partiel si le délai promis n\'est pas tenu.' },
+        ]}
+        steps={[
+          { title: 'Indiquez les adresses', description: 'Point d\'enlèvement et de livraison.' },
+          { title: 'Coursier assigné', description: 'Un coursier accepte sous 2 minutes.' },
+          { title: 'Enlèvement', description: 'Récupération du colis et photo de contrôle.' },
+          { title: 'Livraison confirmée', description: 'Preuve photo et notification de remise.' },
+        ]}
+        faqs={[
+          { question: 'Quels objets puis-je envoyer ?', answer: 'Documents, plis, repas, petits colis jusqu\'à 25 kg. Objets fragiles acceptés avec emballage adapté.' },
+          { question: 'Combien coûte une course express ?', answer: 'À partir de 1 000 FCFA en zone urbaine. Le tarif est affiché avant validation.' },
+          { question: 'Puis-je envoyer plusieurs colis ?', answer: 'Oui, créez plusieurs courses ou demandez un tour multi-arrêts via le formulaire.' },
+          { question: 'Le service est-il disponible la nuit ?', answer: 'Oui, 24h/24, avec une majoration de nuit entre 22h et 6h.' },
+        ]}
+      />
     </ServicePageTemplate>
   );
 };
