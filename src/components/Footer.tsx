@@ -63,15 +63,15 @@ const Footer = () => {
             <div className="space-y-3 text-gray-300">
               <div className="flex items-center space-x-2">
                 <MapPin className="h-4 w-4" />
-                <span className="text-sm">Abidjan, Côte d'Ivoire</span>
+                <span className="text-sm">Cotonou, Bénin</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Phone className="h-4 w-4" />
-                <span className="text-sm">+225 07 XX XX XX XX</span>
+                <span className="text-sm">+229 0168122650</span>
               </div>
               <div className="flex items-center space-x-2">
                 <Mail className="h-4 w-4" />
-                <span className="text-sm">contact@zempro.ci</span>
+                <span className="text-sm">contact@zempro.com</span>
               </div>
             </div>
           </div>
