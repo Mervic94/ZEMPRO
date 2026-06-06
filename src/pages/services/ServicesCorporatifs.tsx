@@ -78,6 +78,33 @@ const ServicesCorporatifs = () => {
           </Card>
         </div>
       </div>
+
+      <ServiceExtras
+        serviceName="Services Corporatifs"
+        highlights={['Contrats sur-mesure', 'Facturation mensuelle', 'Compte multi-utilisateurs', 'Reporting détaillé']}
+        tools={[
+          { icon: Briefcase, title: 'Compte entreprise', description: 'Gestion centralisée de plusieurs collaborateurs et centres de coût.' },
+          { icon: UserCheck, title: 'Gestion des accès', description: 'Rôles et permissions pour vos employés et managers.' },
+          { icon: Calendar, title: 'Navettes planifiées', description: 'Programmation récurrente des trajets domicile-travail.' },
+          { icon: FileText, title: 'Bons de commande', description: 'Émission et validation interne avant chaque course.' },
+          { icon: BarChart3, title: 'Tableaux de bord', description: 'Suivi des dépenses, des trajets et des KPIs en temps réel.' },
+          { icon: Wallet, title: 'Facturation consolidée', description: 'Une seule facture mensuelle avec détail par service.' },
+        ]}
+        steps={[
+          { title: 'Demande de contrat', description: 'Présentez vos besoins via le formulaire entreprise.' },
+          { title: 'Devis personnalisé', description: 'Tarifs négociés selon le volume mensuel.' },
+          { title: 'Mise en place', description: 'Création du compte et formation des utilisateurs.' },
+          { title: 'Utilisation & suivi', description: 'Commandes illimitées avec reporting mensuel.' },
+        ]}
+        faqs={[
+          { question: 'À partir de quel volume puis-je signer un contrat ?', answer: 'Dès 20 courses ou livraisons par mois, vous bénéficiez de tarifs entreprise.' },
+          { question: 'Comment sont gérés les paiements ?', answer: 'Facturation mensuelle par virement, Mobile Money ou prélèvement, selon vos préférences.' },
+          { question: 'Puis-je limiter les dépenses par employé ?', answer: 'Oui, définissez des plafonds individuels et des règles d\'approbation.' },
+          { question: 'Y a-t-il un interlocuteur dédié ?', answer: 'Oui, chaque compte entreprise dispose d\'un account manager.' },
+        ]}
+        ctaLabel="Demander un devis entreprise"
+        ctaTo="/contact"
+      />
     </ServicePageTemplate>
   );
 };
