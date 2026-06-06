@@ -15,7 +15,7 @@ const Footer = () => {
               className="h-12 w-auto object-contain"
             />
             <p className="text-gray-300 text-sm">
-              ZEMPRO révolutionne le transport en Côte d'Ivoire avec des solutions rapides, sûres et partout.
+              ZEMPRO révolutionne le transport au Bénin avec des solutions rapides, sûres et partout.
             </p>
             <div className="flex space-x-4">
               <a href="#" className="text-gray-400 hover:text-white transition-colors">
