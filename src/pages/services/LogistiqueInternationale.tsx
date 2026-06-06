@@ -79,6 +79,33 @@ const LogistiqueInternationale = () => {
           </Card>
         </div>
       </div>
+
+      <ServiceExtras
+        serviceName="Logistique Internationale"
+        highlights={['50+ pays couverts', 'Dédouanement clé en main', 'Multimodal', 'Cargo assuré']}
+        tools={[
+          { icon: Ship, title: 'Fret maritime', description: 'Groupage (LCL) ou conteneurs complets (FCL) au meilleur prix.' },
+          { icon: Plane, title: 'Fret aérien', description: 'Solution express pour les envois urgents et à forte valeur.' },
+          { icon: FileText, title: 'Documentation', description: 'Préparation des documents : facture commerciale, B/L, AWB, certificat d\'origine.' },
+          { icon: ShieldCheck, title: 'Dédouanement', description: 'Déclaration douanière, calcul des taxes et liaison avec les autorités.' },
+          { icon: Search, title: 'Track & Trace', description: 'Visibilité bout-en-bout sur chaque expédition internationale.' },
+          { icon: Languages, title: 'Support multilingue', description: 'Équipe FR/EN pour vos correspondants à l\'étranger.' },
+        ]}
+        steps={[
+          { title: 'Devis international', description: 'Origine, destination, Incoterm, volume.' },
+          { title: 'Réservation', description: 'Validation du mode de transport et planning.' },
+          { title: 'Pré-acheminement & embarquement', description: 'Collecte et formalités à l\'export.' },
+          { title: 'Dédouanement & livraison', description: 'Mise en libre pratique et distribution finale.' },
+        ]}
+        faqs={[
+          { question: 'Quels Incoterms supportez-vous ?', answer: 'Tous les Incoterms 2020 (EXW, FOB, CIF, DAP, DDP, etc.).' },
+          { question: 'Combien de temps pour un envoi vers l\'Europe ?', answer: 'Maritime : 25-35 jours. Aérien : 3-7 jours.' },
+          { question: 'Mes marchandises sont-elles assurées ?', answer: 'Oui, assurance ad valorem disponible sur demande.' },
+          { question: 'Gérez-vous les marchandises dangereuses ?', answer: 'Oui, sous réserve de classification IMDG/IATA et documentation conforme.' },
+        ]}
+        ctaLabel="Obtenir un devis international"
+        ctaTo="/contact"
+      />
     </ServicePageTemplate>
   );
 };
