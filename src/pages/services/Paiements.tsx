@@ -1,7 +1,8 @@
 
 import React from 'react';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
-import { CheckCircle, Wallet } from 'lucide-react';
+import ServiceExtras from '@/components/services/ServiceExtras';
+import { CheckCircle, Wallet, Smartphone, QrCode, Send, Receipt, Lock, History } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const Paiements = () => {
@@ -89,6 +90,34 @@ const Paiements = () => {
           </Card>
         </div>
       </div>
+
+      <ServiceExtras
+        serviceName="Portefeuille Zempro"
+        highlights={['MTN, Moov & Orange Money', 'Carte bancaire (FedaPay)', 'Transferts instantanés', 'Sécurité 2FA']}
+        tools={[
+          { icon: Wallet, title: 'Solde Zempro', description: 'Rechargez et conservez du crédit pour vos courses et livraisons.' },
+          { icon: Smartphone, title: 'Mobile Money', description: 'Recharge et paiement via MTN, Moov et Orange Money.' },
+          { icon: QrCode, title: 'Paiement QR', description: 'Scannez pour régler chez les commerçants partenaires.' },
+          { icon: Send, title: 'Transferts P2P', description: 'Envoyez de l\'argent à un autre utilisateur Zempro en un clic.' },
+          { icon: Receipt, title: 'Factures', description: 'Payez vos factures (électricité, eau, télécom) depuis l\'app.' },
+          { icon: History, title: 'Historique détaillé', description: 'Recherchez et exportez vos transactions au format CSV/PDF.' },
+          { icon: Lock, title: 'Sécurité avancée', description: 'Code PIN, biométrie, 2FA et chiffrement de bout en bout.' },
+        ]}
+        steps={[
+          { title: 'Créez votre wallet', description: 'Activez le portefeuille depuis votre compte Zempro.' },
+          { title: 'Rechargez', description: 'Mobile Money, carte ou virement.' },
+          { title: 'Payez ou transférez', description: 'Course, livraison, commerçant ou ami.' },
+          { title: 'Suivez vos dépenses', description: 'Statistiques et catégorisation automatiques.' },
+        ]}
+        faqs={[
+          { question: 'Le service est-il agréé ?', answer: 'Oui, Zempro opère avec des partenaires de paiement agréés par la BCEAO.' },
+          { question: 'Quels sont les frais ?', answer: 'Rechargement et paiement gratuits. Transferts P2P à 1 % plafonnés à 500 FCFA.' },
+          { question: 'Comment retirer mon solde ?', answer: 'Vers Mobile Money ou compte bancaire en 24h ouvrées.' },
+          { question: 'Que faire si je perds mon téléphone ?', answer: 'Bloquez immédiatement votre wallet depuis le site ou en appelant le +229 0168122650.' },
+        ]}
+        ctaLabel="Activer mon portefeuille"
+        ctaTo="/auth"
+      />
     </ServicePageTemplate>
   );
 };

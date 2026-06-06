@@ -1,7 +1,8 @@
 
 import React from 'react';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
-import { CheckCircle } from 'lucide-react';
+import ServiceExtras from '@/components/services/ServiceExtras';
+import { CheckCircle, MapPin, Calculator, ShieldCheck, FileText, Bell, Truck } from 'lucide-react';
 
 const TransportMarchandises = () => {
   return (
@@ -49,6 +50,36 @@ const TransportMarchandises = () => {
           </div>
         </div>
       </div>
+
+      <ServiceExtras
+        serviceName="Transport de Marchandises"
+        highlights={[
+          'Devis instantané en ligne',
+          'Couverture nationale (Bénin)',
+          'Assurance jusqu\'à 1 000 000 FCFA',
+          'Support 7j/7',
+        ]}
+        tools={[
+          { icon: Calculator, title: 'Calculateur de tarifs', description: 'Estimez le coût selon le poids, le volume et la distance avant de commander.' },
+          { icon: MapPin, title: 'Suivi GPS temps réel', description: 'Localisez votre marchandise à chaque étape via votre tableau de bord.' },
+          { icon: Truck, title: 'Choix du véhicule', description: 'Du tricycle au camion 10 tonnes, sélectionnez le véhicule adapté.' },
+          { icon: ShieldCheck, title: 'Assurance intégrée', description: 'Couverture automatique de la valeur déclarée pendant le transport.' },
+          { icon: FileText, title: 'Bordereaux & preuves', description: 'Bon de livraison numérique et preuve de remise signée par le destinataire.' },
+          { icon: Bell, title: 'Notifications', description: 'Alertes push et SMS au départ, en transit et à la livraison.' },
+        ]}
+        steps={[
+          { title: 'Décrivez la marchandise', description: 'Type, poids, volume et adresses de collecte/livraison.' },
+          { title: 'Recevez un devis', description: 'Tarif transparent calculé automatiquement.' },
+          { title: 'Payez en ligne', description: 'Mobile Money (MTN, Moov, Orange) ou espèces à la livraison.' },
+          { title: 'Suivez & recevez', description: 'Suivi GPS jusqu\'à la confirmation de remise.' },
+        ]}
+        faqs={[
+          { question: 'Quels types de marchandises transportez-vous ?', answer: 'Colis, palettes, mobilier, matériaux de construction, équipements professionnels. Les produits dangereux nécessitent un devis spécifique.' },
+          { question: 'Comment est calculé le tarif ?', answer: 'En fonction du poids, du volume, de la distance et du type de véhicule. Un calculateur en ligne fournit une estimation immédiate.' },
+          { question: 'Mes marchandises sont-elles assurées ?', answer: 'Oui, chaque expédition est couverte. Vous pouvez augmenter la valeur déclarée à la commande.' },
+          { question: 'Puis-je planifier un enlèvement récurrent ?', answer: 'Oui, contactez-nous pour mettre en place un contrat entreprise avec collectes programmées.' },
+        ]}
+      />
     </ServicePageTemplate>
   );
 };

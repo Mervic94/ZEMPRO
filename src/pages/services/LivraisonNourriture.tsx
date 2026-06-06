@@ -1,7 +1,8 @@
 
 import React from 'react';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
-import { CheckCircle, Utensils } from 'lucide-react';
+import ServiceExtras from '@/components/services/ServiceExtras';
+import { CheckCircle, Utensils, Search, Star, ChefHat, MapPin, Receipt, Users } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const LivraisonNourriture = () => {
@@ -89,6 +90,31 @@ const LivraisonNourriture = () => {
           </Card>
         </div>
       </div>
+
+      <ServiceExtras
+        serviceName="Livraison de repas"
+        highlights={['Restos partenaires vérifiés', 'Livraison sous 45 min', 'Promotions quotidiennes', 'Commande groupée']}
+        tools={[
+          { icon: Search, title: 'Recherche par cuisine', description: 'Filtrez par type de cuisine, prix, note ou délai.' },
+          { icon: Star, title: 'Avis & favoris', description: 'Consultez les avis clients et enregistrez vos restos favoris.' },
+          { icon: ChefHat, title: 'Personnalisation', description: 'Modifiez les plats : sans sauce, suppléments, allergies, etc.' },
+          { icon: MapPin, title: 'Suivi du livreur', description: 'Suivi en direct depuis la préparation jusqu\'à votre porte.' },
+          { icon: Users, title: 'Commande groupée', description: 'Chaque convive ajoute ses plats avant validation du panier.' },
+          { icon: Receipt, title: 'Reçu numérique', description: 'Facture détaillée envoyée par email après chaque commande.' },
+        ]}
+        steps={[
+          { title: 'Choisissez un resto', description: 'Parcourez les menus à proximité.' },
+          { title: 'Composez votre commande', description: 'Ajoutez plats et options spéciales.' },
+          { title: 'Payez en ligne', description: 'Mobile Money, carte ou espèces à la livraison.' },
+          { title: 'Recevez & dégustez', description: 'Notification à chaque étape jusqu\'à la remise.' },
+        ]}
+        faqs={[
+          { question: 'Quels sont les frais de livraison ?', answer: 'Entre 500 et 1 500 FCFA selon la distance. Souvent offerts au-delà d\'un certain montant.' },
+          { question: 'Puis-je annuler une commande ?', answer: 'Oui, tant que le restaurant n\'a pas commencé la préparation.' },
+          { question: 'Comment signaler un problème avec ma commande ?', answer: 'Via le chat support dans l\'application ou par téléphone au +229 0168122650.' },
+          { question: 'Y a-t-il des promotions ?', answer: 'Oui, consultez la section "Promos" pour découvrir les offres du jour.' },
+        ]}
+      />
     </ServicePageTemplate>
   );
 };

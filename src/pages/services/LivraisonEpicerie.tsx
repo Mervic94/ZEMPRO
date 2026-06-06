@@ -1,7 +1,8 @@
 
 import React from 'react';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
-import { CheckCircle, ShoppingCart } from 'lucide-react';
+import ServiceExtras from '@/components/services/ServiceExtras';
+import { CheckCircle, ShoppingCart, Search, ListChecks, Snowflake, Clock, MapPin, Repeat } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const LivraisonEpicerie = () => {
@@ -80,6 +81,31 @@ const LivraisonEpicerie = () => {
           </Card>
         </div>
       </div>
+
+      <ServiceExtras
+        serviceName="Livraison d'épicerie"
+        highlights={['Livraison en 2h', 'Produits frais garantis', 'Marchés & supermarchés', 'Listes récurrentes']}
+        tools={[
+          { icon: Search, title: 'Catalogue intelligent', description: 'Recherchez par catégorie, marque ou marché partenaire.' },
+          { icon: ListChecks, title: 'Liste de courses', description: 'Sauvegardez vos listes récurrentes (hebdo, mensuelle).' },
+          { icon: Snowflake, title: 'Chaîne du froid', description: 'Sacs isothermes pour les produits frais et surgelés.' },
+          { icon: Clock, title: 'Créneaux de livraison', description: 'Choisissez l\'heure de livraison qui vous convient.' },
+          { icon: MapPin, title: 'Suivi du shopper', description: 'Voyez votre acheteur faire vos courses en temps réel.' },
+          { icon: Repeat, title: 'Commande récurrente', description: 'Renouvelez automatiquement vos courses de la semaine.' },
+        ]}
+        steps={[
+          { title: 'Choisissez le marché', description: 'Sélectionnez un partenaire proche de chez vous.' },
+          { title: 'Composez votre liste', description: 'Ajoutez vos articles ou réutilisez une liste.' },
+          { title: 'Validez le panier', description: 'Vérifiez les prix et payez en ligne.' },
+          { title: 'Recevez chez vous', description: 'Livraison dans le créneau choisi.' },
+        ]}
+        faqs={[
+          { question: 'Que se passe-t-il si un produit est indisponible ?', answer: 'Le shopper vous contacte pour proposer un remplacement ou un remboursement immédiat.' },
+          { question: 'Quel est le montant minimum de commande ?', answer: '3 000 FCFA. Livraison gratuite au-delà de 25 000 FCFA.' },
+          { question: 'Puis-je acheter des produits frais ?', answer: 'Oui, viande, poisson et surgelés sont livrés dans des sacs isothermes.' },
+          { question: 'Comment payer ?', answer: 'Mobile Money, carte bancaire ou espèces à la livraison.' },
+        ]}
+      />
     </ServicePageTemplate>
   );
 };

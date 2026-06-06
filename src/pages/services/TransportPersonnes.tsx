@@ -1,7 +1,8 @@
 
 import React from 'react';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
-import { CheckCircle, Users } from 'lucide-react';
+import ServiceExtras from '@/components/services/ServiceExtras';
+import { CheckCircle, Users, MapPin, CalendarClock, Star, Shield, CreditCard, Car, Calculator } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const TransportPersonnes = () => {
@@ -70,6 +71,31 @@ const TransportPersonnes = () => {
           </Card>
         </div>
       </div>
+
+      <ServiceExtras
+        serviceName="Transport de Personnes"
+        highlights={['Chauffeurs vérifiés', 'Véhicules climatisés', 'Tarif fixe à l\'avance', 'Course ou réservation']}
+        tools={[
+          { icon: MapPin, title: 'Réservation géolocalisée', description: 'Indiquez votre position et votre destination en quelques secondes.' },
+          { icon: Calculator, title: 'Estimation du prix', description: 'Tarif transparent affiché avant la commande.' },
+          { icon: CalendarClock, title: 'Réservation à l\'avance', description: 'Programmez une course pour plus tard ou des trajets récurrents.' },
+          { icon: Star, title: 'Notation chauffeurs', description: 'Évaluez votre course et consultez les avis avant de réserver.' },
+          { icon: Shield, title: 'Bouton SOS', description: 'Partage de trajet et alerte d\'urgence accessible pendant la course.' },
+          { icon: CreditCard, title: 'Paiement flexible', description: 'Mobile Money, carte ou espèces — au choix du passager.' },
+        ]}
+        steps={[
+          { title: 'Réservez', description: 'Saisissez départ et destination, choisissez le véhicule.' },
+          { title: 'Chauffeur en route', description: 'Vous voyez le véhicule arriver en temps réel.' },
+          { title: 'Profitez du trajet', description: 'Confort, climatisation et itinéraire optimisé.' },
+          { title: 'Payez & notez', description: 'Règlement sécurisé et évaluation du chauffeur.' },
+        ]}
+        faqs={[
+          { question: 'Comment commander une course ?', answer: 'Depuis l\'application ou le site, indiquez votre position et destination, puis confirmez le véhicule proposé.' },
+          { question: 'Puis-je réserver pour quelqu\'un d\'autre ?', answer: 'Oui, ajoutez le numéro du passager au moment de la commande.' },
+          { question: 'Y a-t-il un service VIP ?', answer: 'Oui, des berlines premium avec chauffeur sont disponibles via l\'offre Services Corporatifs.' },
+          { question: 'Que faire en cas de problème ?', answer: 'Utilisez le bouton SOS dans l\'application ou contactez le support au +229 0168122650.' },
+        ]}
+      />
     </ServicePageTemplate>
   );
 };

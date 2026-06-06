@@ -1,7 +1,8 @@
 
 import React from 'react';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
-import { CheckCircle, Truck } from 'lucide-react';
+import ServiceExtras from '@/components/services/ServiceExtras';
+import { CheckCircle, Truck, Plug, Package, BarChart3, RotateCcw, Boxes, Webhook } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const LogistiqueEcommerce = () => {
@@ -91,6 +92,34 @@ const LogistiqueEcommerce = () => {
           </Card>
         </div>
       </div>
+
+      <ServiceExtras
+        serviceName="Logistique E-commerce"
+        highlights={['Intégration Shopify/Woo', 'Picking & packing', 'Livraison J+1', 'Gestion des retours']}
+        tools={[
+          { icon: Plug, title: 'Connecteurs e-commerce', description: 'Synchronisation avec Shopify, WooCommerce, Wix et plateformes locales.' },
+          { icon: Boxes, title: 'Gestion d\'inventaire', description: 'Stock multi-entrepôts avec alertes de réapprovisionnement.' },
+          { icon: Package, title: 'Préparation de commandes', description: 'Picking, packing et étiquetage selon vos standards.' },
+          { icon: Truck, title: 'Réseau de livraison', description: 'Livraison dernier kilomètre dans tout le Bénin.' },
+          { icon: RotateCcw, title: 'Retours simplifiés', description: 'Portail client pour initier et suivre un retour.' },
+          { icon: BarChart3, title: 'Analytics & SLA', description: 'KPIs : taux de livraison à temps, retours, satisfaction.' },
+          { icon: Webhook, title: 'API & Webhooks', description: 'Notifications automatiques de statut vers votre système.' },
+        ]}
+        steps={[
+          { title: 'Onboarding', description: 'Audit et intégration de votre boutique.' },
+          { title: 'Réception des stocks', description: 'Nous stockons et référençons vos produits.' },
+          { title: 'Commandes automatisées', description: 'Chaque commande est préparée et expédiée.' },
+          { title: 'Suivi & reporting', description: 'Tableau de bord et facturation mensuelle.' },
+        ]}
+        faqs={[
+          { question: 'Combien de temps prend l\'intégration ?', answer: 'Entre 3 et 7 jours selon la plateforme et le nombre de SKU.' },
+          { question: 'Quel est le délai de préparation des commandes ?', answer: 'Les commandes reçues avant 14h sont expédiées le jour même.' },
+          { question: 'Puis-je utiliser mes propres emballages ?', answer: 'Oui, nous acceptons vos cartons et stickers de marque.' },
+          { question: 'Comment fonctionne la facturation ?', answer: 'Facturation mensuelle : stockage au m³ + frais par commande préparée et expédiée.' },
+        ]}
+        ctaLabel="Demander une démo"
+        ctaTo="/contact"
+      />
     </ServicePageTemplate>
   );
 };

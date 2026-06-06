@@ -1,7 +1,8 @@
 
 import React from 'react';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
-import { CheckCircle, Warehouse } from 'lucide-react';
+import ServiceExtras from '@/components/services/ServiceExtras';
+import { CheckCircle, Warehouse, Boxes, Camera, Thermometer, ClipboardList, ShieldCheck, Forklift } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const Entreposage = () => {
@@ -78,6 +79,33 @@ const Entreposage = () => {
           </Card>
         </div>
       </div>
+
+      <ServiceExtras
+        serviceName="Entreposage"
+        highlights={['Surveillance 24/7', 'Court & long terme', 'Zones climatisées', 'WMS en ligne']}
+        tools={[
+          { icon: Boxes, title: 'WMS en ligne', description: 'Logiciel de gestion de stock accessible depuis n\'importe où.' },
+          { icon: ClipboardList, title: 'Inventaires cycliques', description: 'Comptages réguliers et rapports d\'écart automatisés.' },
+          { icon: Thermometer, title: 'Température contrôlée', description: 'Zones froides (2-8°C) et tempérées pour produits sensibles.' },
+          { icon: Camera, title: 'Vidéosurveillance', description: 'Caméras HD et accès biométrique 24h/24.' },
+          { icon: Forklift, title: 'Manutention dédiée', description: 'Chariots élévateurs et équipes formées à la sécurité.' },
+          { icon: ShieldCheck, title: 'Assurance incluse', description: 'Couverture incendie, vol et dégâts des eaux.' },
+        ]}
+        steps={[
+          { title: 'Devis & visite', description: 'Évaluation de vos volumes et besoins spécifiques.' },
+          { title: 'Contrat & emménagement', description: 'Réception et référencement des marchandises.' },
+          { title: 'Gestion quotidienne', description: 'Entrées/sorties pilotées via le WMS.' },
+          { title: 'Reporting mensuel', description: 'Rapport de stock, mouvements et coûts.' },
+        ]}
+        faqs={[
+          { question: 'Quel est le contrat minimum ?', answer: '1 jour pour le court terme, 3 mois pour les tarifs préférentiels long terme.' },
+          { question: 'Puis-je visiter l\'entrepôt ?', answer: 'Oui, sur rendez-vous, vous pouvez visiter vos stocks à tout moment.' },
+          { question: 'Comment sont calculés les tarifs ?', answer: 'Au m³ ou à la palette, avec frais de manutention par mouvement.' },
+          { question: 'Stockez-vous les produits alimentaires ?', answer: 'Oui, dans nos zones agréées avec respect de la chaîne du froid.' },
+        ]}
+        ctaLabel="Réserver une visite"
+        ctaTo="/contact"
+      />
     </ServicePageTemplate>
   );
 };
