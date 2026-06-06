@@ -105,7 +105,7 @@ const Cookies = () => {
               ZEMPRO<br />
               Rue 18 Avenue Amazone, Cotonou, Bénin<br />
               E-mail: contact@zempro.com<br />
-              Téléphone: +229 01 681 226 50
+              Téléphone: +229 0168122650
             </p>
           </div>
         </div>

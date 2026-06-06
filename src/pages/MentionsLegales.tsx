@@ -26,7 +26,7 @@ const MentionsLegales = () => {
               Immatriculée au Registre du Commerce et du Crédit Mobilier de Cotonou sous le numéro RB/COT/21/A12345<br />
               Siège social: Rue 18 Avenue Amazone, Cotonou, Bénin<br />
               Numéro de TVA intracommunautaire: BJ14762018394<br />
-              Téléphone: +229 01 681 226 50<br />
+              Téléphone: +229 0168122650<br />
               Email: contact@zempro.com
             </p>
             
@@ -86,7 +86,7 @@ const MentionsLegales = () => {
               ZEMPRO SAS<br />
               Rue 18 Avenue Amazone, Cotonou, Bénin<br />
               Email: contact@zempro.com<br />
-              Téléphone: +229 01 681 226 50
+              Téléphone: +229 0168122650
             </p>
           </div>
         </div>

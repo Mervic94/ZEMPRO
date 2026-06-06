@@ -97,7 +97,7 @@ const ConditionsUtilisation = () => {
             
             <h2 className="text-xl font-semibold mt-8 mb-4">12. Contact</h2>
             <p>
-              Pour toute question concernant les présentes conditions, veuillez nous contacter à l'adresse suivante: contact@zempro.com ou par téléphone au +229 01 681 226 50.
+              Pour toute question concernant les présentes conditions, veuillez nous contacter à l'adresse suivante: contact@zempro.com ou par téléphone au +229 0168122650.
             </p>
           </div>
         </div>
