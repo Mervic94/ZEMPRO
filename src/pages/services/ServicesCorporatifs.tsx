@@ -1,7 +1,8 @@
 
 import React from 'react';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
-import { CheckCircle, Building2 } from 'lucide-react';
+import ServiceExtras from '@/components/services/ServiceExtras';
+import { CheckCircle, Building2, FileText, BarChart3, UserCheck, Briefcase, Calendar, Wallet } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const ServicesCorporatifs = () => {
