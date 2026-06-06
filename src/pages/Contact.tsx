@@ -9,7 +9,7 @@ import MapSection from '@/components/contact/MapSection';
 
 const Contact = () => {
   const address = 'Rue 18 Avenue Amazone, Cotonou, Bénin';
-  const phone = '+229 01 681 226 50';
+  const phone = '+229 0168122650';
   const email = 'contact@zempro.com';
 
   return (
