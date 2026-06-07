@@ -1,6 +1,12 @@
 
 import React from 'react';
 import ServiceItem from './ServiceItem';
+import imgMarchandises from '@/assets/services/transport-marchandises.jpg';
+import imgExpress from '@/assets/services/livraison-express.jpg';
+import imgPersonnes from '@/assets/services/transport-personnes.jpg';
+import imgCorpo from '@/assets/services/services-corporatifs.jpg';
+import imgEntrepot from '@/assets/services/entreposage.jpg';
+import imgNourriture from '@/assets/services/livraison-nourriture.jpg';
 
 const Services = () => {
   const services = [
@@ -8,39 +14,40 @@ const Services = () => {
       title: 'Transport de Marchandises',
       description: 'Solutions complètes pour le transport de vos marchandises avec sécurité et ponctualité.',
       link: '/services/transport-marchandises',
-      imageUrl: '/images/colis-standard.jpg'
+      imageUrl: imgMarchandises
     },
     {
       title: 'Livraison Express',
       description: 'Service ultra-rapide pour vos livraisons urgentes dans toute la ville.',
       link: '/services/livraison-express',
-      imageUrl: '/images/livraison-express.jpg'
+      imageUrl: imgExpress
     },
     {
       title: 'Transport de Personnes',
       description: 'Navettes confortables et sécurisées pour tous vos déplacements personnels ou professionnels.',
       link: '/services/transport-personnes',
-      imageUrl: '/images/demenagement.jpg' // Using the demenagement image for this purpose
+      imageUrl: imgPersonnes
     },
     {
       title: 'Services Corporatifs',
       description: 'Solutions personnalisées pour répondre aux besoins logistiques de votre entreprise.',
       link: '/services/services-corporatifs',
-      imageUrl: '/images/transport-documents.jpg'
+      imageUrl: imgCorpo
     },
     {
       title: 'Entreposage',
       description: 'Espaces sécurisés pour le stockage temporaire ou à long terme de vos biens.',
       link: '/services/entreposage',
-      imageUrl: '/images/colis-volumineux.jpg'
+      imageUrl: imgEntrepot
     },
     {
       title: 'Livraison Alimentaire',
       description: 'Livraison de repas de restaurants et produits alimentaires dans les meilleures conditions.',
       link: '/services/livraison-nourriture',
-      imageUrl: '/images/livraison-alimentaire.jpg'
+      imageUrl: imgNourriture
     }
   ];
+
 
   return (
     <section id="services" className="py-20 bg-muted">
