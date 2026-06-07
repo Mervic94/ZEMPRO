@@ -4,6 +4,7 @@ import ServicePageTemplate from '@/components/ServicePageTemplate';
 import ServiceExtras from '@/components/services/ServiceExtras';
 import { CheckCircle, Warehouse, Boxes, Camera, Thermometer, ClipboardList, ShieldCheck, Forklift } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import serviceImage from '@/assets/services/entreposage.jpg';
 
 const Entreposage = () => {
   return (

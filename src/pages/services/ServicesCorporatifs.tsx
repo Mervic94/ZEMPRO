@@ -4,6 +4,7 @@ import ServicePageTemplate from '@/components/ServicePageTemplate';
 import ServiceExtras from '@/components/services/ServiceExtras';
 import { CheckCircle, Building2, FileText, BarChart3, UserCheck, Briefcase, Calendar, Wallet } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import serviceImage from '@/assets/services/services-corporatifs.jpg';
 
 const ServicesCorporatifs = () => {
   return (

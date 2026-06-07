@@ -3,6 +3,7 @@ import React from 'react';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
 import ServiceExtras from '@/components/services/ServiceExtras';
 import { CheckCircle, MapPin, Calculator, ShieldCheck, FileText, Bell, Truck } from 'lucide-react';
+import serviceImage from '@/assets/services/transport-marchandises.jpg';
 
 const TransportMarchandises = () => {
   return (

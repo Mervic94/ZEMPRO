@@ -4,6 +4,7 @@ import ServicePageTemplate from '@/components/ServicePageTemplate';
 import ServiceExtras from '@/components/services/ServiceExtras';
 import { CheckCircle, Users, MapPin, CalendarClock, Star, Shield, CreditCard, Car, Calculator } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import serviceImage from '@/assets/services/transport-personnes.jpg';
 
 const TransportPersonnes = () => {
   return (
