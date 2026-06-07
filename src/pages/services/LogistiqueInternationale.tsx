@@ -4,10 +4,12 @@ import ServicePageTemplate from '@/components/ServicePageTemplate';
 import ServiceExtras from '@/components/services/ServiceExtras';
 import { CheckCircle, Globe, Plane, Ship, FileText, ShieldCheck, Search, Languages } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import serviceImage from '@/assets/services/logistique-internationale.jpg';
 
 const LogistiqueInternationale = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Logistique Internationale" 
       description="Solutions globales pour vos besoins internationaux"
     >

@@ -3,10 +3,12 @@ import React from 'react';
 import ServicePageTemplate from '@/components/ServicePageTemplate';
 import ServiceExtras from '@/components/services/ServiceExtras';
 import { CheckCircle, MapPin, Calculator, ShieldCheck, FileText, Bell, Truck } from 'lucide-react';
+import serviceImage from '@/assets/services/transport-marchandises.jpg';
 
 const TransportMarchandises = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Transport de Marchandises" 
       description="Solutions fiables et sécurisées pour le transport de vos marchandises"
     >

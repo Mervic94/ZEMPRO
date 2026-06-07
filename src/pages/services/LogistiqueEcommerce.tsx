@@ -4,10 +4,12 @@ import ServicePageTemplate from '@/components/ServicePageTemplate';
 import ServiceExtras from '@/components/services/ServiceExtras';
 import { CheckCircle, Truck, Plug, Package, BarChart3, RotateCcw, Boxes, Webhook } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import serviceImage from '@/assets/services/logistique-ecommerce.jpg';
 
 const LogistiqueEcommerce = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Logistique et Prestations d'E-commerce" 
       description="Solutions logistiques complètes pour votre activité d'e-commerce"
     >

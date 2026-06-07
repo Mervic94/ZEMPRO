@@ -4,10 +4,12 @@ import ServicePageTemplate from '@/components/ServicePageTemplate';
 import ServiceExtras from '@/components/services/ServiceExtras';
 import { CheckCircle, Clock, Bike, Bell, MapPin, ShieldCheck, Zap } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import serviceImage from '@/assets/services/livraison-express.jpg';
 
 const LivraisonExpress = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Livraison Express" 
       description="Solutions rapides pour vos livraisons urgentes"
     >

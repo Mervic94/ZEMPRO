@@ -4,10 +4,12 @@ import ServicePageTemplate from '@/components/ServicePageTemplate';
 import ServiceExtras from '@/components/services/ServiceExtras';
 import { CheckCircle, Utensils, Search, Star, ChefHat, MapPin, Receipt, Users } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import serviceImage from '@/assets/services/livraison-nourriture.jpg';
 
 const LivraisonNourriture = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Livraison de Nourriture et de Repas" 
       description="Commandez vos repas préférés et faites-vous livrer à domicile"
     >

@@ -4,10 +4,12 @@ import ServicePageTemplate from '@/components/ServicePageTemplate';
 import ServiceExtras from '@/components/services/ServiceExtras';
 import { CheckCircle, ShoppingCart, Search, ListChecks, Snowflake, Clock, MapPin, Repeat } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import serviceImage from '@/assets/services/livraison-epicerie.jpg';
 
 const LivraisonEpicerie = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Livraison de l'Épicerie" 
       description="Faites-vous livrer vos courses à domicile"
     >

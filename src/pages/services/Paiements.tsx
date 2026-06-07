@@ -4,10 +4,12 @@ import ServicePageTemplate from '@/components/ServicePageTemplate';
 import ServiceExtras from '@/components/services/ServiceExtras';
 import { CheckCircle, Wallet, Smartphone, QrCode, Send, Receipt, Lock, History } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import serviceImage from '@/assets/services/paiements.jpg';
 
 const Paiements = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Portefeuille et Paiements Sans Espèces" 
       description="Solutions de paiement sécurisées et pratiques"
     >
