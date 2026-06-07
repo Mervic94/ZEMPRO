@@ -9,6 +9,7 @@ import serviceImage from '@/assets/services/livraison-nourriture.jpg';
 const LivraisonNourriture = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Livraison de Nourriture et de Repas" 
       description="Commandez vos repas préférés et faites-vous livrer à domicile"
     >

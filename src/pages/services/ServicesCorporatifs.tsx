@@ -9,6 +9,7 @@ import serviceImage from '@/assets/services/services-corporatifs.jpg';
 const ServicesCorporatifs = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Services Corporatifs" 
       description="Solutions professionnelles pour les entreprises"
     >

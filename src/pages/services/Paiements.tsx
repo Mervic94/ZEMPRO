@@ -9,6 +9,7 @@ import serviceImage from '@/assets/services/paiements.jpg';
 const Paiements = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Portefeuille et Paiements Sans Espèces" 
       description="Solutions de paiement sécurisées et pratiques"
     >

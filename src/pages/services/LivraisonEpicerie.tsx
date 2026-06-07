@@ -9,6 +9,7 @@ import serviceImage from '@/assets/services/livraison-epicerie.jpg';
 const LivraisonEpicerie = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Livraison de l'Épicerie" 
       description="Faites-vous livrer vos courses à domicile"
     >

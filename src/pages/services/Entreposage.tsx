@@ -9,6 +9,7 @@ import serviceImage from '@/assets/services/entreposage.jpg';
 const Entreposage = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Entreposage" 
       description="Solutions de stockage sécurisées et flexibles"
     >

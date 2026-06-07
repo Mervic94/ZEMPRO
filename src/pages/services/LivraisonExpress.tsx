@@ -9,6 +9,7 @@ import serviceImage from '@/assets/services/livraison-express.jpg';
 const LivraisonExpress = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Livraison Express" 
       description="Solutions rapides pour vos livraisons urgentes"
     >

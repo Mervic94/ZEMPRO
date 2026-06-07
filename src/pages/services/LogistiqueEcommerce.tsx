@@ -9,6 +9,7 @@ import serviceImage from '@/assets/services/logistique-ecommerce.jpg';
 const LogistiqueEcommerce = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Logistique et Prestations d'E-commerce" 
       description="Solutions logistiques complètes pour votre activité d'e-commerce"
     >

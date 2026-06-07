@@ -9,6 +9,7 @@ import serviceImage from '@/assets/services/transport-personnes.jpg';
 const TransportPersonnes = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Transport de Personnes" 
       description="Confort et sécurité pour tous vos déplacements"
     >

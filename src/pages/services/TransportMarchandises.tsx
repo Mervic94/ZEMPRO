@@ -8,6 +8,7 @@ import serviceImage from '@/assets/services/transport-marchandises.jpg';
 const TransportMarchandises = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Transport de Marchandises" 
       description="Solutions fiables et sécurisées pour le transport de vos marchandises"
     >

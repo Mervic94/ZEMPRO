@@ -9,6 +9,7 @@ import serviceImage from '@/assets/services/logistique-internationale.jpg';
 const LogistiqueInternationale = () => {
   return (
     <ServicePageTemplate 
+      imageSrc={serviceImage}
       title="Logistique Internationale" 
       description="Solutions globales pour vos besoins internationaux"
     >
