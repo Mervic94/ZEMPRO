@@ -31,7 +31,7 @@ export const useAuthStatus = (): [
           .eq('user_id', session.user.id)
           .order('role', { ascending: true })
           .limit(1)
-          .single();
+          .maybeSingle();
         
         if (userRole) {
           setAuthStatus(prev => ({ ...prev, userRole: userRole.role as 'client' | 'transporteur' | 'admin' }));
