@@ -40,7 +40,7 @@ const Auth = () => {
         .eq('user_id', userId)
         .order('role', { ascending: true })
         .limit(1)
-        .single();
+        .maybeSingle();
       
       if (userRole?.role === 'transporteur') {
         navigate('/dashboard/transporteur');
