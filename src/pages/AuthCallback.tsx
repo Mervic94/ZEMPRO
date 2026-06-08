@@ -76,9 +76,9 @@ const AuthCallback = () => {
           .eq('user_id', session.user.id)
           .order('role', { ascending: true })
           .limit(1)
-          .single();
-        
-        if (roleError && roleError.code !== 'PGRST116') {
+          .maybeSingle();
+
+        if (roleError) {
           console.error("Erreur lors de la vérification du rôle:", roleError);
         }
         

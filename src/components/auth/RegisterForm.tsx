@@ -44,7 +44,7 @@ const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) =
     setIsLoading(true);
     
     try {
-      const { data, error } = await supabase.auth.signUp({
+      const { error } = await supabase.auth.signUp({
         email,
         password,
         options: {
@@ -54,44 +54,17 @@ const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) =
           emailRedirectTo: `${window.location.origin}/auth-callback`,
         },
       });
-      
+
       if (error) {
         throw error;
       }
-      
-      // Créer un profil utilisateur
-      if (data.user) {
-        // Insérer le rôle dans la table user_roles sécurisée
-        await supabase.from('user_roles').insert({
-          user_id: data.user.id,
-          role: userRole,
-        });
 
-        // Pour les clients, nous créons simplement un profil
-        await supabase.from('profiles').insert({
-          id: data.user.id,
-          full_name: '',
-          phone: '',
-        });
-        
-        // Pour les transporteurs, nous créons également une entrée dans la table drivers
-        if (userRole === 'transporteur') {
-          await supabase.from('drivers').insert({
-            user_id: data.user.id,
-            status: 'offline',
-            full_name: '',
-            phone: '',
-            station_id: '00000000-0000-0000-0000-000000000000', // ID temporaire, à mettre à jour plus tard
-          });
-        }
-      }
-      
+      // Le profil et le rôle sont créés automatiquement par le trigger handle_new_user
       toast({
         title: "Inscription réussie",
         description: "Veuillez vérifier votre email pour confirmer votre compte",
       });
-      
-      // Rediriger vers le login pour que l'utilisateur se connecte
+
       switchToLogin();
     } catch (error: any) {
       toast({
