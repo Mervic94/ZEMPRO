@@ -1,166 +1,102 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { Bike, Car, Clock, Package, Route, Truck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { toast } from "@/components/ui/use-toast";
+import PlaceSearch from "@/components/maps/PlaceSearch";
+import RouteMap from "@/components/maps/RouteMap";
+import { geocodePlace, getRoute, type RouteResult } from "@/lib/geo/places";
+import { VEHICLES, computeFare, type VehicleId } from "@/lib/pricing";
+import type { Place } from "@/data/geo/landmarks";
 
-import React, { useState } from 'react';
-import { MapPin, Navigation } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import MapPlaceholder from '@/components/MapPlaceholder';
-import { toast } from '@/components/ui/use-toast';
+type LL = [number, number];
+const icons: Record<VehicleId, typeof Car> = { moto: Bike, keke: Truck, eco: Car, confort: Car, colis: Package };
 
 const FareCalculator = () => {
-  const [pickup, setPickup] = useState('');
-  const [destination, setDestination] = useState('');
-  const [country, setCountry] = useState('Togo');
-  const [calculatedFare, setCalculatedFare] = useState<number | null>(null);
-  const [vehicleType, setVehicleType] = useState('standard');
-  const [isLoading, setIsLoading] = useState(false);
-  const [estimatedDistance, setEstimatedDistance] = useState<number | null>(null);
-  
-  const handleCalculate = () => {
-    if (!pickup || !destination) {
-      toast({
-        title: "Informations manquantes",
-        description: "Veuillez spécifier le lieu de prise en charge et la destination",
-        variant: "destructive",
-      });
+  const [pickup, setPickup] = useState<LL | null>(null);
+  const [dropoff, setDropoff] = useState<LL | null>(null);
+  const [pickupName, setPickupName] = useState("");
+  const [dropoffName, setDropoffName] = useState("");
+  const [route, setRoute] = useState<RouteResult | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [vehicle, setVehicle] = useState<VehicleId>("moto");
+
+  useEffect(() => {
+    if (!pickup || !dropoff) { setRoute(null); return; }
+    let cancelled = false;
+    setLoading(true);
+    getRoute(pickup, dropoff).then((r) => { if (!cancelled) setRoute(r); }).finally(() => !cancelled && setLoading(false));
+    return () => { cancelled = true; };
+  }, [pickup, dropoff]);
+
+  const choose = (which: "pickup" | "dropoff") => async (p: Place) => {
+    (which === "pickup" ? setPickupName : setDropoffName)(`${p.name} (${p.detail})`);
+    const ll = await geocodePlace(p).catch(() => null);
+    if (!ll) {
+      toast({ title: "Lieu introuvable sur la carte", description: "Touchez la carte pour placer le point manuellement.", variant: "destructive" });
       return;
     }
-    
-    setIsLoading(true);
-    
-    // Calculate distance between two points (in a real app, would use Maps API)
-    // For now, generate a realistic distance based on input length as a simulation
-    const pickupLength = pickup.length;
-    const destinationLength = destination.length;
-    const randomFactor = Math.random() * 0.5 + 0.75; // Random factor between 0.75 and 1.25
-    
-    // Use input characteristics to simulate different distances
-    const calculatedDistance = Math.floor(
-      (Math.abs(pickupLength - destinationLength) * 2 + 5) * randomFactor
-    );
-    
-    setEstimatedDistance(calculatedDistance);
-    
-    // Tariff system based on vehicle type
-    const basePrices: Record<string, number> = {
-      standard: 500,
-      premium: 800,
-      express: 1200
-    };
-    
-    // Price per km varies by vehicle type
-    const pricePerKm = vehicleType === 'standard' ? 100 : vehicleType === 'premium' ? 150 : 200;
-    
-    // Calculate total fare
-    const fare = basePrices[vehicleType] + (calculatedDistance * pricePerKm);
-    
-    // Simulate network delay
-    setTimeout(() => {
-      setCalculatedFare(fare);
-      setIsLoading(false);
-      
-      toast({
-        title: "Prix calculé",
-        description: `Distance estimée: ${calculatedDistance} km`,
-      });
-    }, 1000);
+    (which === "pickup" ? setPickup : setDropoff)(ll);
   };
 
+  const onPick = (which: "pickup" | "dropoff", ll: LL) => {
+    if (which === "pickup") { setPickup(ll); setPickupName("Point choisi sur la carte"); }
+    else { setDropoff(ll); setDropoffName("Point choisi sur la carte"); }
+  };
+
+  const locate = () => {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { setPickup([pos.coords.latitude, pos.coords.longitude]); setPickupName("Ma position actuelle"); },
+      () => toast({ title: "Position indisponible", description: "Autorisez la localisation ou choisissez un lieu.", variant: "destructive" }),
+    );
+  };
+
+  const selected = VEHICLES.find((v) => v.id === vehicle)!;
+
   return (
-    <div className="bg-white rounded-lg shadow-lg p-4 lg:p-6">
-      <div className="flex flex-col md:flex-row gap-6">
-        <div className="md:w-1/2">
-          <h2 className="text-2xl font-bold text-foreground mb-4">Combien coûte un trajet avec l'application ZEMPRO ?</h2>
-          <p className="text-muted-foreground mb-6">Planifiez votre prochain voyage avec le calculateur de prix.</p>
-          
-          <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-muted-foreground mb-1">Sélectionnez le pays</label>
-              <Select defaultValue={country} onValueChange={setCountry}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Sélectionnez le pays" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Togo">Togo</SelectItem>
-                  <SelectItem value="Benin">Bénin</SelectItem>
-                  <SelectItem value="Cameroon">Cameroun</SelectItem>
-                  <SelectItem value="Gabon">Gabon</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            
-            <div>
-              <label className="block text-sm font-medium text-muted-foreground mb-1">Type de véhicule</label>
-              <Select defaultValue={vehicleType} onValueChange={setVehicleType}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Sélectionnez le type de véhicule" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="standard">Standard</SelectItem>
-                  <SelectItem value="premium">Premium</SelectItem>
-                  <SelectItem value="express">Express</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            
-            <div className="relative">
-              <label className="block text-sm font-medium text-muted-foreground mb-1">Entrez le lieu de prise en charge</label>
-              <div className="relative">
-                <Input
-                  value={pickup}
-                  onChange={(e) => setPickup(e.target.value)}
-                  placeholder="Adresse de départ"
-                  className="pl-10"
-                />
-                <MapPin className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
+    <Card className="overflow-hidden shadow-lg">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2"><Route className="h-5 w-5 text-primary" /> Estimez votre course</CardTitle>
+      </CardHeader>
+      <CardContent className="grid gap-6 lg:grid-cols-5">
+        <div className="lg:col-span-2 space-y-4">
+          <PlaceSearch label="Départ" value={pickupName} onSelect={choose("pickup")} onLocate={locate} />
+          <PlaceSearch label="Destination" value={dropoffName} onSelect={choose("dropoff")} />
+          <p className="text-xs text-muted-foreground">Astuce : touchez la carte pour placer un point, faites glisser les repères pour ajuster.</p>
+
+          {loading && <p className="text-sm text-muted-foreground">Calcul de l'itinéraire…</p>}
+          {route && !loading && (
+            <>
+              <div className="flex gap-4 text-sm">
+                <span className="flex items-center gap-1"><Route className="h-4 w-4 text-primary" />{route.km.toFixed(1)} km</span>
+                <span className="flex items-center gap-1"><Clock className="h-4 w-4 text-primary" />~{Math.max(1, Math.round(route.minutes * selected.speedFactor))} min</span>
               </div>
-            </div>
-            
-            <div className="relative">
-              <label className="block text-sm font-medium text-gray-700 mb-1">Entrez la destination</label>
-              <div className="relative">
-                <Input
-                  value={destination}
-                  onChange={(e) => setDestination(e.target.value)}
-                  placeholder="Adresse de destination"
-                  className="pl-10"
-                />
-                <Navigation className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
+              <div className="space-y-2" role="radiogroup" aria-label="Type de véhicule">
+                {VEHICLES.map((v) => {
+                  const Icon = icons[v.id];
+                  const active = v.id === vehicle;
+                  return (
+                    <button key={v.id} type="button" role="radio" aria-checked={active} onClick={() => setVehicle(v.id)}
+                      className={`w-full flex items-center justify-between rounded-lg border p-3 transition-colors ${active ? "border-primary bg-primary/10" : "hover:bg-muted"}`}>
+                      <span className="flex items-center gap-2 font-medium"><Icon className="h-5 w-5 text-primary" />{v.label}</span>
+                      <span className="font-bold">{computeFare(v, route.km).toLocaleString("fr-FR")} FCFA</span>
+                    </button>
+                  );
+                })}
               </div>
-            </div>
-            
-            <Button 
-              onClick={handleCalculate} 
-              className="w-full"
-              disabled={isLoading || !pickup || !destination}
-            >
-              {isLoading ? 'Calcul en cours...' : 'Calculer le prix'}
-            </Button>
-          </div>
-          
-          {calculatedFare !== null && (
-            <div className="mt-6">
-              <Card className="border-2 border-primary">
-                <CardHeader className="pb-2">
-                  <CardTitle>Estimation de prix</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-3xl font-bold text-primary">{calculatedFare} FCFA</div>
-                  <p className="text-gray-500 mt-1 text-sm">
-                    Prix estimé pour la course {estimatedDistance && `(${estimatedDistance} km)`}
-                  </p>
-                </CardContent>
-              </Card>
-            </div>
+              <Button asChild className="w-full">
+                <Link to="/boutique">Commander – {computeFare(selected, route.km).toLocaleString("fr-FR")} FCFA</Link>
+              </Button>
+            </>
           )}
         </div>
-        
-        <div className="md:w-1/2 h-[400px] bg-gray-100 rounded-lg relative overflow-hidden">
-          <MapPlaceholder address={pickup || destination || "Lomé, Togo"} />
+        <div className="lg:col-span-3 h-[420px]">
+          <RouteMap pickup={pickup} dropoff={dropoff} path={route?.path ?? []} onPick={onPick} />
         </div>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 };
 
