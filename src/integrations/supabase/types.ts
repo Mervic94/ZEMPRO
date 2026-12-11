@@ -80,6 +80,31 @@ export type Database = {
           },
         ]
       }
+      cgu_acceptances: {
+        Row: {
+          accepted_at: string
+          id: string
+          source: string
+          user_id: string
+          version: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string
+          id?: string
+          source: string
+          user_id: string
+          version: string
+        }
+        Update: {
+          accepted_at?: string
+          id?: string
+          source?: string
+          user_id?: string
+          version?: string
+        }
+        Relationships: []
+      }
       deliveries: {
         Row: {
           client_name: string
@@ -269,6 +294,62 @@ export type Database = {
           },
         ]
       }
+      fare_quotes: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          rate_key: string
+          request: NonNullable<Json>
+          result: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          rate_key: string
+          request: NonNullable<Json>
+          result: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          rate_key?: string
+          request?: NonNullable<Json>
+          result?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      fuel_references: {
+        Row: {
+          created_at: string
+          id: string
+          observed_at: string
+          source: string
+          updated_at: string
+          value: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id: string
+          observed_at: string
+          source: string
+          updated_at?: string
+          value: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          observed_at?: string
+          source?: string
+          updated_at?: string
+          value?: number
+        }
+        Relationships: []
+      }
       messages: {
         Row: {
           content: string
@@ -379,6 +460,7 @@ export type Database = {
           pickup_address: string | null
           pickup_date: string | null
           pickup_time: string | null
+          quote_id: string | null
           service_name: string
           service_price: number
           total_amount: number
@@ -406,6 +488,7 @@ export type Database = {
           pickup_address?: string | null
           pickup_date?: string | null
           pickup_time?: string | null
+          quote_id?: string | null
           service_name: string
           service_price?: number
           total_amount?: number
@@ -432,13 +515,22 @@ export type Database = {
           pickup_address?: string | null
           pickup_date?: string | null
           pickup_time?: string | null
+          quote_id?: string | null
           service_name?: string
           service_price?: number
           total_amount?: number
           updated_at?: string
           user_id?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "orders_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "fare_quotes"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       payments: {
         Row: {
@@ -949,6 +1041,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_current_cgu: {
+        Args: { _accepted: boolean; _version: string }
+        Returns: string
+      }
       get_primary_user_role: {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"]
