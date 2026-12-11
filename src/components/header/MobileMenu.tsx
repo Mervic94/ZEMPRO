@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from 'lucide-react';
@@ -22,10 +22,11 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
   handleLogout,
   onMenuItemClick 
 }) => {
+  const [servicesOpen, setServicesOpen] = useState(false);
   if (!isOpen) return null;
 
   return (
-    <div className="md:hidden bg-background border-t border-border">
+    <div className="md:hidden bg-background border-t border-border max-h-[calc(100dvh-5rem)] overflow-y-auto">
       <div className="container-custom py-4 flex flex-col space-y-4">
         <Link 
           to="/" 
@@ -42,19 +43,10 @@ const MobileMenu: React.FC<MobileMenuProps> = ({
           À propos
         </Link>
         <div>
-          <button
-            className="font-medium text-foreground/80 hover:text-primary py-2 flex items-center gap-1 w-full"
-            onClick={() => {
-              const el = document.getElementById('mobile-services-submenu');
-              if (el) el.classList.toggle('hidden');
-            }}
-          >
-            Services
-            <ChevronDown className="h-4 w-4" />
-          </button>
-          <div id="mobile-services-submenu" className="hidden">
-            <ServicesDropdown mobile onItemClick={onMenuItemClick} />
-          </div>
+          <Button variant="ghost" className="justify-start px-0 font-medium text-base" aria-expanded={servicesOpen} onClick={() => setServicesOpen(v => !v)}>
+            Services <ChevronDown className="h-4 w-4" />
+          </Button>
+          {servicesOpen && <ServicesDropdown mobile onItemClick={onMenuItemClick} />}
         </div>
         <Link 
           to="/contact" 

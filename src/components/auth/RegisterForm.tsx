@@ -13,6 +13,8 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/use-toast';
 import { Eye, EyeOff, Mail, Lock, UserPlus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import TermsCheckbox from '@/components/legal/TermsCheckbox';
+import { CGU_VERSION, canAcceptTerms } from '@/lib/legal/terms';
 
 interface RegisterFormProps {
   switchToLogin: () => void;
@@ -20,6 +22,7 @@ interface RegisterFormProps {
 }
 
 const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) => {
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -32,6 +35,10 @@ const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) =
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     
+    if (!canAcceptTerms(acceptedTerms, CGU_VERSION)) {
+      toast({ title: "Acceptation requise", description: "Veuillez lire et accepter les CGU.", variant: "destructive" });
+      return;
+    }
     if (password !== confirmPassword) {
       toast({
         title: "Erreur",
@@ -50,6 +57,8 @@ const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) =
         options: {
           data: {
             role: userRole,
+            cgu_accepted: true,
+            cgu_version: CGU_VERSION,
           },
           emailRedirectTo: `${window.location.origin}/auth-callback`,
         },
@@ -149,10 +158,11 @@ const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) =
             </Button>
           </div>
           
+          <TermsCheckbox checked={acceptedTerms} onChange={setAcceptedTerms} />
           <Button 
             type="submit" 
             className="w-full" 
-            disabled={isLoading}
+            disabled={isLoading || !acceptedTerms}
           >
             {isLoading ? "Inscription en cours..." : "S'inscrire"}
           </Button>
@@ -167,8 +177,8 @@ const RegisterForm = ({ switchToLogin, handleGoogleLogin }: RegisterFormProps) =
             type="button" 
             variant="outline" 
             className="w-full" 
-            onClick={handleGoogleLogin}
-            disabled={isLoading}
+            onClick={() => { if (acceptedTerms) void handleGoogleLogin(); }}
+            disabled={isLoading || !acceptedTerms}
           >
             <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" className="h-5 w-5 mr-2" />
             Continuer avec Google

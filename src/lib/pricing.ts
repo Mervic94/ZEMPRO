@@ -1,18 +1,18 @@
-export type VehicleId = "moto" | "keke" | "eco" | "confort" | "colis";
-
-export interface Vehicle { id: VehicleId; label: string; base: number; perKm: number; min: number; speedFactor: number; }
-
-// Grille tarifaire en FCFA (à valider par Zempro).
-export const VEHICLES: Vehicle[] = [
-  { id: "moto", label: "Zémidjan Moto", base: 200, perKm: 100, min: 300, speedFactor: 0.85 },
-  { id: "keke", label: "Kéké Tricycle", base: 300, perKm: 150, min: 500, speedFactor: 1.1 },
-  { id: "eco", label: "Voiture Éco", base: 500, perKm: 250, min: 1000, speedFactor: 1 },
-  { id: "confort", label: "Voiture Confort", base: 800, perKm: 350, min: 1500, speedFactor: 1 },
-  { id: "colis", label: "Livraison Colis", base: 500, perKm: 200, min: 800, speedFactor: 0.9 },
-];
-
-/** Prix = max(min, base + km × tarif/km), arrondi aux 50 FCFA supérieurs. */
-export function computeFare(v: Vehicle, km: number): number {
-  const raw = Math.max(v.min, v.base + km * v.perKm);
-  return Math.ceil(raw / 50) * 50;
+import { supabase } from '@/integrations/supabase/client';
+// Public catalogue only: no prices, formulas or coefficients in the browser.
+export const VEHICLES = [
+ { id: 'moto', label: 'Zem Moto' }, { id: 'tricycle', label: 'Zem Tricycle' }, { id: 'voiture', label: 'Zem Voiture' }, { id: 'climatisee', label: 'Zem Voiture Climatisée' }, { id: 'minibus', label: 'Zem Minibus' },
+] as const;
+export type VehicleId = typeof VEHICLES[number]['id'];
+export type ServiceKind = 'personnes' | 'marchandises' | 'scolaire';
+export type SchoolPlan = 'classique1730' | 'classique19' | 'midi1730' | 'midi19';
+export type Goods = { sac: number; carton: number; bassine: number; panier: number };
+export const SCHOOL_PLANS: { id: SchoolPlan; label: string }[] = [{ id: 'classique1730', label: 'Classique · 17h30' }, { id: 'classique19', label: 'Classique · 19h' }, { id: 'midi1730', label: 'Midi · 17h30' }, { id: 'midi19', label: 'Midi + 19h' }];
+export const MARKETS = ['Dantokpa', 'Ganhi', 'Védoko', 'Godomey', 'Calavi'] as const;
+export interface QuoteRequest { kind: ServiceKind; pickup: [number,number]; dropoff: [number,number]; pickupName: string; dropoffName: string; vehicle: VehicleId; goods: Goods; plan: SchoolPlan; capacity: 12 | 15; }
+export interface FareQuote { id: string; kind: ServiceKind; label: string; amount: number; currency: 'XOF'; km: number; minutes: number; path: [number,number][]; approximate: boolean; fuelEstimated: boolean; expiresAt: string; pickupName: string; dropoffName: string; offers?: { id: VehicleId; amount: number }[]; }
+export async function requestQuote(request: QuoteRequest | { id: string }): Promise<FareQuote> {
+ const { data, error } = await supabase.functions.invoke('fare-quote', { body: request });
+ if (error || !data?.id || !Number.isFinite(data.amount)) throw new Error(data?.error || 'Le devis est indisponible. Réessayez.');
+ return data as FareQuote;
 }

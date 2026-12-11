@@ -10,6 +10,7 @@ import ProtectedRoute from '@/components/ProtectedRoute';
 import { AuthProvider } from '@/contexts/AuthContext';
 import PWAInstaller from '@/components/PWAInstaller';
 import NotFound from '@/pages/NotFound';
+import TermsGate from '@/components/legal/TermsGate';
 
 // Lazy-loaded pages
 const ClientDashboard = lazy(() => import('@/pages/dashboard/ClientDashboard'));
@@ -58,9 +59,10 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <Router>
-          <Suspense fallback={<PageLoader />}>
+          <TermsGate><Suspense fallback={<PageLoader />}>
             <Routes>
               <Route path="/" element={<Index />} />
+              <Route path="/index" element={<Index />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/auth-callback" element={<AuthCallback />} />
               <Route path="/reset-password" element={<ResetPassword />} />
@@ -95,6 +97,7 @@ function App() {
               {/* Legal pages */}
               <Route path="/mentions-legales" element={<MentionsLegales />} />
               <Route path="/confidentialite" element={<Confidentialite />} />
+              <Route path="/conditions" element={<ConditionsUtilisation />} />
               <Route path="/conditions-utilisation" element={<ConditionsUtilisation />} />
               <Route path="/cookies" element={<Cookies />} />
 
@@ -127,7 +130,7 @@ function App() {
               {/* 404 */}
               <Route path="*" element={<NotFound />} />
             </Routes>
-          </Suspense>
+          </Suspense></TermsGate>
           <PWAInstaller />
           <Toaster />
         </Router>
