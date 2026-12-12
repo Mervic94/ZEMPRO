@@ -8,11 +8,11 @@ describe('CGU', () => {
  it('accepte uniquement l’accord explicite actuel', () => expect(canAcceptTerms(true,'2026-12-11-v1')).toBe(true));
 });
 describe('grille maintenue confidentielle', () => {
- it('applique 250 + 68/km + 13/min en moto', () => expect(computeFare('moto',5,10)).toBe(750));
- it('applique les cinq bases sans trajet', () => expect(['moto','tricycle','voiture','climatisee','minibus'].map(v => computeFare(v as Parameters<typeof computeFare>[0],0,0))).toEqual([250,400,600,750,1000]));
- it('accorde trois minutes d’attente gratuite à la moto', () => {expect(computeFare('moto',0,0,1,false,3)).toBe(250);expect(computeFare('moto',0,0,1,false,4)).toBe(300);});
- it('accorde cinq minutes au minibus', () => {expect(computeFare('minibus',0,0,1,false,5)).toBe(1000);expect(computeFare('minibus',0,0,1,false,6)).toBe(1050);});
- it('applique la majoration nocturne de 15 %', () => expect(computeFare('moto',5,10,1,true)).toBe(850));
+ it('applique la grille moyenne 200 + 59/km + 11,5/min en moto', () => expect(computeFare('moto',5,10)).toBe(650));
+ it('applique les cinq bases sans trajet', () => expect(['moto','tricycle','voiture','climatisee','minibus'].map(v => computeFare(v as Parameters<typeof computeFare>[0],0,0))).toEqual([200,350,500,650,900]));
+ it('accorde trois minutes d’attente gratuite à la moto', () => {expect(computeFare('moto',0,0,1,false,3)).toBe(200);expect(computeFare('moto',0,0,1,false,4)).toBe(250);});
+ it('accorde cinq minutes au minibus', () => {expect(computeFare('minibus',0,0,1,false,5)).toBe(900);expect(computeFare('minibus',0,0,1,false,6)).toBe(950);});
+ it('applique la majoration nocturne de 15 %', () => expect(computeFare('moto',5,10,1,true)).toBe(750));
  it('détermine 22h au Bénin et non dans le navigateur', () => {expect(isNight(new Date('2026-12-11T20:59:00Z'))).toBe(false);expect(isNight(new Date('2026-12-11T21:00:00Z'))).toBe(true);});
  it('borne Brent entre 0,85 et 1,35', () => {expect(brentIndex(1,1)).toBe(0.85);expect(brentIndex(200,200)).toBe(1.35);expect(brentIndex(75,75)).toBe(1);});
  it('refuse les distances négatives', () => expect(() => computeFare('moto',-1,5)).toThrow());

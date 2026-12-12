@@ -1,8 +1,9 @@
 // Confidential business logic. Never import this module from application code.
 export type VehicleId = 'moto' | 'tricycle' | 'voiture' | 'climatisee' | 'minibus';
+// Per-vehicle average of the maintained grid and the V1 document grid (owner decision).
 const GRID = {
- moto: { base: 250, wait: 20, free: 3 }, tricycle: { base: 400, wait: 15, free: 3 },
- voiture: { base: 600, wait: 25, free: 3 }, climatisee: { base: 750, wait: 50, free: 3 }, minibus: { base: 1000, wait: 40, free: 5 },
+ moto: { base: 200, km: 59, min: 11.5, wait: 20, free: 3 }, tricycle: { base: 325, km: 59, min: 11.5, wait: 15, free: 3 },
+ voiture: { base: 500, km: 74, min: 14, wait: 25, free: 3 }, climatisee: { base: 625, km: 84, min: 16.5, wait: 50, free: 3 }, minibus: { base: 900, km: 59, min: 11.5, wait: 40, free: 5 },
 };
 const round = (value: number) => Math.ceil(value / 50) * 50;
 export function fuelFactor(index: number) { return 0.7 + 0.3 * index; }
@@ -11,7 +12,7 @@ export function computeFare(vehicle: VehicleId, km: number, minutes: number, fue
  if (![km, minutes, fuelIndex, waitingMinutes].every(Number.isFinite) || km < 0 || minutes < 0 || fuelIndex <= 0 || waitingMinutes < 0) throw new Error('Invalid fare input');
  const v = GRID[vehicle];
  if (!v) throw new Error('Unknown vehicle');
- return round((v.base + 68 * km + 13 * minutes) * fuelFactor(fuelIndex) * (night ? 1.15 : 1) + v.wait * Math.max(0, waitingMinutes - v.free));
+ return round((v.base + v.km * km + v.min * minutes) * fuelFactor(fuelIndex) * (night ? 1.15 : 1) + v.wait * Math.max(0, waitingMinutes - v.free));
 }
 export function isNight(date: Date) { return Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Porto-Novo', hour: '2-digit', hourCycle: 'h23' }).format(date)) >= 22; }
 export type Goods = { sac: number; carton: number; bassine: number; panier: number };
